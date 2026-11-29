@@ -5,9 +5,14 @@ REF
 ADDRESS VERIFICATION
 
 	LOCAL: only used locally - reads never far behind a write
-	@9801
+	@9801, @9802
 
 	GLOBAL: intentionally holds a value that persists across contexts
+
+	BLOCK-SCOPED: Reset to zero in EclInit
+	@4A00, @4A01, @4A02, @4A03, @4A04, @4A05, @4A06, @4A07, @4A08, @4A09, @4A0A, @4A0B, @4A0C, @4A0D, @4A0E, @4A0F,
+	@4A10, @4A11, @4A12, @4A13, @4A14, @4A15, @4A16, @4A17, @4A18, @4A19, @4A1A, @4A1B, @4A1C, @4A1D, @4A1E, @4A1F,
+	@6E79, @6E7A, @6E7B, @6E7C, @6E7D, @6E7E, @6E7F, @6E80, @6E81, @6E82
 
 SHORTHAND
 
