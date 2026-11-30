@@ -1177,7 +1177,7 @@ ECL_0_A7A4<@4A03, @4AC0, @9809, @980A, LOOP, EXIT>
 		GOTO ECL_0_A7A4<LOOP>
 	COMBAT ()
 	IF gbvmCombatResult > 128 // fled
-		GOTO ECL_0_AEF7<EXIT>
+		GOTO moveToRandomLocation<EXIT>
 	enterCityWatch<RETURN>()
 	PRINT_CLEAR (message: `THE CITY WATCH CHARGES IN. DO YOU RUN AWAY OR STAY TO CONFRONT THEM?`)
 	@980A = HORIZONTAL_MENU (opts: [`STAY`, `RUN`])
@@ -1185,7 +1185,7 @@ ECL_0_A7A4<@4A03, @4AC0, @9809, @980A, LOOP, EXIT>
 		CASE 0
 			GOTO ECL_0_AD85<@4A03, @4AC0, EXIT>
 		CASE 1
-			GOTO ECL_0_AEF7<EXIT>
+			GOTO moveToRandomLocation<EXIT>
 
 CONST jeweler_head_id = head_f_brunette_smiling_id
 CONST jeweler_body_id = body_apron_id
@@ -1433,7 +1433,7 @@ ECL_0_AD85<@4A03, @4AC0, EXIT>
 		CASE 0
 			GOTO ECL_0_ADE2<@4A03, @4AC0, EXIT>
 		CASE 1
-			GOTO ECL_0_AEF7<EXIT>
+			GOTO moveToRandomLocation<EXIT>
 
 ECL_0_ADE2<@4A03, @4AC0, EXIT>
 	@4A03 = 0
@@ -1473,7 +1473,7 @@ ECL_0_AE89<@4A0F, RETURN, EXIT>
 
 ECL_0_AE98<RETURN, EXIT>
 	IF gbvmCombatResult > 128 // fled
-		GOTO ECL_0_AEF7<EXIT>
+		GOTO moveToRandomLocation<EXIT>
 	IF @4A03 > 0
 		RETURN
 	GOTO ECL_0_AEAB<RETURN, EXIT>
@@ -1486,7 +1486,7 @@ ECL_0_AEAB<RETURN, EXIT>
 	PICTURE (blockId: no_picture)
 	EXIT
 
-ECL_0_AEF7<EXIT>
+moveToRandomLocation<EXIT>
 	partyPosFacing = RANDOM (max: 3)
 	LET rand3 = RANDOM (max: 3)
 	partyPosMapX = table_random_x[rand3]
