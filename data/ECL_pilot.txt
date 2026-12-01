@@ -342,7 +342,6 @@ VAR partySize = 0 // @6E3E
 VAR pictureLoading = no_picture // @6DE1
 VAR soundEffect = 0 // @03DE
 
-VAR curChar = null // @6B00
 VAR curCharName = '' // $str@6B00
 VAR dumpOnNameClear = false // @6B00 (write only)
 VAR curCharConCur = 0 // @6B18
@@ -1339,7 +1338,6 @@ ECL_0_AB9A<@4A05, @4A13, @4A18, $str@985E, $str@9890, LOOP, EXIT>
 	IF @4A05 == 1
 		PRINT_CLEAR (message: `SKULLCRUSHER SPEAKS, 'I MUST GO TO MY MASTER NOW.' `)
 		curCharEnabled = char_enabled_write_false
-		curCharName = ''
 		dumpOnNameClear = true
 		skullcrusherIdx = 128 + skullcrusherIdx // 128 = remove from party
 		LOAD_CHARACTER (charId: skullcrusherIdx)
@@ -6821,7 +6819,6 @@ ECL_7_A404
 	IF `GENHEERIS` != curCharName
 		GOTO ECL_7_A43F
 	curCharEnabled = char_enabled_write_dump_on_status_clear
-	curCharName = ''
 	dumpOnNameClear = true
 	@9800 = 128 + @9800
 	LOAD_CHARACTER (charId: @9800)
@@ -10690,7 +10687,6 @@ ECL_13_9A23
 	PRINT_CLEAR (message: `THE PRINCESS SAYS,'I SHALL GO MY OWN WAY NOW, BUT YOU WILL ALWAYS BE REMEMBERED. GOOD HUNTING.'`)
 
 ECL_13_9A84
-	curCharName = ''
 	dumpOnNameClear = true
 	curCharEnabled = char_enabled_write_dump_on_status_clear
 	@6E7A = 128 + @6E7A
@@ -21109,7 +21105,6 @@ ECL_24_AC5D
 	PRINT_CLEAR (message: `DIRTEN SAYS, 'THANK YOU FOR HELPING US REGAIN OUR TEMPLE.  I MUST STAY HERE NOW.  I BID YOU FAREWELL.'`)
 
 ECL_24_ACC3
-	curCharName = ''
 	dumpOnNameClear = true
 	curCharEnabled = char_enabled_write_dump_on_status_clear
 	@6E7A = 128 + @6E7A
