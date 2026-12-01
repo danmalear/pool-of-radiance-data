@@ -14,6 +14,15 @@ ADDRESS VERIFICATION
 	@4A10, @4A11, @4A12, @4A13, @4A14, @4A15, @4A16, @4A17, @4A18, @4A19, @4A1A, @4A1B, @4A1C, @4A1D, @4A1E, @4A1F,
 	@6E79, @6E7A, @6E7B, @6E7C, @6E7D, @6E7E, @6E7F, @6E80, @6E81, @6E82
 
+ZONES
+
+From EclMenu.GbvmZone (inclusive)
+	Between $4900 and $4CFF:	Zone 0
+	Between $6B00 and $6EFF:	Zone 1
+	Between $9700 and $98FF:	Zone 2
+	Between $9900 and $B6FF:	Zone 3
+	Everything else:					Zone 4
+
 SHORTHAND
 
 	$str@[addr] string starting at addr
@@ -326,7 +335,7 @@ CONST prog_training = 0
 CONST prog_win_game = 8
 CONST prog_camp = 9
 
-/** Divided by two from C_dir consts */
+/* Divided by two from C_dir consts */
 CONST dir_north = 0
 CONST dir_east = 1
 CONST dir_south = 2
@@ -334,62 +343,2125 @@ CONST dir_west = 3
 /** self / no movement (delta 0,0) */
 CONST dir_center = 4
 
-/* current disk number */
-VAR gbvmDiskNum = 0 // @6E12
+/* Creature status values. Conditions such as sleep and paralysis are tracked as effects. */
+CONST status_okay = 0;
+CONST status_animated = 1;
+/** fled combat */
+CONST status_running = 3;
+CONST status_unconscious = 4;
+CONST status_dying = 5;
+CONST status_dead = 6;
+/** petrified */
+CONST status_stoned = 7
+CONST status_gone = 8;
 
-VAR partySize = 0 // @6E3E
+/* NPC Packing */
+/** bit 7: a non-player character */
+CONST npc_non_player_bit = 0x80 // 10000000
+/** bits 0-6: morale */
+CONST npc_morale_mask = 0x7F // 01111111
+/** Animated NPC or mirror-duel clone; prior morale is not restored. */
+CONST npc_animated_creature = 178;
+/** Animated party member or charm marker; removal resets it to zero. */
+CONST npc_animated_member = 179;
 
-VAR pictureLoading = no_picture // @6DE1
-VAR soundEffect = 0 // @03DE
+CONST move_locked_true = 255
+CONST move_locked_false = 0
 
+/* #region ZONE 0 */
+
+VAR unidentifiedZ0Var0 = 0 // @4900
+VAR unidentifiedZ0Var1 = 0 // @4901
+VAR unidentifiedZ0Var2 = 0 // @4902
+VAR unidentifiedZ0Var3 = 0 // @4903
+VAR unidentifiedZ0Var4 = 0 // @4904
+VAR unidentifiedZ0Var5 = 0 // @4905
+VAR unidentifiedZ0Var6 = 0 // @4906
+VAR unidentifiedZ0Var7 = 0 // @4907
+VAR unidentifiedZ0Var8 = 0 // @4908
+VAR unidentifiedZ0Var9 = 0 // @4909
+VAR unidentifiedZ0Var10 = 0 // @490A
+VAR unidentifiedZ0Var11 = 0 // @490B
+VAR unidentifiedZ0Var12 = 0 // @490C
+VAR unidentifiedZ0Var13 = 0 // @490D
+VAR unidentifiedZ0Var14 = 0 // @490E
+VAR unidentifiedZ0Var15 = 0 // @490F
+VAR unidentifiedZ0Var16 = 0 // @4910
+VAR unidentifiedZ0Var17 = 0 // @4911
+VAR unidentifiedZ0Var18 = 0 // @4912
+VAR unidentifiedZ0Var19 = 0 // @4913
+VAR unidentifiedZ0Var20 = 0 // @4914
+VAR unidentifiedZ0Var21 = 0 // @4915
+VAR unidentifiedZ0Var22 = 0 // @4916
+VAR unidentifiedZ0Var23 = 0 // @4917
+VAR unidentifiedZ0Var24 = 0 // @4918
+VAR unidentifiedZ0Var25 = 0 // @4919
+VAR unidentifiedZ0Var26 = 0 // @491A
+VAR unidentifiedZ0Var27 = 0 // @491B
+VAR unidentifiedZ0Var28 = 0 // @491C
+VAR unidentifiedZ0Var29 = 0 // @491D
+VAR unidentifiedZ0Var30 = 0 // @491E
+VAR unidentifiedZ0Var31 = 0 // @491F
+VAR unidentifiedZ0Var32 = 0 // @4920
+VAR unidentifiedZ0Var33 = 0 // @4921
+VAR unidentifiedZ0Var34 = 0 // @4922
+VAR unidentifiedZ0Var35 = 0 // @4923
+VAR unidentifiedZ0Var36 = 0 // @4924
+VAR unidentifiedZ0Var37 = 0 // @4925
+VAR unidentifiedZ0Var38 = 0 // @4926
+VAR unidentifiedZ0Var39 = 0 // @4927
+VAR unidentifiedZ0Var40 = 0 // @4928
+VAR unidentifiedZ0Var41 = 0 // @4929
+VAR unidentifiedZ0Var42 = 0 // @492A
+VAR unidentifiedZ0Var43 = 0 // @492B
+VAR unidentifiedZ0Var44 = 0 // @492C
+VAR unidentifiedZ0Var45 = 0 // @492D
+VAR unidentifiedZ0Var46 = 0 // @492E
+VAR unidentifiedZ0Var47 = 0 // @492F
+VAR unidentifiedZ0Var48 = 0 // @4930
+VAR unidentifiedZ0Var49 = 0 // @4931
+VAR unidentifiedZ0Var50 = 0 // @4932
+VAR unidentifiedZ0Var51 = 0 // @4933
+VAR unidentifiedZ0Var52 = 0 // @4934
+VAR unidentifiedZ0Var53 = 0 // @4935
+VAR unidentifiedZ0Var54 = 0 // @4936
+VAR unidentifiedZ0Var55 = 0 // @4937
+VAR unidentifiedZ0Var56 = 0 // @4938
+VAR unidentifiedZ0Var57 = 0 // @4939
+VAR unidentifiedZ0Var58 = 0 // @493A
+VAR unidentifiedZ0Var59 = 0 // @493B
+VAR unidentifiedZ0Var60 = 0 // @493C
+VAR unidentifiedZ0Var61 = 0 // @493D
+VAR unidentifiedZ0Var62 = 0 // @493E
+VAR unidentifiedZ0Var63 = 0 // @493F
+VAR unidentifiedZ0Var64 = 0 // @4940
+VAR unidentifiedZ0Var65 = 0 // @4941
+VAR unidentifiedZ0Var66 = 0 // @4942
+VAR unidentifiedZ0Var67 = 0 // @4943
+VAR unidentifiedZ0Var68 = 0 // @4944
+VAR unidentifiedZ0Var69 = 0 // @4945
+VAR unidentifiedZ0Var70 = 0 // @4946
+VAR unidentifiedZ0Var71 = 0 // @4947
+VAR unidentifiedZ0Var72 = 0 // @4948
+VAR unidentifiedZ0Var73 = 0 // @4949
+VAR unidentifiedZ0Var74 = 0 // @494A
+VAR unidentifiedZ0Var75 = 0 // @494B
+VAR unidentifiedZ0Var76 = 0 // @494C
+VAR unidentifiedZ0Var77 = 0 // @494D
+VAR unidentifiedZ0Var78 = 0 // @494E
+VAR unidentifiedZ0Var79 = 0 // @494F
+VAR unidentifiedZ0Var80 = 0 // @4950
+VAR unidentifiedZ0Var81 = 0 // @4951
+VAR unidentifiedZ0Var82 = 0 // @4952
+VAR unidentifiedZ0Var83 = 0 // @4953
+VAR unidentifiedZ0Var84 = 0 // @4954
+VAR unidentifiedZ0Var85 = 0 // @4955
+VAR unidentifiedZ0Var86 = 0 // @4956
+VAR unidentifiedZ0Var87 = 0 // @4957
+VAR unidentifiedZ0Var88 = 0 // @4958
+VAR unidentifiedZ0Var89 = 0 // @4959
+VAR unidentifiedZ0Var90 = 0 // @495A
+VAR unidentifiedZ0Var91 = 0 // @495B
+VAR unidentifiedZ0Var92 = 0 // @495C
+VAR unidentifiedZ0Var93 = 0 // @495D
+VAR unidentifiedZ0Var94 = 0 // @495E
+VAR unidentifiedZ0Var95 = 0 // @495F
+VAR unidentifiedZ0Var96 = 0 // @4960
+VAR unidentifiedZ0Var97 = 0 // @4961
+VAR unidentifiedZ0Var98 = 0 // @4962
+VAR unidentifiedZ0Var99 = 0 // @4963
+VAR unidentifiedZ0Var100 = 0 // @4964
+VAR unidentifiedZ0Var101 = 0 // @4965
+VAR unidentifiedZ0Var102 = 0 // @4966
+VAR unidentifiedZ0Var103 = 0 // @4967
+VAR unidentifiedZ0Var104 = 0 // @4968
+VAR unidentifiedZ0Var105 = 0 // @4969
+VAR unidentifiedZ0Var106 = 0 // @496A
+VAR unidentifiedZ0Var107 = 0 // @496B
+VAR unidentifiedZ0Var108 = 0 // @496C
+VAR unidentifiedZ0Var109 = 0 // @496D
+VAR unidentifiedZ0Var110 = 0 // @496E
+VAR unidentifiedZ0Var111 = 0 // @496F
+VAR unidentifiedZ0Var112 = 0 // @4970
+VAR unidentifiedZ0Var113 = 0 // @4971
+VAR unidentifiedZ0Var114 = 0 // @4972
+VAR unidentifiedZ0Var115 = 0 // @4973
+VAR unidentifiedZ0Var116 = 0 // @4974
+VAR unidentifiedZ0Var117 = 0 // @4975
+VAR unidentifiedZ0Var118 = 0 // @4976
+VAR unidentifiedZ0Var119 = 0 // @4977
+VAR unidentifiedZ0Var120 = 0 // @4978
+VAR unidentifiedZ0Var121 = 0 // @4979
+VAR unidentifiedZ0Var122 = 0 // @497A
+VAR unidentifiedZ0Var123 = 0 // @497B
+VAR unidentifiedZ0Var124 = 0 // @497C
+VAR unidentifiedZ0Var125 = 0 // @497D
+VAR unidentifiedZ0Var126 = 0 // @497E
+VAR unidentifiedZ0Var127 = 0 // @497F
+VAR unidentifiedZ0Var128 = 0 // @4980
+VAR unidentifiedZ0Var129 = 0 // @4981
+VAR unidentifiedZ0Var130 = 0 // @4982
+VAR unidentifiedZ0Var131 = 0 // @4983
+VAR unidentifiedZ0Var132 = 0 // @4984
+VAR unidentifiedZ0Var133 = 0 // @4985
+VAR unidentifiedZ0Var134 = 0 // @4986
+VAR unidentifiedZ0Var135 = 0 // @4987
+VAR unidentifiedZ0Var136 = 0 // @4988
+VAR unidentifiedZ0Var137 = 0 // @4989
+VAR unidentifiedZ0Var138 = 0 // @498A
+VAR unidentifiedZ0Var139 = 0 // @498B
+VAR unidentifiedZ0Var140 = 0 // @498C
+VAR unidentifiedZ0Var141 = 0 // @498D
+VAR unidentifiedZ0Var142 = 0 // @498E
+VAR unidentifiedZ0Var143 = 0 // @498F
+VAR unidentifiedZ0Var144 = 0 // @4990
+VAR unidentifiedZ0Var145 = 0 // @4991
+VAR unidentifiedZ0Var146 = 0 // @4992
+VAR unidentifiedZ0Var147 = 0 // @4993
+VAR unidentifiedZ0Var148 = 0 // @4994
+VAR unidentifiedZ0Var149 = 0 // @4995
+VAR unidentifiedZ0Var150 = 0 // @4996
+VAR unidentifiedZ0Var151 = 0 // @4997
+VAR unidentifiedZ0Var152 = 0 // @4998
+VAR unidentifiedZ0Var153 = 0 // @4999
+VAR unidentifiedZ0Var154 = 0 // @499A
+VAR unidentifiedZ0Var155 = 0 // @499B
+VAR unidentifiedZ0Var156 = 0 // @499C
+VAR unidentifiedZ0Var157 = 0 // @499D
+VAR unidentifiedZ0Var158 = 0 // @499E
+VAR unidentifiedZ0Var159 = 0 // @499F
+VAR unidentifiedZ0Var160 = 0 // @49A0
+VAR unidentifiedZ0Var161 = 0 // @49A1
+VAR unidentifiedZ0Var162 = 0 // @49A2
+VAR unidentifiedZ0Var163 = 0 // @49A3
+VAR unidentifiedZ0Var164 = 0 // @49A4
+VAR unidentifiedZ0Var165 = 0 // @49A5
+VAR unidentifiedZ0Var166 = 0 // @49A6
+VAR unidentifiedZ0Var167 = 0 // @49A7
+VAR unidentifiedZ0Var168 = 0 // @49A8
+VAR unidentifiedZ0Var169 = 0 // @49A9
+VAR unidentifiedZ0Var170 = 0 // @49AA
+VAR unidentifiedZ0Var171 = 0 // @49AB
+VAR unidentifiedZ0Var172 = 0 // @49AC
+VAR unidentifiedZ0Var173 = 0 // @49AD
+VAR unidentifiedZ0Var174 = 0 // @49AE
+VAR unidentifiedZ0Var175 = 0 // @49AF
+VAR unidentifiedZ0Var176 = 0 // @49B0
+VAR unidentifiedZ0Var177 = 0 // @49B1
+VAR unidentifiedZ0Var178 = 0 // @49B2
+VAR unidentifiedZ0Var179 = 0 // @49B3
+VAR unidentifiedZ0Var180 = 0 // @49B4
+VAR unidentifiedZ0Var181 = 0 // @49B5
+VAR unidentifiedZ0Var182 = 0 // @49B6
+VAR unidentifiedZ0Var183 = 0 // @49B7
+VAR unidentifiedZ0Var184 = 0 // @49B8
+VAR unidentifiedZ0Var185 = 0 // @49B9
+VAR unidentifiedZ0Var186 = 0 // @49BA
+VAR unidentifiedZ0Var187 = 0 // @49BB
+VAR unidentifiedZ0Var188 = 0 // @49BC
+VAR unidentifiedZ0Var189 = 0 // @49BD
+VAR unidentifiedZ0Var190 = 0 // @49BE
+VAR unidentifiedZ0Var191 = 0 // @49BF
+VAR unidentifiedZ0Var192 = 0 // @49C0
+VAR unidentifiedZ0Var193 = 0 // @49C1
+VAR unidentifiedZ0Var194 = 0 // @49C2
+VAR partyX = 0 // @49C3
+VAR partyY = 0 // @49C4
+VAR mapId = 0 // @49C5
+VAR clockSegment = 0 // @49C6
+VAR clockMinute = 0 // @49C7
+VAR clockTurn = 0 // @49C8
+VAR clockHour = 0 // @49C9
+VAR clockDay = 0 // @49CA
+VAR clockMonth = 0 // @49CB
+VAR clockYear = 0 // @49CC
+VAR unidentifiedZ0Var195 = 0 // @49CD
+VAR unidentifiedZ0Var196 = 0 // @49CE
+VAR unidentifiedZ0Var197 = 0 // @49CF
+VAR unidentifiedZ0Var198 = 0 // @49D0
+VAR unidentifiedZ0Var199 = 0 // @49D1
+VAR unidentifiedZ0Var200 = 0 // @49D2
+VAR unidentifiedZ0Var201 = 0 // @49D3
+VAR unidentifiedZ0Var202 = 0 // @49D4
+VAR unidentifiedZ0Var203 = 0 // @49D5
+VAR unidentifiedZ0Var204 = 0 // @49D6
+VAR unidentifiedZ0Var205 = 0 // @49D7
+VAR unidentifiedZ0Var206 = 0 // @49D8
+VAR unidentifiedZ0Var207 = 0 // @49D9
+VAR unidentifiedZ0Var208 = 0 // @49DA
+VAR unidentifiedZ0Var209 = 0 // @49DB
+VAR unidentifiedZ0Var210 = 0 // @49DC
+VAR unidentifiedZ0Var211 = 0 // @49DD
+VAR unidentifiedZ0Var212 = 0 // @49DE
+VAR unidentifiedZ0Var213 = 0 // @49DF
+VAR unidentifiedZ0Var214 = 0 // @49E0
+VAR unidentifiedZ0Var215 = 0 // @49E1
+VAR unidentifiedZ0Var216 = 0 // @49E2
+VAR unidentifiedZ0Var217 = 0 // @49E3
+VAR unidentifiedZ0Var218 = 0 // @49E4
+/** Nonzero forbids spellcasting here */
+VAR antimagic = 0 // @49E5
+/** Nonzero when a 3D map is loaded, including indoor areas and town streets; zero in the wilderness. This selects wall graphics or the wilderness backdrop. */
+VAR view3dFlag = 0 // @49E6
+VAR mapGraphics1 = 0 // @49E7
+/** With mapGraphics1, controls the combined wall load. */
+VAR mapGraphics2 = 0 // @49E8
+VAR unidentifiedZ0Var219 = 0 // @49E9
+VAR unidentifiedZ0Var220 = 0 // @49EA
+VAR unidentifiedZ0Var221 = 0 // @49EB
+VAR unidentifiedZ0Var222 = 0 // @49EC
+VAR unidentifiedZ0Var223 = 0 // @49ED
+VAR unidentifiedZ0Var224 = 0 // @49EE
+VAR unidentifiedZ0Var225 = 0 // @49EF
+previousX = 0 // @49F0
+previousY = 0 // @49F1
+previousScriptId = 0 // @49F2
+VAR unidentifiedZ0Var226 = 0 // @49F3
+VAR unidentifiedZ0Var227 = 0 // @49F4
+VAR unidentifiedZ0Var228 = 0 // @49F5
+VAR unidentifiedZ0Var229 = 0 // @49F6
+VAR unidentifiedZ0Var230 = 0 // @49F7
+VAR unidentifiedZ0Var231 = 0 // @49F8
+VAR unidentifiedZ0Var232 = 0 // @49F9
+VAR unidentifiedZ0Var233 = 0 // @49FA
+/** 1 disables the automap */
+VAR noAutomap = 0 // @49FB
+VAR gameSpeed = 0 // @49FC
+VAR skyCeilingColor = 0 // @49FD
+VAR alternateSkyColor = 0 // @49FE
+/** Twice the monster-picture flag plus the portrait flag. */
+VAR settings = 0 // @49FF
+/* Entry vars are cleared on a fresh script entry */
+VAR z0EntryVar0 = 0 // @4A00
+VAR z0EntryVar1 = 0 // @4A01
+VAR z0EntryVar2 = 0 // @4A02
+VAR z0EntryVar3 = 0 // @4A03
+VAR z0EntryVar4 = 0 // @4A04
+VAR z0EntryVar5 = 0 // @4A05
+VAR z0EntryVar6 = 0 // @4A06
+VAR z0EntryVar7 = 0 // @4A07
+VAR z0EntryVar8 = 0 // @4A08
+VAR z0EntryVar9 = 0 // @4A09
+VAR z0EntryVar10 = 0 // @4A0A
+VAR z0EntryVar11 = 0 // @4A0B
+VAR z0EntryVar12 = 0 // @4A0C
+VAR z0EntryVar13 = 0 // @4A0D
+VAR z0EntryVar14 = 0 // @4A0E
+VAR z0EntryVar15 = 0 // @4A0F
+VAR z0EntryVar16 = 0 // @4A10
+VAR z0EntryVar17 = 0 // @4A11
+VAR z0EntryVar18 = 0 // @4A12
+VAR z0EntryVar19 = 0 // @4A13
+VAR z0EntryVar20 = 0 // @4A14
+VAR z0EntryVar21 = 0 // @4A15
+VAR z0EntryVar22 = 0 // @4A16
+VAR z0EntryVar23 = 0 // @4A17
+VAR z0EntryVar24 = 0 // @4A18
+VAR z0EntryVar25 = 0 // @4A19
+VAR z0EntryVar26 = 0 // @4A1A
+VAR z0EntryVar27 = 0 // @4A1B
+VAR z0EntryVar28 = 0 // @4A1C
+VAR z0EntryVar29 = 0 // @4A1D
+VAR z0EntryVar30 = 0 // @4A1E
+VAR z0EntryVar31 = 0 // @4A1F
+VAR unidentifiedZ0Var234 = 0 // @4A20
+VAR unidentifiedZ0Var235 = 0 // @4A21
+VAR unidentifiedZ0Var236 = 0 // @4A22
+VAR unidentifiedZ0Var237 = 0 // @4A23
+VAR unidentifiedZ0Var238 = 0 // @4A24
+VAR unidentifiedZ0Var239 = 0 // @4A25
+VAR unidentifiedZ0Var240 = 0 // @4A26
+VAR unidentifiedZ0Var241 = 0 // @4A27
+VAR unidentifiedZ0Var242 = 0 // @4A28
+VAR unidentifiedZ0Var243 = 0 // @4A29
+VAR unidentifiedZ0Var244 = 0 // @4A2A
+VAR unidentifiedZ0Var245 = 0 // @4A2B
+VAR unidentifiedZ0Var246 = 0 // @4A2C
+VAR unidentifiedZ0Var247 = 0 // @4A2D
+VAR unidentifiedZ0Var248 = 0 // @4A2E
+VAR unidentifiedZ0Var249 = 0 // @4A2F
+VAR unidentifiedZ0Var250 = 0 // @4A30
+VAR unidentifiedZ0Var251 = 0 // @4A31
+VAR unidentifiedZ0Var252 = 0 // @4A32
+VAR unidentifiedZ0Var253 = 0 // @4A33
+VAR unidentifiedZ0Var254 = 0 // @4A34
+VAR unidentifiedZ0Var255 = 0 // @4A35
+VAR unidentifiedZ0Var256 = 0 // @4A36
+VAR unidentifiedZ0Var257 = 0 // @4A37
+VAR unidentifiedZ0Var258 = 0 // @4A38
+VAR unidentifiedZ0Var259 = 0 // @4A39
+VAR unidentifiedZ0Var260 = 0 // @4A3A
+VAR unidentifiedZ0Var261 = 0 // @4A3B
+VAR unidentifiedZ0Var262 = 0 // @4A3C
+VAR unidentifiedZ0Var263 = 0 // @4A3D
+VAR unidentifiedZ0Var264 = 0 // @4A3E
+VAR unidentifiedZ0Var265 = 0 // @4A3F
+VAR unidentifiedZ0Var266 = 0 // @4A40
+VAR unidentifiedZ0Var267 = 0 // @4A41
+VAR unidentifiedZ0Var268 = 0 // @4A42
+VAR unidentifiedZ0Var269 = 0 // @4A43
+VAR unidentifiedZ0Var270 = 0 // @4A44
+VAR unidentifiedZ0Var271 = 0 // @4A45
+VAR unidentifiedZ0Var272 = 0 // @4A46
+VAR unidentifiedZ0Var273 = 0 // @4A47
+VAR unidentifiedZ0Var274 = 0 // @4A48
+VAR unidentifiedZ0Var275 = 0 // @4A49
+VAR unidentifiedZ0Var276 = 0 // @4A4A
+VAR unidentifiedZ0Var277 = 0 // @4A4B
+VAR unidentifiedZ0Var278 = 0 // @4A4C
+VAR unidentifiedZ0Var279 = 0 // @4A4D
+VAR unidentifiedZ0Var280 = 0 // @4A4E
+VAR unidentifiedZ0Var281 = 0 // @4A4F
+VAR unidentifiedZ0Var282 = 0 // @4A50
+VAR unidentifiedZ0Var283 = 0 // @4A51
+VAR unidentifiedZ0Var284 = 0 // @4A52
+VAR unidentifiedZ0Var285 = 0 // @4A53
+VAR unidentifiedZ0Var286 = 0 // @4A54
+VAR unidentifiedZ0Var287 = 0 // @4A55
+VAR unidentifiedZ0Var288 = 0 // @4A56
+VAR unidentifiedZ0Var289 = 0 // @4A57
+VAR unidentifiedZ0Var290 = 0 // @4A58
+VAR unidentifiedZ0Var291 = 0 // @4A59
+VAR unidentifiedZ0Var292 = 0 // @4A5A
+VAR unidentifiedZ0Var293 = 0 // @4A5B
+VAR unidentifiedZ0Var294 = 0 // @4A5C
+VAR unidentifiedZ0Var295 = 0 // @4A5D
+VAR unidentifiedZ0Var296 = 0 // @4A5E
+VAR unidentifiedZ0Var297 = 0 // @4A5F
+VAR unidentifiedZ0Var298 = 0 // @4A60
+VAR unidentifiedZ0Var299 = 0 // @4A61
+VAR unidentifiedZ0Var300 = 0 // @4A62
+VAR unidentifiedZ0Var301 = 0 // @4A63
+VAR unidentifiedZ0Var302 = 0 // @4A64
+VAR unidentifiedZ0Var303 = 0 // @4A65
+VAR unidentifiedZ0Var304 = 0 // @4A66
+VAR unidentifiedZ0Var305 = 0 // @4A67
+VAR unidentifiedZ0Var306 = 0 // @4A68
+VAR unidentifiedZ0Var307 = 0 // @4A69
+VAR unidentifiedZ0Var308 = 0 // @4A6A
+VAR unidentifiedZ0Var309 = 0 // @4A6B
+VAR unidentifiedZ0Var310 = 0 // @4A6C
+VAR unidentifiedZ0Var311 = 0 // @4A6D
+VAR unidentifiedZ0Var312 = 0 // @4A6E
+VAR unidentifiedZ0Var313 = 0 // @4A6F
+VAR unidentifiedZ0Var314 = 0 // @4A70
+VAR unidentifiedZ0Var315 = 0 // @4A71
+VAR unidentifiedZ0Var316 = 0 // @4A72
+VAR unidentifiedZ0Var317 = 0 // @4A73
+VAR unidentifiedZ0Var318 = 0 // @4A74
+VAR unidentifiedZ0Var319 = 0 // @4A75
+VAR unidentifiedZ0Var320 = 0 // @4A76
+VAR unidentifiedZ0Var321 = 0 // @4A77
+VAR unidentifiedZ0Var322 = 0 // @4A78
+VAR unidentifiedZ0Var323 = 0 // @4A79
+VAR unidentifiedZ0Var324 = 0 // @4A7A
+VAR unidentifiedZ0Var325 = 0 // @4A7B
+/** Bit 3 enables the camp icon. */
+VAR nomadCampFlags = 0 // @4A7C
+VAR unidentifiedZ0Var326 = 0 // @4A7D
+VAR unidentifiedZ0Var327 = 0 // @4A7E
+VAR unidentifiedZ0Var328 = 0 // @4A7F
+VAR unidentifiedZ0Var329 = 0 // @4A80
+VAR unidentifiedZ0Var330 = 0 // @4A81
+VAR unidentifiedZ0Var331 = 0 // @4A82
+VAR unidentifiedZ0Var332 = 0 // @4A83
+VAR unidentifiedZ0Var333 = 0 // @4A84
+VAR unidentifiedZ0Var334 = 0 // @4A85
+VAR unidentifiedZ0Var335 = 0 // @4A86
+VAR unidentifiedZ0Var336 = 0 // @4A87
+VAR unidentifiedZ0Var337 = 0 // @4A88
+VAR unidentifiedZ0Var338 = 0 // @4A89
+VAR unidentifiedZ0Var339 = 0 // @4A8A
+VAR unidentifiedZ0Var340 = 0 // @4A8B
+VAR buccaneersBaseGate = 0 // @4A8C
+VAR unidentifiedZ0Var341 = 0 // @4A8D
+VAR unidentifiedZ0Var342 = 0 // @4A8E
+VAR unidentifiedZ0Var343 = 0 // @4A8F
+VAR unidentifiedZ0Var344 = 0 // @4A90
+VAR unidentifiedZ0Var345 = 0 // @4A91
+VAR unidentifiedZ0Var346 = 0 // @4A92
+VAR unidentifiedZ0Var347 = 0 // @4A93
+VAR unidentifiedZ0Var348 = 0 // @4A94
+VAR unidentifiedZ0Var349 = 0 // @4A95
+VAR unidentifiedZ0Var350 = 0 // @4A96
+VAR unidentifiedZ0Var351 = 0 // @4A97
+VAR unidentifiedZ0Var352 = 0 // @4A98
+VAR unidentifiedZ0Var353 = 0 // @4A99
+VAR unidentifiedZ0Var354 = 0 // @4A9A
+VAR unidentifiedZ0Var355 = 0 // @4A9B
+VAR unidentifiedZ0Var356 = 0 // @4A9C
+VAR unidentifiedZ0Var357 = 0 // @4A9D
+VAR unidentifiedZ0Var358 = 0 // @4A9E
+/** Zero enables the camp icon. */
+VAR nomadCampGate = 0 // @4A9F
+/** Bits 0 and 1 hide the keep and caves. */
+VAR easternSitesGate = 0 // @4AA0
+VAR unidentifiedZ0Var359 = 0 // @4AA1
+/** Quest: the party left the Yarash pyramid, cleared. */
+VAR yarashPyramidLeft = 0 // @4AA2
+VAR unidentifiedZ0Var360 = 0 // @4AA3
+VAR unidentifiedZ0Var361 = 0 // @4AA4
+VAR unidentifiedZ0Var362 = 0 // @4AA5
+VAR unidentifiedZ0Var363 = 0 // @4AA6
+VAR unidentifiedZ0Var364 = 0 // @4AA7
+VAR unidentifiedZ0Var365 = 0 // @4AA8
+VAR unidentifiedZ0Var366 = 0 // @4AA9
+VAR unidentifiedZ0Var367 = 0 // @4AAA
+VAR unidentifiedZ0Var368 = 0 // @4AAB
+VAR unidentifiedZ0Var369 = 0 // @4AAC
+VAR unidentifiedZ0Var370 = 0 // @4AAD
+VAR unidentifiedZ0Var371 = 0 // @4AAE
+VAR unidentifiedZ0Var372 = 0 // @4AAF
+VAR unidentifiedZ0Var373 = 0 // @4AB0
+VAR unidentifiedZ0Var374 = 0 // @4AB1
+VAR unidentifiedZ0Var375 = 0 // @4AB2
+/** Quest: the Yarash mission succeeded. */
+VAR yarashMissionDone = 0 // @4AB3
+VAR unidentifiedZ0Var376 = 0 // @4AB4
+VAR unidentifiedZ0Var377 = 0 // @4AB5
+VAR unidentifiedZ0Var378 = 0 // @4AB6
+VAR unidentifiedZ0Var379 = 0 // @4AB7
+VAR unidentifiedZ0Var380 = 0 // @4AB8
+VAR unidentifiedZ0Var381 = 0 // @4AB9
+VAR unidentifiedZ0Var382 = 0 // @4ABA
+VAR unidentifiedZ0Var383 = 0 // @4ABB
+VAR unidentifiedZ0Var384 = 0 // @4ABC
+VAR unidentifiedZ0Var385 = 0 // @4ABD
+VAR unidentifiedZ0Var386 = 0 // @4ABE
+VAR unidentifiedZ0Var387 = 0 // @4ABF
+VAR unidentifiedZ0Var388 = 0 // @4AC0
+VAR unidentifiedZ0Var389 = 0 // @4AC1
+VAR unidentifiedZ0Var390 = 0 // @4AC2
+VAR unidentifiedZ0Var391 = 0 // @4AC3
+VAR unidentifiedZ0Var392 = 0 // @4AC4
+VAR unidentifiedZ0Var393 = 0 // @4AC5
+VAR unidentifiedZ0Var394 = 0 // @4AC6
+VAR unidentifiedZ0Var395 = 0 // @4AC7
+VAR unidentifiedZ0Var396 = 0 // @4AC8
+VAR unidentifiedZ0Var397 = 0 // @4AC9
+VAR unidentifiedZ0Var398 = 0 // @4ACA
+VAR unidentifiedZ0Var399 = 0 // @4ACB
+VAR unidentifiedZ0Var400 = 0 // @4ACC
+VAR unidentifiedZ0Var401 = 0 // @4ACD
+VAR unidentifiedZ0Var402 = 0 // @4ACE
+VAR unidentifiedZ0Var403 = 0 // @4ACF
+VAR unidentifiedZ0Var404 = 0 // @4AD0
+VAR unidentifiedZ0Var405 = 0 // @4AD1
+/** Nonzero enables the camp icon. */
+VAR nomadCampPresent = 0 // @4AD2
+VAR unidentifiedZ0Var406 = 0 // @4AD3
+VAR unidentifiedZ0Var407 = 0 // @4AD4
+VAR unidentifiedZ0Var408 = 0 // @4AD5
+VAR unidentifiedZ0Var409 = 0 // @4AD6
+VAR unidentifiedZ0Var410 = 0 // @4AD7
+VAR unidentifiedZ0Var411 = 0 // @4AD8
+VAR unidentifiedZ0Var412 = 0 // @4AD9
+VAR unidentifiedZ0Var413 = 0 // @4ADA
+VAR unidentifiedZ0Var414 = 0 // @4ADB
+VAR unidentifiedZ0Var415 = 0 // @4ADC
+VAR unidentifiedZ0Var416 = 0 // @4ADD
+VAR unidentifiedZ0Var417 = 0 // @4ADE
+VAR unidentifiedZ0Var418 = 0 // @4ADF
+VAR unidentifiedZ0Var419 = 0 // @4AE0
+VAR unidentifiedZ0Var420 = 0 // @4AE1
+VAR unidentifiedZ0Var421 = 0 // @4AE2
+VAR unidentifiedZ0Var422 = 0 // @4AE3
+VAR unidentifiedZ0Var423 = 0 // @4AE4
+VAR unidentifiedZ0Var424 = 0 // @4AE5
+VAR unidentifiedZ0Var425 = 0 // @4AE6
+VAR unidentifiedZ0Var426 = 0 // @4AE7
+VAR unidentifiedZ0Var427 = 0 // @4AE8
+VAR unidentifiedZ0Var428 = 0 // @4AE9
+VAR unidentifiedZ0Var429 = 0 // @4AEA
+VAR unidentifiedZ0Var430 = 0 // @4AEB
+VAR unidentifiedZ0Var431 = 0 // @4AEC
+VAR unidentifiedZ0Var432 = 0 // @4AED
+VAR unidentifiedZ0Var433 = 0 // @4AEE
+VAR unidentifiedZ0Var434 = 0 // @4AEF
+VAR unidentifiedZ0Var435 = 0 // @4AF0
+VAR unidentifiedZ0Var436 = 0 // @4AF1
+VAR unidentifiedZ0Var437 = 0 // @4AF2
+VAR unidentifiedZ0Var438 = 0 // @4AF3
+VAR unidentifiedZ0Var439 = 0 // @4AF4
+VAR unidentifiedZ0Var440 = 0 // @4AF5
+VAR unidentifiedZ0Var441 = 0 // @4AF6
+VAR unidentifiedZ0Var442 = 0 // @4AF7
+VAR unidentifiedZ0Var443 = 0 // @4AF8
+VAR unidentifiedZ0Var444 = 0 // @4AF9
+VAR savedWallSetId1 = 0 // @4AFA
+VAR savedMenuPrefix1 = 0 // @4AFA
+VAR savedWallSetId2 = 0 // @4AFB
+VAR savedMenuPrefix2 = 0 // @4AFB
+VAR savedWallSetId3 = 0 // @4AFC
+VAR savedMenuPrefix3 = 0 // @4AFC
+VAR savedSymbolSlot1 = 0 // @4AFD
+VAR savedMenuPrefix4 = 0 // @4AFD
+VAR savedSymbolSlot2 = 0 // @4AFE
+VAR savedMenuPrefix5 = 0 // @4AFE
+VAR savedSymbolSlot3 = 0 // @4AFF
+VAR savedMenuAnimation = 0 // @4AFF
+VAR unidentifiedZ0Var445 = 0 // @4B00
+VAR unidentifiedZ0Var446 = 0 // @4B01
+VAR unidentifiedZ0Var447 = 0 // @4B02
+VAR unidentifiedZ0Var448 = 0 // @4B03
+VAR unidentifiedZ0Var449 = 0 // @4B04
+VAR unidentifiedZ0Var450 = 0 // @4B05
+VAR unidentifiedZ0Var451 = 0 // @4B06
+VAR unidentifiedZ0Var452 = 0 // @4B07
+VAR unidentifiedZ0Var453 = 0 // @4B08
+VAR unidentifiedZ0Var454 = 0 // @4B09
+VAR unidentifiedZ0Var455 = 0 // @4B0A
+VAR unidentifiedZ0Var456 = 0 // @4B0B
+VAR unidentifiedZ0Var457 = 0 // @4B0C
+VAR unidentifiedZ0Var458 = 0 // @4B0D
+VAR unidentifiedZ0Var459 = 0 // @4B0E
+VAR unidentifiedZ0Var460 = 0 // @4B0F
+VAR unidentifiedZ0Var461 = 0 // @4B10
+VAR unidentifiedZ0Var462 = 0 // @4B11
+VAR unidentifiedZ0Var463 = 0 // @4B12
+VAR unidentifiedZ0Var464 = 0 // @4B13
+VAR unidentifiedZ0Var465 = 0 // @4B14
+VAR unidentifiedZ0Var466 = 0 // @4B15
+VAR unidentifiedZ0Var467 = 0 // @4B16
+VAR unidentifiedZ0Var468 = 0 // @4B17
+VAR unidentifiedZ0Var469 = 0 // @4B18
+VAR unidentifiedZ0Var470 = 0 // @4B19
+VAR unidentifiedZ0Var471 = 0 // @4B1A
+VAR unidentifiedZ0Var472 = 0 // @4B1B
+VAR unidentifiedZ0Var473 = 0 // @4B1C
+VAR unidentifiedZ0Var474 = 0 // @4B1D
+VAR unidentifiedZ0Var475 = 0 // @4B1E
+VAR unidentifiedZ0Var476 = 0 // @4B1F
+VAR unidentifiedZ0Var477 = 0 // @4B20
+VAR unidentifiedZ0Var478 = 0 // @4B21
+VAR unidentifiedZ0Var479 = 0 // @4B22
+VAR unidentifiedZ0Var480 = 0 // @4B23
+VAR unidentifiedZ0Var481 = 0 // @4B24
+VAR unidentifiedZ0Var482 = 0 // @4B25
+VAR unidentifiedZ0Var483 = 0 // @4B26
+VAR unidentifiedZ0Var484 = 0 // @4B27
+VAR unidentifiedZ0Var485 = 0 // @4B28
+VAR unidentifiedZ0Var486 = 0 // @4B29
+VAR unidentifiedZ0Var487 = 0 // @4B2A
+VAR unidentifiedZ0Var488 = 0 // @4B2B
+VAR unidentifiedZ0Var489 = 0 // @4B2C
+VAR unidentifiedZ0Var490 = 0 // @4B2D
+VAR unidentifiedZ0Var491 = 0 // @4B2E
+VAR unidentifiedZ0Var492 = 0 // @4B2F
+VAR unidentifiedZ0Var493 = 0 // @4B30
+VAR unidentifiedZ0Var494 = 0 // @4B31
+VAR unidentifiedZ0Var495 = 0 // @4B32
+VAR unidentifiedZ0Var496 = 0 // @4B33
+VAR unidentifiedZ0Var497 = 0 // @4B34
+VAR unidentifiedZ0Var498 = 0 // @4B35
+VAR unidentifiedZ0Var499 = 0 // @4B36
+VAR unidentifiedZ0Var500 = 0 // @4B37
+VAR unidentifiedZ0Var501 = 0 // @4B38
+VAR unidentifiedZ0Var502 = 0 // @4B39
+VAR unidentifiedZ0Var503 = 0 // @4B3A
+VAR unidentifiedZ0Var504 = 0 // @4B3B
+VAR unidentifiedZ0Var505 = 0 // @4B3C
+VAR unidentifiedZ0Var506 = 0 // @4B3D
+VAR unidentifiedZ0Var507 = 0 // @4B3E
+VAR unidentifiedZ0Var508 = 0 // @4B3F
+VAR unidentifiedZ0Var509 = 0 // @4B40
+VAR unidentifiedZ0Var510 = 0 // @4B41
+VAR unidentifiedZ0Var511 = 0 // @4B42
+VAR unidentifiedZ0Var512 = 0 // @4B43
+VAR unidentifiedZ0Var513 = 0 // @4B44
+VAR unidentifiedZ0Var514 = 0 // @4B45
+VAR unidentifiedZ0Var515 = 0 // @4B46
+VAR unidentifiedZ0Var516 = 0 // @4B47
+VAR unidentifiedZ0Var517 = 0 // @4B48
+VAR unidentifiedZ0Var518 = 0 // @4B49
+VAR unidentifiedZ0Var519 = 0 // @4B4A
+VAR unidentifiedZ0Var520 = 0 // @4B4B
+VAR unidentifiedZ0Var521 = 0 // @4B4C
+VAR unidentifiedZ0Var522 = 0 // @4B4D
+VAR unidentifiedZ0Var523 = 0 // @4B4E
+VAR unidentifiedZ0Var524 = 0 // @4B4F
+VAR unidentifiedZ0Var525 = 0 // @4B50
+VAR unidentifiedZ0Var526 = 0 // @4B51
+VAR unidentifiedZ0Var527 = 0 // @4B52
+VAR unidentifiedZ0Var528 = 0 // @4B53
+VAR unidentifiedZ0Var529 = 0 // @4B54
+VAR unidentifiedZ0Var530 = 0 // @4B55
+VAR unidentifiedZ0Var531 = 0 // @4B56
+VAR unidentifiedZ0Var532 = 0 // @4B57
+VAR unidentifiedZ0Var533 = 0 // @4B58
+VAR unidentifiedZ0Var534 = 0 // @4B59
+VAR unidentifiedZ0Var535 = 0 // @4B5A
+VAR unidentifiedZ0Var536 = 0 // @4B5B
+VAR unidentifiedZ0Var537 = 0 // @4B5C
+VAR unidentifiedZ0Var538 = 0 // @4B5D
+VAR unidentifiedZ0Var539 = 0 // @4B5E
+VAR unidentifiedZ0Var540 = 0 // @4B5F
+VAR unidentifiedZ0Var541 = 0 // @4B60
+VAR unidentifiedZ0Var542 = 0 // @4B61
+VAR unidentifiedZ0Var543 = 0 // @4B62
+VAR unidentifiedZ0Var544 = 0 // @4B63
+VAR unidentifiedZ0Var545 = 0 // @4B64
+VAR unidentifiedZ0Var546 = 0 // @4B65
+VAR unidentifiedZ0Var547 = 0 // @4B66
+VAR unidentifiedZ0Var548 = 0 // @4B67
+VAR unidentifiedZ0Var549 = 0 // @4B68
+VAR unidentifiedZ0Var550 = 0 // @4B69
+VAR unidentifiedZ0Var551 = 0 // @4B6A
+VAR unidentifiedZ0Var552 = 0 // @4B6B
+VAR unidentifiedZ0Var553 = 0 // @4B6C
+VAR unidentifiedZ0Var554 = 0 // @4B6D
+VAR unidentifiedZ0Var555 = 0 // @4B6E
+VAR unidentifiedZ0Var556 = 0 // @4B6F
+VAR unidentifiedZ0Var557 = 0 // @4B70
+VAR unidentifiedZ0Var558 = 0 // @4B71
+VAR unidentifiedZ0Var559 = 0 // @4B72
+VAR unidentifiedZ0Var560 = 0 // @4B73
+VAR unidentifiedZ0Var561 = 0 // @4B74
+VAR unidentifiedZ0Var562 = 0 // @4B75
+VAR unidentifiedZ0Var563 = 0 // @4B76
+VAR unidentifiedZ0Var564 = 0 // @4B77
+VAR unidentifiedZ0Var565 = 0 // @4B78
+VAR unidentifiedZ0Var566 = 0 // @4B79
+VAR unidentifiedZ0Var567 = 0 // @4B7A
+VAR unidentifiedZ0Var568 = 0 // @4B7B
+VAR unidentifiedZ0Var569 = 0 // @4B7C
+VAR unidentifiedZ0Var570 = 0 // @4B7D
+VAR unidentifiedZ0Var571 = 0 // @4B7E
+VAR unidentifiedZ0Var572 = 0 // @4B7F
+VAR unidentifiedZ0Var573 = 0 // @4B80
+VAR unidentifiedZ0Var574 = 0 // @4B81
+VAR unidentifiedZ0Var575 = 0 // @4B82
+VAR unidentifiedZ0Var576 = 0 // @4B83
+VAR unidentifiedZ0Var577 = 0 // @4B84
+VAR unidentifiedZ0Var578 = 0 // @4B85
+VAR unidentifiedZ0Var579 = 0 // @4B86
+VAR unidentifiedZ0Var580 = 0 // @4B87
+VAR unidentifiedZ0Var581 = 0 // @4B88
+VAR unidentifiedZ0Var582 = 0 // @4B89
+VAR unidentifiedZ0Var583 = 0 // @4B8A
+VAR unidentifiedZ0Var584 = 0 // @4B8B
+VAR unidentifiedZ0Var585 = 0 // @4B8C
+VAR unidentifiedZ0Var586 = 0 // @4B8D
+VAR unidentifiedZ0Var587 = 0 // @4B8E
+VAR unidentifiedZ0Var588 = 0 // @4B8F
+VAR unidentifiedZ0Var589 = 0 // @4B90
+VAR unidentifiedZ0Var590 = 0 // @4B91
+VAR unidentifiedZ0Var591 = 0 // @4B92
+VAR unidentifiedZ0Var592 = 0 // @4B93
+VAR unidentifiedZ0Var593 = 0 // @4B94
+VAR unidentifiedZ0Var594 = 0 // @4B95
+VAR unidentifiedZ0Var595 = 0 // @4B96
+VAR unidentifiedZ0Var596 = 0 // @4B97
+VAR unidentifiedZ0Var597 = 0 // @4B98
+VAR unidentifiedZ0Var598 = 0 // @4B99
+VAR unidentifiedZ0Var599 = 0 // @4B9A
+VAR unidentifiedZ0Var600 = 0 // @4B9B
+VAR unidentifiedZ0Var601 = 0 // @4B9C
+VAR unidentifiedZ0Var602 = 0 // @4B9D
+VAR unidentifiedZ0Var603 = 0 // @4B9E
+VAR unidentifiedZ0Var604 = 0 // @4B9F
+VAR unidentifiedZ0Var605 = 0 // @4BA0
+VAR unidentifiedZ0Var606 = 0 // @4BA1
+VAR unidentifiedZ0Var607 = 0 // @4BA2
+VAR unidentifiedZ0Var608 = 0 // @4BA3
+VAR unidentifiedZ0Var609 = 0 // @4BA4
+VAR unidentifiedZ0Var610 = 0 // @4BA5
+VAR unidentifiedZ0Var611 = 0 // @4BA6
+VAR unidentifiedZ0Var612 = 0 // @4BA7
+VAR unidentifiedZ0Var613 = 0 // @4BA8
+VAR unidentifiedZ0Var614 = 0 // @4BA9
+VAR unidentifiedZ0Var615 = 0 // @4BAA
+VAR unidentifiedZ0Var616 = 0 // @4BAB
+VAR unidentifiedZ0Var617 = 0 // @4BAC
+VAR unidentifiedZ0Var618 = 0 // @4BAD
+VAR unidentifiedZ0Var619 = 0 // @4BAE
+VAR unidentifiedZ0Var620 = 0 // @4BAF
+VAR unidentifiedZ0Var621 = 0 // @4BB0
+VAR unidentifiedZ0Var622 = 0 // @4BB1
+VAR unidentifiedZ0Var623 = 0 // @4BB2
+VAR unidentifiedZ0Var624 = 0 // @4BB3
+VAR unidentifiedZ0Var625 = 0 // @4BB4
+VAR unidentifiedZ0Var626 = 0 // @4BB5
+VAR unidentifiedZ0Var627 = 0 // @4BB6
+VAR unidentifiedZ0Var628 = 0 // @4BB7
+VAR unidentifiedZ0Var629 = 0 // @4BB8
+VAR unidentifiedZ0Var630 = 0 // @4BB9
+VAR unidentifiedZ0Var631 = 0 // @4BBA
+VAR unidentifiedZ0Var632 = 0 // @4BBB
+VAR unidentifiedZ0Var633 = 0 // @4BBC
+VAR unidentifiedZ0Var634 = 0 // @4BBD
+VAR unidentifiedZ0Var635 = 0 // @4BBE
+VAR unidentifiedZ0Var636 = 0 // @4BBF
+VAR unidentifiedZ0Var637 = 0 // @4BC0
+VAR unidentifiedZ0Var638 = 0 // @4BC1
+VAR unidentifiedZ0Var639 = 0 // @4BC2
+VAR unidentifiedZ0Var640 = 0 // @4BC3
+VAR unidentifiedZ0Var641 = 0 // @4BC4
+VAR unidentifiedZ0Var642 = 0 // @4BC5
+VAR unidentifiedZ0Var643 = 0 // @4BC6
+VAR unidentifiedZ0Var644 = 0 // @4BC7
+VAR unidentifiedZ0Var645 = 0 // @4BC8
+VAR unidentifiedZ0Var646 = 0 // @4BC9
+VAR unidentifiedZ0Var647 = 0 // @4BCA
+VAR unidentifiedZ0Var648 = 0 // @4BCB
+VAR unidentifiedZ0Var649 = 0 // @4BCC
+VAR unidentifiedZ0Var650 = 0 // @4BCD
+VAR unidentifiedZ0Var651 = 0 // @4BCE
+VAR unidentifiedZ0Var652 = 0 // @4BCF
+VAR unidentifiedZ0Var653 = 0 // @4BD0
+VAR unidentifiedZ0Var654 = 0 // @4BD1
+VAR unidentifiedZ0Var655 = 0 // @4BD2
+VAR unidentifiedZ0Var656 = 0 // @4BD3
+VAR unidentifiedZ0Var657 = 0 // @4BD4
+VAR unidentifiedZ0Var658 = 0 // @4BD5
+VAR unidentifiedZ0Var659 = 0 // @4BD6
+VAR unidentifiedZ0Var660 = 0 // @4BD7
+VAR unidentifiedZ0Var661 = 0 // @4BD8
+VAR unidentifiedZ0Var662 = 0 // @4BD9
+VAR unidentifiedZ0Var663 = 0 // @4BDA
+VAR unidentifiedZ0Var664 = 0 // @4BDB
+VAR unidentifiedZ0Var665 = 0 // @4BDC
+VAR unidentifiedZ0Var666 = 0 // @4BDD
+VAR unidentifiedZ0Var667 = 0 // @4BDE
+VAR unidentifiedZ0Var668 = 0 // @4BDF
+VAR unidentifiedZ0Var669 = 0 // @4BE0
+VAR unidentifiedZ0Var670 = 0 // @4BE1
+VAR unidentifiedZ0Var671 = 0 // @4BE2
+VAR unidentifiedZ0Var672 = 0 // @4BE3
+VAR unidentifiedZ0Var673 = 0 // @4BE4
+VAR unidentifiedZ0Var674 = 0 // @4BE5
+VAR unidentifiedZ0Var675 = 0 // @4BE6
+VAR unidentifiedZ0Var676 = 0 // @4BE7
+VAR unidentifiedZ0Var677 = 0 // @4BE8
+VAR unidentifiedZ0Var678 = 0 // @4BE9
+VAR unidentifiedZ0Var679 = 0 // @4BEA
+VAR unidentifiedZ0Var680 = 0 // @4BEB
+VAR unidentifiedZ0Var681 = 0 // @4BEC
+VAR unidentifiedZ0Var682 = 0 // @4BED
+VAR unidentifiedZ0Var683 = 0 // @4BEE
+VAR unidentifiedZ0Var684 = 0 // @4BEF
+VAR unidentifiedZ0Var685 = 0 // @4BF0
+VAR unidentifiedZ0Var686 = 0 // @4BF1
+VAR unidentifiedZ0Var687 = 0 // @4BF2
+VAR unidentifiedZ0Var688 = 0 // @4BF3
+VAR unidentifiedZ0Var689 = 0 // @4BF4
+VAR unidentifiedZ0Var690 = 0 // @4BF5
+VAR unidentifiedZ0Var691 = 0 // @4BF6
+VAR unidentifiedZ0Var692 = 0 // @4BF7
+VAR unidentifiedZ0Var693 = 0 // @4BF8
+VAR unidentifiedZ0Var694 = 0 // @4BF9
+VAR unidentifiedZ0Var695 = 0 // @4BFA
+VAR unidentifiedZ0Var696 = 0 // @4BFB
+VAR unidentifiedZ0Var697 = 0 // @4BFC
+VAR unidentifiedZ0Var698 = 0 // @4BFD
+VAR unidentifiedZ0Var699 = 0 // @4BFE
+VAR unidentifiedZ0Var700 = 0 // @4BFF
+VAR unidentifiedZ0Var701 = 0 // @4C00
+VAR unidentifiedZ0Var702 = 0 // @4C01
+VAR unidentifiedZ0Var703 = 0 // @4C02
+VAR unidentifiedZ0Var704 = 0 // @4C03
+VAR unidentifiedZ0Var705 = 0 // @4C04
+VAR unidentifiedZ0Var706 = 0 // @4C05
+VAR unidentifiedZ0Var707 = 0 // @4C06
+VAR unidentifiedZ0Var708 = 0 // @4C07
+VAR unidentifiedZ0Var709 = 0 // @4C08
+VAR unidentifiedZ0Var710 = 0 // @4C09
+VAR unidentifiedZ0Var711 = 0 // @4C0A
+VAR unidentifiedZ0Var712 = 0 // @4C0B
+VAR unidentifiedZ0Var713 = 0 // @4C0C
+VAR unidentifiedZ0Var714 = 0 // @4C0D
+VAR unidentifiedZ0Var715 = 0 // @4C0E
+VAR unidentifiedZ0Var716 = 0 // @4C0F
+VAR unidentifiedZ0Var717 = 0 // @4C10
+VAR unidentifiedZ0Var718 = 0 // @4C11
+VAR unidentifiedZ0Var719 = 0 // @4C12
+VAR unidentifiedZ0Var720 = 0 // @4C13
+VAR unidentifiedZ0Var721 = 0 // @4C14
+VAR unidentifiedZ0Var722 = 0 // @4C15
+VAR unidentifiedZ0Var723 = 0 // @4C16
+VAR unidentifiedZ0Var724 = 0 // @4C17
+VAR unidentifiedZ0Var725 = 0 // @4C18
+VAR unidentifiedZ0Var726 = 0 // @4C19
+VAR unidentifiedZ0Var727 = 0 // @4C1A
+VAR unidentifiedZ0Var728 = 0 // @4C1B
+VAR unidentifiedZ0Var729 = 0 // @4C1C
+VAR unidentifiedZ0Var730 = 0 // @4C1D
+VAR unidentifiedZ0Var731 = 0 // @4C1E
+VAR unidentifiedZ0Var732 = 0 // @4C1F
+VAR unidentifiedZ0Var733 = 0 // @4C20
+VAR unidentifiedZ0Var734 = 0 // @4C21
+VAR unidentifiedZ0Var735 = 0 // @4C22
+VAR unidentifiedZ0Var736 = 0 // @4C23
+VAR unidentifiedZ0Var737 = 0 // @4C24
+VAR unidentifiedZ0Var738 = 0 // @4C25
+VAR unidentifiedZ0Var739 = 0 // @4C26
+VAR unidentifiedZ0Var740 = 0 // @4C27
+VAR unidentifiedZ0Var741 = 0 // @4C28
+VAR unidentifiedZ0Var742 = 0 // @4C29
+VAR unidentifiedZ0Var743 = 0 // @4C2A
+VAR unidentifiedZ0Var744 = 0 // @4C2B
+VAR unidentifiedZ0Var745 = 0 // @4C2C
+VAR unidentifiedZ0Var746 = 0 // @4C2D
+VAR unidentifiedZ0Var747 = 0 // @4C2E
+VAR unidentifiedZ0Var748 = 0 // @4C2F
+VAR unidentifiedZ0Var749 = 0 // @4C30
+VAR unidentifiedZ0Var750 = 0 // @4C31
+VAR unidentifiedZ0Var751 = 0 // @4C32
+VAR unidentifiedZ0Var752 = 0 // @4C33
+VAR unidentifiedZ0Var753 = 0 // @4C34
+VAR unidentifiedZ0Var754 = 0 // @4C35
+VAR unidentifiedZ0Var755 = 0 // @4C36
+VAR unidentifiedZ0Var756 = 0 // @4C37
+VAR unidentifiedZ0Var757 = 0 // @4C38
+VAR unidentifiedZ0Var758 = 0 // @4C39
+VAR unidentifiedZ0Var759 = 0 // @4C3A
+VAR unidentifiedZ0Var760 = 0 // @4C3B
+VAR unidentifiedZ0Var761 = 0 // @4C3C
+VAR unidentifiedZ0Var762 = 0 // @4C3D
+VAR unidentifiedZ0Var763 = 0 // @4C3E
+VAR unidentifiedZ0Var764 = 0 // @4C3F
+VAR unidentifiedZ0Var765 = 0 // @4C40
+VAR unidentifiedZ0Var766 = 0 // @4C41
+VAR unidentifiedZ0Var767 = 0 // @4C42
+VAR unidentifiedZ0Var768 = 0 // @4C43
+VAR unidentifiedZ0Var769 = 0 // @4C44
+VAR unidentifiedZ0Var770 = 0 // @4C45
+VAR unidentifiedZ0Var771 = 0 // @4C46
+VAR unidentifiedZ0Var772 = 0 // @4C47
+VAR unidentifiedZ0Var773 = 0 // @4C48
+VAR unidentifiedZ0Var774 = 0 // @4C49
+VAR unidentifiedZ0Var775 = 0 // @4C4A
+VAR unidentifiedZ0Var776 = 0 // @4C4B
+VAR unidentifiedZ0Var777 = 0 // @4C4C
+VAR unidentifiedZ0Var778 = 0 // @4C4D
+VAR unidentifiedZ0Var779 = 0 // @4C4E
+VAR unidentifiedZ0Var780 = 0 // @4C4F
+VAR unidentifiedZ0Var781 = 0 // @4C50
+VAR unidentifiedZ0Var782 = 0 // @4C51
+VAR unidentifiedZ0Var783 = 0 // @4C52
+VAR unidentifiedZ0Var784 = 0 // @4C53
+VAR unidentifiedZ0Var785 = 0 // @4C54
+VAR unidentifiedZ0Var786 = 0 // @4C55
+VAR unidentifiedZ0Var787 = 0 // @4C56
+VAR unidentifiedZ0Var788 = 0 // @4C57
+VAR unidentifiedZ0Var789 = 0 // @4C58
+VAR unidentifiedZ0Var790 = 0 // @4C59
+VAR unidentifiedZ0Var791 = 0 // @4C5A
+VAR unidentifiedZ0Var792 = 0 // @4C5B
+VAR unidentifiedZ0Var793 = 0 // @4C5C
+VAR unidentifiedZ0Var794 = 0 // @4C5D
+VAR unidentifiedZ0Var795 = 0 // @4C5E
+VAR unidentifiedZ0Var796 = 0 // @4C5F
+VAR unidentifiedZ0Var797 = 0 // @4C60
+VAR unidentifiedZ0Var798 = 0 // @4C61
+VAR unidentifiedZ0Var799 = 0 // @4C62
+VAR unidentifiedZ0Var800 = 0 // @4C63
+VAR unidentifiedZ0Var801 = 0 // @4C64
+VAR unidentifiedZ0Var802 = 0 // @4C65
+VAR unidentifiedZ0Var803 = 0 // @4C66
+VAR unidentifiedZ0Var804 = 0 // @4C67
+VAR unidentifiedZ0Var805 = 0 // @4C68
+VAR unidentifiedZ0Var806 = 0 // @4C69
+VAR unidentifiedZ0Var807 = 0 // @4C6A
+VAR unidentifiedZ0Var808 = 0 // @4C6B
+VAR unidentifiedZ0Var809 = 0 // @4C6C
+VAR unidentifiedZ0Var810 = 0 // @4C6D
+VAR unidentifiedZ0Var811 = 0 // @4C6E
+VAR unidentifiedZ0Var812 = 0 // @4C6F
+VAR unidentifiedZ0Var813 = 0 // @4C70
+VAR unidentifiedZ0Var814 = 0 // @4C71
+VAR unidentifiedZ0Var815 = 0 // @4C72
+VAR unidentifiedZ0Var816 = 0 // @4C73
+VAR unidentifiedZ0Var817 = 0 // @4C74
+VAR unidentifiedZ0Var818 = 0 // @4C75
+VAR unidentifiedZ0Var819 = 0 // @4C76
+VAR unidentifiedZ0Var820 = 0 // @4C77
+VAR unidentifiedZ0Var821 = 0 // @4C78
+VAR unidentifiedZ0Var822 = 0 // @4C79
+VAR unidentifiedZ0Var823 = 0 // @4C7A
+VAR unidentifiedZ0Var824 = 0 // @4C7B
+VAR unidentifiedZ0Var825 = 0 // @4C7C
+VAR unidentifiedZ0Var826 = 0 // @4C7D
+VAR unidentifiedZ0Var827 = 0 // @4C7E
+VAR unidentifiedZ0Var828 = 0 // @4C7F
+VAR unidentifiedZ0Var829 = 0 // @4C80
+VAR unidentifiedZ0Var830 = 0 // @4C81
+VAR unidentifiedZ0Var831 = 0 // @4C82
+VAR unidentifiedZ0Var832 = 0 // @4C83
+VAR unidentifiedZ0Var833 = 0 // @4C84
+VAR unidentifiedZ0Var834 = 0 // @4C85
+VAR unidentifiedZ0Var835 = 0 // @4C86
+VAR unidentifiedZ0Var836 = 0 // @4C87
+VAR unidentifiedZ0Var837 = 0 // @4C88
+VAR unidentifiedZ0Var838 = 0 // @4C89
+VAR unidentifiedZ0Var839 = 0 // @4C8A
+VAR unidentifiedZ0Var840 = 0 // @4C8B
+VAR unidentifiedZ0Var841 = 0 // @4C8C
+VAR unidentifiedZ0Var842 = 0 // @4C8D
+VAR unidentifiedZ0Var843 = 0 // @4C8E
+VAR unidentifiedZ0Var844 = 0 // @4C8F
+VAR unidentifiedZ0Var845 = 0 // @4C90
+VAR unidentifiedZ0Var846 = 0 // @4C91
+VAR unidentifiedZ0Var847 = 0 // @4C92
+VAR unidentifiedZ0Var848 = 0 // @4C93
+VAR unidentifiedZ0Var849 = 0 // @4C94
+VAR unidentifiedZ0Var850 = 0 // @4C95
+VAR unidentifiedZ0Var851 = 0 // @4C96
+VAR unidentifiedZ0Var852 = 0 // @4C97
+VAR unidentifiedZ0Var853 = 0 // @4C98
+VAR unidentifiedZ0Var854 = 0 // @4C99
+VAR unidentifiedZ0Var855 = 0 // @4C9A
+VAR unidentifiedZ0Var856 = 0 // @4C9B
+VAR unidentifiedZ0Var857 = 0 // @4C9C
+VAR unidentifiedZ0Var858 = 0 // @4C9D
+VAR unidentifiedZ0Var859 = 0 // @4C9E
+VAR unidentifiedZ0Var860 = 0 // @4C9F
+VAR unidentifiedZ0Var861 = 0 // @4CA0
+VAR unidentifiedZ0Var862 = 0 // @4CA1
+VAR unidentifiedZ0Var863 = 0 // @4CA2
+VAR unidentifiedZ0Var864 = 0 // @4CA3
+VAR unidentifiedZ0Var865 = 0 // @4CA4
+VAR unidentifiedZ0Var866 = 0 // @4CA5
+VAR unidentifiedZ0Var867 = 0 // @4CA6
+VAR unidentifiedZ0Var868 = 0 // @4CA7
+VAR unidentifiedZ0Var869 = 0 // @4CA8
+VAR unidentifiedZ0Var870 = 0 // @4CA9
+VAR unidentifiedZ0Var871 = 0 // @4CAA
+VAR unidentifiedZ0Var872 = 0 // @4CAB
+VAR unidentifiedZ0Var873 = 0 // @4CAC
+VAR unidentifiedZ0Var874 = 0 // @4CAD
+VAR unidentifiedZ0Var875 = 0 // @4CAE
+VAR unidentifiedZ0Var876 = 0 // @4CAF
+VAR unidentifiedZ0Var877 = 0 // @4CB0
+VAR unidentifiedZ0Var878 = 0 // @4CB1
+VAR unidentifiedZ0Var879 = 0 // @4CB2
+VAR unidentifiedZ0Var880 = 0 // @4CB3
+VAR unidentifiedZ0Var881 = 0 // @4CB4
+VAR unidentifiedZ0Var882 = 0 // @4CB5
+VAR unidentifiedZ0Var883 = 0 // @4CB6
+VAR unidentifiedZ0Var884 = 0 // @4CB7
+VAR unidentifiedZ0Var885 = 0 // @4CB8
+VAR unidentifiedZ0Var886 = 0 // @4CB9
+VAR unidentifiedZ0Var887 = 0 // @4CBA
+VAR unidentifiedZ0Var888 = 0 // @4CBB
+VAR unidentifiedZ0Var889 = 0 // @4CBC
+VAR unidentifiedZ0Var890 = 0 // @4CBD
+VAR unidentifiedZ0Var891 = 0 // @4CBE
+VAR unidentifiedZ0Var892 = 0 // @4CBF
+VAR unidentifiedZ0Var893 = 0 // @4CC0
+VAR unidentifiedZ0Var894 = 0 // @4CC1
+VAR unidentifiedZ0Var895 = 0 // @4CC2
+VAR unidentifiedZ0Var896 = 0 // @4CC3
+VAR unidentifiedZ0Var897 = 0 // @4CC4
+VAR unidentifiedZ0Var898 = 0 // @4CC5
+VAR unidentifiedZ0Var899 = 0 // @4CC6
+VAR unidentifiedZ0Var900 = 0 // @4CC7
+VAR unidentifiedZ0Var901 = 0 // @4CC8
+VAR unidentifiedZ0Var902 = 0 // @4CC9
+VAR unidentifiedZ0Var903 = 0 // @4CCA
+VAR unidentifiedZ0Var904 = 0 // @4CCB
+VAR unidentifiedZ0Var905 = 0 // @4CCC
+VAR unidentifiedZ0Var906 = 0 // @4CCD
+VAR unidentifiedZ0Var907 = 0 // @4CCE
+VAR unidentifiedZ0Var908 = 0 // @4CCF
+VAR unidentifiedZ0Var909 = 0 // @4CD0
+VAR unidentifiedZ0Var910 = 0 // @4CD1
+VAR unidentifiedZ0Var911 = 0 // @4CD2
+VAR unidentifiedZ0Var912 = 0 // @4CD3
+VAR unidentifiedZ0Var913 = 0 // @4CD4
+VAR unidentifiedZ0Var914 = 0 // @4CD5
+VAR unidentifiedZ0Var915 = 0 // @4CD6
+VAR unidentifiedZ0Var916 = 0 // @4CD7
+VAR unidentifiedZ0Var917 = 0 // @4CD8
+VAR unidentifiedZ0Var918 = 0 // @4CD9
+VAR unidentifiedZ0Var919 = 0 // @4CDA
+VAR unidentifiedZ0Var920 = 0 // @4CDB
+VAR unidentifiedZ0Var921 = 0 // @4CDC
+VAR unidentifiedZ0Var922 = 0 // @4CDD
+VAR unidentifiedZ0Var923 = 0 // @4CDE
+VAR unidentifiedZ0Var924 = 0 // @4CDF
+VAR unidentifiedZ0Var925 = 0 // @4CE0
+VAR unidentifiedZ0Var926 = 0 // @4CE1
+VAR unidentifiedZ0Var927 = 0 // @4CE2
+VAR unidentifiedZ0Var928 = 0 // @4CE3
+VAR unidentifiedZ0Var929 = 0 // @4CE4
+VAR unidentifiedZ0Var930 = 0 // @4CE5
+VAR unidentifiedZ0Var931 = 0 // @4CE6
+VAR unidentifiedZ0Var932 = 0 // @4CE7
+VAR unidentifiedZ0Var933 = 0 // @4CE8
+VAR unidentifiedZ0Var934 = 0 // @4CE9
+VAR unidentifiedZ0Var935 = 0 // @4CEA
+VAR unidentifiedZ0Var936 = 0 // @4CEB
+VAR unidentifiedZ0Var937 = 0 // @4CEC
+VAR unidentifiedZ0Var938 = 0 // @4CED
+VAR unidentifiedZ0Var939 = 0 // @4CEE
+VAR unidentifiedZ0Var940 = 0 // @4CEF
+VAR unidentifiedZ0Var941 = 0 // @4CF0
+VAR unidentifiedZ0Var942 = 0 // @4CF1
+VAR unidentifiedZ0Var943 = 0 // @4CF2
+VAR unidentifiedZ0Var944 = 0 // @4CF3
+VAR unidentifiedZ0Var945 = 0 // @4CF4
+VAR unidentifiedZ0Var946 = 0 // @4CF5
+VAR unidentifiedZ0Var947 = 0 // @4CF6
+VAR unidentifiedZ0Var948 = 0 // @4CF7
+VAR unidentifiedZ0Var949 = 0 // @4CF8
+VAR unidentifiedZ0Var950 = 0 // @4CF9
+VAR unidentifiedZ0Var951 = 0 // @4CFA
+VAR unidentifiedZ0Var952 = 0 // @4CFB
+VAR unidentifiedZ0Var953 = 0 // @4CFC
+VAR unidentifiedZ0Var954 = 0 // @4CFD
+VAR unidentifiedZ0Var955 = 0 // @4CFE
+VAR unidentifiedZ0Var956 = 0 // @4CFF
+
+/* #endregion ZONE 0 */
+
+/* #region ZONE 1 */
+
+/** character name */
 VAR curCharName = '' // $str@6B00
 VAR dumpOnNameClear = false // @6B00 (write only)
-VAR curCharConCur = 0 // @6B18
-VAR curCharSaves[C_Save.PETRIFICATION] = 0 // @6B9B
-VAR curCharLevelHighest = 0 // @6BA0
-VAR curCharThiefSkills = [null, 0, 0, 0, 0, 0, 0, 0, 0] // @6BA4 (unused), @6BA5, @6BA6, @6BA7, @6BA8, @6BA9, @6BAA, @6BAB, @6BAC
-/* bit 7: a non-player character */
-CONST npc_non_player_bit = 0x80 // 10000000
-/* bits 0-6: morale */
-CONST npc_morale_mask = 0x7F // 01111111
-/* Animated NPC or mirror-duel clone; prior morale is not restored. */
-CONST npc_animated_creature = 178;
-/* Animated party member or charm marker; removal resets it to zero. */
-CONST npc_animated_member = 179;
+/** constitution */
+VAR curCharConCur = 0 // @6B18 (read only)
+/* currently memorized */
+VAR curCharMemSpell1 = 0 // @6B20 (write only)
+VAR curCharMemSpell2 = 0 // @6B21 (write only)
+VAR curCharMemSpell3 = 0 // @6B22 (write only)
+VAR curCharMemSpell4 = 0 // @6B23 (write only)
+VAR curCharMemSpell5 = 0 // @6B24 (write only)
+VAR curCharMemSpell6 = 0 // @6B25 (write only)
+VAR curCharMemSpell7 = 0 // @6B26 (write only)
+VAR curCharMemSpell8 = 0 // @6B27 (write only)
+VAR curCharMemSpell9 = 0 // @6B28 (write only)
+VAR curCharMemSpell10 = 0 // @6B29 (write only)
+VAR curCharMemSpell11 = 0 // @6B2A (write only)
+VAR curCharMemSpell12 = 0 // @6B2B (write only)
+VAR curCharMemSpell13 = 0 // @6B2C (write only)
+VAR curCharMemSpell14 = 0 // @6B2D (write only)
+VAR curCharMemSpell15 = 0 // @6B2E (write only)
+VAR curCharMemSpell16 = 0 // @6B2F (write only)
+VAR curCharMemSpell17 = 0 // @6B30 (write only)
+VAR curCharMemSpell18 = 0 // @6B31 (write only)
+VAR curCharMemSpell19 = 0 // @6B32 (write only)
+VAR curCharMemSpell20 = 0 // @6B33 (write only)
+/** camp writes the hours code 0/4/6, rest counts it down */
+VAR curCharSpellPrepTime = 0 // @6B34 (write only)
+/** base THAC0 */
+VAR curCharThac0Base = 0 // @6B35 (write only)
+VAR curCharRace = 0 // @6B36 (write only)
+VAR curCharClass = 0 // @6B37 (write only)
+VAR curCharAgeHi = 0 // @6B38 (write only)
+VAR curCharAgeLo = 0 // @6B39 (write only)
+/** hit points maximum */
+VAR curCharHpMax = 0 // @6B3A (write only)
+/* Known spells, indexed by spell ID */
+VAR curCharKnownSpell1 = 0 // @6B3B (write only)
+VAR curCharKnownSpell2 = 0 // @6B3C (write only)
+VAR curCharKnownSpell3 = 0 // @6B3D (write only)
+VAR curCharKnownSpell4 = 0 // @6B3E (write only)
+VAR curCharKnownSpell5 = 0 // @6B3F (write only)
+VAR curCharKnownSpell6 = 0 // @6B40 (write only)
+VAR curCharKnownSpell7 = 0 // @6B41 (write only)
+VAR curCharKnownSpell8 = 0 // @6B42 (write only)
+VAR curCharKnownSpell9 = 0 // @6B43 (write only)
+VAR curCharKnownSpell10 = 0 // @6B44 (write only)
+VAR curCharKnownSpell11 = 0 // @6B45 (write only)
+VAR curCharKnownSpell12 = 0 // @6B46 (write only)
+VAR curCharKnownSpell13 = 0 // @6B47 (write only)
+VAR curCharKnownSpell14 = 0 // @6B48 (write only)
+VAR curCharKnownSpell15 = 0 // @6B49 (write only)
+VAR curCharKnownSpell16 = 0 // @6B4A (write only)
+VAR curCharKnownSpell17 = 0 // @6B4B (write only)
+VAR curCharKnownSpell18 = 0 // @6B4C (write only)
+VAR curCharKnownSpell19 = 0 // @6B4D (write only)
+VAR curCharKnownSpell20 = 0 // @6B4E (write only)
+VAR curCharKnownSpell21 = 0 // @6B4F (write only)
+VAR curCharKnownSpell22 = 0 // @6B50 (write only)
+VAR curCharKnownSpell23 = 0 // @6B51 (write only)
+VAR curCharKnownSpell24 = 0 // @6B52 (write only)
+VAR curCharKnownSpell25 = 0 // @6B53 (write only)
+VAR curCharKnownSpell26 = 0 // @6B54 (write only)
+VAR curCharKnownSpell27 = 0 // @6B55 (write only)
+VAR curCharKnownSpell28 = 0 // @6B56 (write only)
+VAR curCharKnownSpell29 = 0 // @6B57 (write only)
+VAR curCharKnownSpell30 = 0 // @6B58 (write only)
+VAR curCharKnownSpell31 = 0 // @6B59 (write only)
+VAR curCharKnownSpell32 = 0 // @6B5A (write only)
+VAR curCharKnownSpell33 = 0 // @6B5B (write only)
+VAR curCharKnownSpell34 = 0 // @6B5C (write only)
+VAR curCharKnownSpell35 = 0 // @6B5D (write only)
+VAR curCharKnownSpell36 = 0 // @6B5E (write only)
+VAR curCharKnownSpell37 = 0 // @6B5F (write only)
+VAR curCharKnownSpell38 = 0 // @6B60 (write only)
+VAR curCharKnownSpell39 = 0 // @6B61 (write only)
+VAR curCharKnownSpell40 = 0 // @6B62 (write only)
+VAR curCharKnownSpell41 = 0 // @6B63 (write only)
+VAR curCharKnownSpell42 = 0 // @6B64 (write only)
+VAR curCharKnownSpell43 = 0 // @6B65 (write only)
+VAR curCharKnownSpell44 = 0 // @6B66 (write only)
+VAR curCharKnownSpell45 = 0 // @6B67 (write only)
+VAR curCharKnownSpell46 = 0 // @6B68 (write only)
+VAR curCharKnownSpell47 = 0 // @6B69 (write only)
+VAR curCharKnownSpell48 = 0 // @6B6A (write only)
+VAR curCharKnownSpell49 = 0 // @6B6B (write only)
+VAR curCharKnownSpell50 = 0 // @6B6C (write only)
+VAR curCharKnownSpell51 = 0 // @6B6D (write only)
+VAR curCharKnownSpell52 = 0 // @6B6E (write only)
+VAR curCharKnownSpell53 = 0 // @6B6F (write only)
+VAR curCharKnownSpell54 = 0 // @6B70 (write only)
+VAR unidentifiedZ1Var0 = 0 // @6B71
+VAR unidentifiedZ1Var1 = 0 // @6B72
+VAR unidentifiedZ1Var2 = 0 // @6B73
+VAR unidentifiedZ1Var3 = 0 // @6B74
+VAR unidentifiedZ1Var4 = 0 // @6B75
+VAR unidentifiedZ1Var5 = 0 // @6B76
+VAR unidentifiedZ1Var6 = 0 // @6B77
+VAR unidentifiedZ1Var7 = 0 // @6B78
+VAR unidentifiedZ1Var8 = 0 // @6B79
+VAR unidentifiedZ1Var9 = 0 // @6B7A
+VAR unidentifiedZ1Var10 = 0 // @6B7B
+VAR unidentifiedZ1Var11 = 0 // @6B7C
+VAR unidentifiedZ1Var12 = 0 // @6B7D
+VAR unidentifiedZ1Var13 = 0 // @6B7E
+VAR unidentifiedZ1Var14 = 0 // @6B7F
+VAR unidentifiedZ1Var15 = 0 // @6B80
+VAR unidentifiedZ1Var16 = 0 // @6B81
+VAR unidentifiedZ1Var17 = 0 // @6B82
+VAR unidentifiedZ1Var18 = 0 // @6B83
+VAR unidentifiedZ1Var19 = 0 // @6B84
+VAR unidentifiedZ1Var20 = 0 // @6B85
+VAR unidentifiedZ1Var21 = 0 // @6B86
+VAR unidentifiedZ1Var22 = 0 // @6B87
+VAR unidentifiedZ1Var23 = 0 // @6B88
+VAR unidentifiedZ1Var24 = 0 // @6B89
+VAR unidentifiedZ1Var25 = 0 // @6B8A
+VAR unidentifiedZ1Var26 = 0 // @6B8B
+VAR unidentifiedZ1Var27 = 0 // @6B8C
+VAR unidentifiedZ1Var28 = 0 // @6B8D
+VAR unidentifiedZ1Var29 = 0 // @6B8E
+VAR unidentifiedZ1Var30 = 0 // @6B8F
+VAR unidentifiedZ1Var31 = 0 // @6B90
+VAR unidentifiedZ1Var32 = 0 // @6B91
+VAR unidentifiedZ1Var33 = 0 // @6B92
+VAR unidentifiedZ1Var34 = 0 // @6B93
+VAR unidentifiedZ1Var35 = 0 // @6B94
+VAR unidentifiedZ1Var36 = 0 // @6B95
+VAR unidentifiedZ1Var37 = 0 // @6B96
+VAR unidentifiedZ1Var38 = 0 // @6B97
+VAR unidentifiedZ1Var39 = 0 // @6B98
+VAR unidentifiedZ1Var40 = 0 // @6B99
+VAR unidentifiedZ1Var41 = 0 // @6B9A
+/* Saving throws: paralysis, petrification, wand, breath and spell */
+VAR curCharSavePetrification = 0 // @6B9B (read only)
+/** Highest level across the character's classes */
+VAR curCharLevelHighest = 0 // @6BA0 (read only)
+VAR unidentifiedZ1Var42 = 0 // @6BA1
+VAR unidentifiedZ1Var43 = 0 // @6BA2
+VAR unidentifiedZ1Var44 = 0 // @6BA3
+VAR unidentifiedZ1Var45 = 0 // @6BA4
+/* Thief skill values */
+VAR curCharThiefSkill1 = 0 // @6BA5 (read only)
+VAR curCharThiefSkill2 = 0 // @6BA6 (read only)
+VAR curCharThiefSkill3 = 0 // @6BA7 (read only)
+VAR curCharThiefSkill4 = 0 // @6BA8 (read only)
+VAR curCharThiefSkill5 = 0 // @6BA9 (read only)
+VAR curCharThiefSkill6 = 0 // @6BAA (read only)
+VAR curCharThiefSkill7 = 0 // @6BAB (read only)
+VAR curCharThiefSkill8 = 0 // @6BAC (read only)
+VAR unidentifiedZ1Var46 = 0 // @6BAD
+VAR unidentifiedZ1Var47 = 0 // @6BAE
+VAR unidentifiedZ1Var48 = 0 // @6BAF
+VAR unidentifiedZ1Var49 = 0 // @6BB0
+VAR unidentifiedZ1Var50 = 0 // @6BB1
+VAR unidentifiedZ1Var51 = 0 // @6BB2
+VAR unidentifiedZ1Var52 = 0 // @6BB3
+VAR unidentifiedZ1Var53 = 0 // @6BB4
+VAR unidentifiedZ1Var54 = 0 // @6BB5
+VAR unidentifiedZ1Var55 = 0 // @6BB6
+VAR unidentifiedZ1Var56 = 0 // @6BB7
+/** packed -- see NPC Packing */
+/** writing > 178 has special logic */
 VAR curCharNpc = 0 // @6BB8
+VAR unidentifiedZ1Var57 = 0 // @6BB9
+VAR unidentifiedZ1Var58 = 0 // @6BBA
 VAR curCharCopper = 0 // @6BBB
+VAR unidentifiedZ1Var59 = 0 // @6BBC
 VAR curCharSilver = 0 // @6BBD
+VAR unidentifiedZ1Var60 = 0 // @6BBE
 VAR curCharElectrum = 0 // @6BBF
+VAR unidentifiedZ1Var61 = 0 // @6BC0
 VAR curCharGold = 0 // @6BC1
+VAR unidentifiedZ1Var62 = 0 // @6BC2
 VAR curCharPlatinum = 0 // @6BC3
-VAR curCharAlignment = 0 // @6BD8
+VAR unidentifiedZ1Var63 = 0 // @6BC4
+VAR unidentifiedZ1Var64 = 0 // @6BC5
+VAR unidentifiedZ1Var65 = 0 // @6BC6
+VAR unidentifiedZ1Var66 = 0 // @6BC7
+VAR unidentifiedZ1Var67 = 0 // @6BC8
+VAR unidentifiedZ1Var68 = 0 // @6BC9
+VAR unidentifiedZ1Var69 = 0 // @6BCA
+VAR unidentifiedZ1Var70 = 0 // @6BCB
+VAR unidentifiedZ1Var71 = 0 // @6BCC
+VAR unidentifiedZ1Var72 = 0 // @6BCD
+VAR unidentifiedZ1Var73 = 0 // @6BCE
+VAR unidentifiedZ1Var74 = 0 // @6BCF
+VAR unidentifiedZ1Var75 = 0 // @6BD0
+VAR unidentifiedZ1Var76 = 0 // @6BD1
+VAR unidentifiedZ1Var77 = 0 // @6BD2
+VAR unidentifiedZ1Var78 = 0 // @6BD3
+VAR unidentifiedZ1Var79 = 0 // @6BD4
+VAR unidentifiedZ1Var80 = 0 // @6BD5
+VAR unidentifiedZ1Var81 = 0 // @6BD6
+VAR unidentifiedZ1Var82 = 0 // @6BD7
+VAR curCharAlignment = 0 // @6BD8 (read only)
+VAR unidentifiedZ1Var83 = 0 // @6BD9
+VAR unidentifiedZ1Var84 = 0 // @6BDA
+VAR unidentifiedZ1Var85 = 0 // @6BDB
+VAR unidentifiedZ1Var86 = 0 // @6BDC
+VAR unidentifiedZ1Var87 = 0 // @6BDD
+VAR unidentifiedZ1Var88 = 0 // @6BDE
+VAR unidentifiedZ1Var89 = 0 // @6BDF
+VAR unidentifiedZ1Var90 = 0 // @6BE0
+VAR unidentifiedZ1Var91 = 0 // @6BE1
+VAR unidentifiedZ1Var92 = 0 // @6BE2
+VAR unidentifiedZ1Var93 = 0 // @6BE3
+VAR unidentifiedZ1Var94 = 0 // @6BE4
+VAR unidentifiedZ1Var95 = 0 // @6BE5
+VAR unidentifiedZ1Var96 = 0 // @6BE6
+VAR unidentifiedZ1Var97 = 0 // @6BE7
+VAR unidentifiedZ1Var98 = 0 // @6BE8
+VAR unidentifiedZ1Var99 = 0 // @6BE9
+VAR unidentifiedZ1Var100 = 0 // @6BEA
+VAR unidentifiedZ1Var101 = 0 // @6BEB
+VAR unidentifiedZ1Var102 = 0 // @6BEC
+VAR unidentifiedZ1Var103 = 0 // @6BED
+VAR unidentifiedZ1Var104 = 0 // @6BEE
+VAR unidentifiedZ1Var105 = 0 // @6BEF
+VAR unidentifiedZ1Var106 = 0 // @6BF0
+VAR unidentifiedZ1Var107 = 0 // @6BF1
+VAR unidentifiedZ1Var108 = 0 // @6BF2
+VAR unidentifiedZ1Var109 = 0 // @6BF3
+VAR unidentifiedZ1Var110 = 0 // @6BF4
+VAR unidentifiedZ1Var111 = 0 // @6BF5
+VAR unidentifiedZ1Var112 = 0 // @6BF6
 VAR curCharXpAward = 0 // @6BF7
+VAR unidentifiedZ1Var113 = 0 // @6BF8
 VAR curCharXpBonusPerHp = 0 // @6BF9
-CONST char_enabled_read_true = 1
-CONST char_enabled_false = 128
-CONST char_enabled_write_false_and_stoned = 135
-CONST char_enabled_write_dump_on_status_clear = 0
-CONST char_enabled_not_found = 0
-VAR curCharEnabled = char_enabled_not_found // @6C00
-CONST char_combat_role_ally = 0
-CONST char_combat_role_ally_quick = 128
-CONST char_combat_role_hostile = 129
-VAR curCharCombatRole = char_combat_role_ally // @6C0C
-VAR curCharMovementCur = 0 // @6C1B
-VAR curCharIdx = 0 // @6DB1 @6DB4 ; both get index
-CONST loyalty_from_cha_3 = 0
-CONST loyalty_from_cha_4 = 5
-CONST loyalty_from_cha_5 = 10
-CONST loyalty_from_cha_6 = 15
-CONST loyalty_from_cha_7 = 20
-CONST loyalty_from_cha_8_12 = 25
-CONST loyalty_from_cha_13 = 30
-CONST loyalty_from_cha_14 = 35
-CONST loyalty_from_cha_15 = 40
-CONST loyalty_from_cha_16 = 50
-CONST loyalty_from_cha_17 = 55
-CONST loyalty_from_cha_18_25 = 60
-VAR curCharLoyaltyBase = loyalty_from_cha_3 // @6DCF
+VAR curCharEnabled = 0 // @6C00
+VAR curCharStatus = 0 // @6C00
+VAR dumpOnStatusClear = false // @6C00
+VAR unidentifiedZ1Var114 = 0 // @6C01
+VAR unidentifiedZ1Var115 = 0 // @6C02
+VAR unidentifiedZ1Var116 = 0 // @6C03
+VAR unidentifiedZ1Var117 = 0 // @6C04
+VAR unidentifiedZ1Var118 = 0 // @6C05
+VAR unidentifiedZ1Var119 = 0 // @6C06
+VAR unidentifiedZ1Var120 = 0 // @6C07
+VAR unidentifiedZ1Var121 = 0 // @6C08
+VAR unidentifiedZ1Var122 = 0 // @6C09
+VAR unidentifiedZ1Var123 = 0 // @6C0A
+VAR unidentifiedZ1Var124 = 0 // @6C0B
+VAR curCharHostile = 0 // @6C0C
+VAR curCharQuickFight = 0 // @6C0C
+VAR unidentifiedZ1Var125 = 0 // @6C0D
+VAR unidentifiedZ1Var126 = 0 // @6C0E
+VAR unidentifiedZ1Var127 = 0 // @6C0F
+VAR unidentifiedZ1Var128 = 0 // @6C10
+VAR unidentifiedZ1Var129 = 0 // @6C11
+VAR unidentifiedZ1Var130 = 0 // @6C12
+VAR unidentifiedZ1Var131 = 0 // @6C13
+VAR unidentifiedZ1Var132 = 0 // @6C14
+VAR unidentifiedZ1Var133 = 0 // @6C15
+VAR unidentifiedZ1Var134 = 0 // @6C16
+VAR unidentifiedZ1Var135 = 0 // @6C17
+VAR unidentifiedZ1Var136 = 0 // @6C18
+VAR unidentifiedZ1Var137 = 0 // @6C19
+VAR unidentifiedZ1Var138 = 0 // @6C1A
+VAR curCharMovementCur = 0 // @6C1B (read only)
+VAR unidentifiedZ1Var139 = 0 // @6C1B
+VAR unidentifiedZ1Var140 = 0 // @6C1C
+VAR unidentifiedZ1Var141 = 0 // @6C1D
+VAR unidentifiedZ1Var142 = 0 // @6C1E
+VAR unidentifiedZ1Var143 = 0 // @6C1F
+VAR unidentifiedZ1Var144 = 0 // @6C20
+VAR unidentifiedZ1Var145 = 0 // @6C21
+VAR unidentifiedZ1Var146 = 0 // @6C22
+VAR unidentifiedZ1Var147 = 0 // @6C23
+VAR unidentifiedZ1Var148 = 0 // @6C24
+VAR unidentifiedZ1Var149 = 0 // @6C25
+VAR unidentifiedZ1Var150 = 0 // @6C26
+VAR unidentifiedZ1Var151 = 0 // @6C27
+VAR unidentifiedZ1Var152 = 0 // @6C28
+VAR unidentifiedZ1Var153 = 0 // @6C29
+VAR unidentifiedZ1Var154 = 0 // @6C2A
+VAR unidentifiedZ1Var155 = 0 // @6C2B
+VAR unidentifiedZ1Var156 = 0 // @6C2C
+VAR unidentifiedZ1Var157 = 0 // @6C2D
+VAR unidentifiedZ1Var158 = 0 // @6C2E
+VAR unidentifiedZ1Var159 = 0 // @6C2F
+VAR unidentifiedZ1Var160 = 0 // @6C30
+VAR unidentifiedZ1Var161 = 0 // @6C31
+VAR unidentifiedZ1Var162 = 0 // @6C32
+VAR unidentifiedZ1Var163 = 0 // @6C33
+VAR unidentifiedZ1Var164 = 0 // @6C34
+VAR unidentifiedZ1Var165 = 0 // @6C35
+VAR unidentifiedZ1Var166 = 0 // @6C36
+VAR unidentifiedZ1Var167 = 0 // @6C37
+VAR unidentifiedZ1Var168 = 0 // @6C38
+VAR unidentifiedZ1Var169 = 0 // @6C39
+VAR unidentifiedZ1Var170 = 0 // @6C3A
+VAR unidentifiedZ1Var171 = 0 // @6C3B
+VAR unidentifiedZ1Var172 = 0 // @6C3C
+VAR unidentifiedZ1Var173 = 0 // @6C3D
+VAR unidentifiedZ1Var174 = 0 // @6C3E
+VAR unidentifiedZ1Var175 = 0 // @6C3F
+VAR unidentifiedZ1Var176 = 0 // @6C40
+VAR unidentifiedZ1Var177 = 0 // @6C41
+VAR unidentifiedZ1Var178 = 0 // @6C42
+VAR unidentifiedZ1Var179 = 0 // @6C43
+VAR unidentifiedZ1Var180 = 0 // @6C44
+VAR unidentifiedZ1Var181 = 0 // @6C45
+VAR unidentifiedZ1Var182 = 0 // @6C46
+VAR unidentifiedZ1Var183 = 0 // @6C47
+VAR unidentifiedZ1Var184 = 0 // @6C48
+VAR unidentifiedZ1Var185 = 0 // @6C49
+VAR unidentifiedZ1Var186 = 0 // @6C4A
+VAR unidentifiedZ1Var187 = 0 // @6C4B
+VAR unidentifiedZ1Var188 = 0 // @6C4C
+VAR unidentifiedZ1Var189 = 0 // @6C4D
+VAR unidentifiedZ1Var190 = 0 // @6C4E
+VAR unidentifiedZ1Var191 = 0 // @6C4F
+VAR unidentifiedZ1Var192 = 0 // @6C50
+VAR unidentifiedZ1Var193 = 0 // @6C51
+VAR unidentifiedZ1Var194 = 0 // @6C52
+VAR unidentifiedZ1Var195 = 0 // @6C53
+VAR unidentifiedZ1Var196 = 0 // @6C54
+VAR unidentifiedZ1Var197 = 0 // @6C55
+VAR unidentifiedZ1Var198 = 0 // @6C56
+VAR unidentifiedZ1Var199 = 0 // @6C57
+VAR unidentifiedZ1Var200 = 0 // @6C58
+VAR unidentifiedZ1Var201 = 0 // @6C59
+VAR unidentifiedZ1Var202 = 0 // @6C5A
+VAR unidentifiedZ1Var203 = 0 // @6C5B
+VAR unidentifiedZ1Var204 = 0 // @6C5C
+VAR unidentifiedZ1Var205 = 0 // @6C5D
+VAR unidentifiedZ1Var206 = 0 // @6C5E
+VAR unidentifiedZ1Var207 = 0 // @6C5F
+VAR unidentifiedZ1Var208 = 0 // @6C60
+VAR unidentifiedZ1Var209 = 0 // @6C61
+VAR unidentifiedZ1Var210 = 0 // @6C62
+VAR unidentifiedZ1Var211 = 0 // @6C63
+VAR unidentifiedZ1Var212 = 0 // @6C64
+VAR unidentifiedZ1Var213 = 0 // @6C65
+VAR unidentifiedZ1Var214 = 0 // @6C66
+VAR unidentifiedZ1Var215 = 0 // @6C67
+VAR unidentifiedZ1Var216 = 0 // @6C68
+VAR unidentifiedZ1Var217 = 0 // @6C69
+VAR unidentifiedZ1Var218 = 0 // @6C6A
+VAR unidentifiedZ1Var219 = 0 // @6C6B
+VAR unidentifiedZ1Var220 = 0 // @6C6C
+VAR unidentifiedZ1Var221 = 0 // @6C6D
+VAR unidentifiedZ1Var222 = 0 // @6C6E
+VAR unidentifiedZ1Var223 = 0 // @6C6F
+VAR unidentifiedZ1Var224 = 0 // @6C70
+VAR unidentifiedZ1Var225 = 0 // @6C71
+VAR unidentifiedZ1Var226 = 0 // @6C72
+VAR unidentifiedZ1Var227 = 0 // @6C73
+VAR unidentifiedZ1Var228 = 0 // @6C74
+VAR unidentifiedZ1Var229 = 0 // @6C75
+VAR unidentifiedZ1Var230 = 0 // @6C76
+VAR unidentifiedZ1Var231 = 0 // @6C77
+VAR unidentifiedZ1Var232 = 0 // @6C78
+VAR unidentifiedZ1Var233 = 0 // @6C79
+VAR unidentifiedZ1Var234 = 0 // @6C7A
+VAR unidentifiedZ1Var235 = 0 // @6C7B
+VAR unidentifiedZ1Var236 = 0 // @6C7C
+VAR unidentifiedZ1Var237 = 0 // @6C7D
+VAR unidentifiedZ1Var238 = 0 // @6C7E
+VAR unidentifiedZ1Var239 = 0 // @6C7F
+VAR unidentifiedZ1Var240 = 0 // @6C80
+VAR unidentifiedZ1Var241 = 0 // @6C81
+VAR unidentifiedZ1Var242 = 0 // @6C82
+VAR unidentifiedZ1Var243 = 0 // @6C83
+VAR unidentifiedZ1Var244 = 0 // @6C84
+VAR unidentifiedZ1Var245 = 0 // @6C85
+VAR unidentifiedZ1Var246 = 0 // @6C86
+VAR unidentifiedZ1Var247 = 0 // @6C87
+VAR unidentifiedZ1Var248 = 0 // @6C88
+VAR unidentifiedZ1Var249 = 0 // @6C89
+VAR unidentifiedZ1Var250 = 0 // @6C8A
+VAR unidentifiedZ1Var251 = 0 // @6C8B
+VAR unidentifiedZ1Var252 = 0 // @6C8C
+VAR unidentifiedZ1Var253 = 0 // @6C8D
+VAR unidentifiedZ1Var254 = 0 // @6C8E
+VAR unidentifiedZ1Var255 = 0 // @6C8F
+VAR unidentifiedZ1Var256 = 0 // @6C90
+VAR unidentifiedZ1Var257 = 0 // @6C91
+VAR unidentifiedZ1Var258 = 0 // @6C92
+VAR unidentifiedZ1Var259 = 0 // @6C93
+VAR unidentifiedZ1Var260 = 0 // @6C94
+VAR unidentifiedZ1Var261 = 0 // @6C95
+VAR unidentifiedZ1Var262 = 0 // @6C96
+VAR unidentifiedZ1Var263 = 0 // @6C97
+VAR unidentifiedZ1Var264 = 0 // @6C98
+VAR unidentifiedZ1Var265 = 0 // @6C99
+VAR unidentifiedZ1Var266 = 0 // @6C9A
+VAR unidentifiedZ1Var267 = 0 // @6C9B
+VAR unidentifiedZ1Var268 = 0 // @6C9C
+VAR unidentifiedZ1Var269 = 0 // @6C9D
+VAR unidentifiedZ1Var270 = 0 // @6C9E
+VAR unidentifiedZ1Var271 = 0 // @6C9F
+VAR unidentifiedZ1Var272 = 0 // @6CA0
+VAR unidentifiedZ1Var273 = 0 // @6CA1
+VAR unidentifiedZ1Var274 = 0 // @6CA2
+VAR unidentifiedZ1Var275 = 0 // @6CA3
+VAR unidentifiedZ1Var276 = 0 // @6CA4
+VAR unidentifiedZ1Var277 = 0 // @6CA5
+VAR unidentifiedZ1Var278 = 0 // @6CA6
+VAR unidentifiedZ1Var279 = 0 // @6CA7
+VAR unidentifiedZ1Var280 = 0 // @6CA8
+VAR unidentifiedZ1Var281 = 0 // @6CA9
+VAR unidentifiedZ1Var282 = 0 // @6CAA
+VAR unidentifiedZ1Var283 = 0 // @6CAB
+VAR unidentifiedZ1Var284 = 0 // @6CAC
+VAR unidentifiedZ1Var285 = 0 // @6CAD
+VAR unidentifiedZ1Var286 = 0 // @6CAE
+VAR unidentifiedZ1Var287 = 0 // @6CAF
+VAR unidentifiedZ1Var288 = 0 // @6CB0
+VAR unidentifiedZ1Var289 = 0 // @6CB1
+VAR unidentifiedZ1Var290 = 0 // @6CB2
+VAR unidentifiedZ1Var291 = 0 // @6CB3
+VAR unidentifiedZ1Var292 = 0 // @6CB4
+VAR unidentifiedZ1Var293 = 0 // @6CB5
+VAR unidentifiedZ1Var294 = 0 // @6CB6
+VAR unidentifiedZ1Var295 = 0 // @6CB7
+VAR unidentifiedZ1Var296 = 0 // @6CB8
+VAR unidentifiedZ1Var297 = 0 // @6CB9
+VAR unidentifiedZ1Var298 = 0 // @6CBA
+VAR unidentifiedZ1Var299 = 0 // @6CBB
+VAR unidentifiedZ1Var300 = 0 // @6CBC
+VAR unidentifiedZ1Var301 = 0 // @6CBD
+VAR unidentifiedZ1Var302 = 0 // @6CBE
+VAR unidentifiedZ1Var303 = 0 // @6CBF
+VAR unidentifiedZ1Var304 = 0 // @6CC0
+VAR unidentifiedZ1Var305 = 0 // @6CC1
+VAR unidentifiedZ1Var306 = 0 // @6CC2
+VAR unidentifiedZ1Var307 = 0 // @6CC3
+VAR unidentifiedZ1Var308 = 0 // @6CC4
+VAR unidentifiedZ1Var309 = 0 // @6CC5
+VAR unidentifiedZ1Var310 = 0 // @6CC6
+VAR unidentifiedZ1Var311 = 0 // @6CC7
+VAR unidentifiedZ1Var312 = 0 // @6CC8
+VAR unidentifiedZ1Var313 = 0 // @6CC9
+VAR unidentifiedZ1Var314 = 0 // @6CCA
+VAR unidentifiedZ1Var315 = 0 // @6CCB
+VAR unidentifiedZ1Var316 = 0 // @6CCC
+VAR unidentifiedZ1Var317 = 0 // @6CCD
+VAR unidentifiedZ1Var318 = 0 // @6CCE
+VAR unidentifiedZ1Var319 = 0 // @6CCF
+VAR unidentifiedZ1Var320 = 0 // @6CD0
+VAR unidentifiedZ1Var321 = 0 // @6CD1
+VAR unidentifiedZ1Var322 = 0 // @6CD2
+VAR unidentifiedZ1Var323 = 0 // @6CD3
+VAR unidentifiedZ1Var324 = 0 // @6CD4
+VAR unidentifiedZ1Var325 = 0 // @6CD5
+VAR unidentifiedZ1Var326 = 0 // @6CD6
+VAR unidentifiedZ1Var327 = 0 // @6CD7
+VAR unidentifiedZ1Var328 = 0 // @6CD8
+VAR unidentifiedZ1Var329 = 0 // @6CD9
+VAR unidentifiedZ1Var330 = 0 // @6CDA
+VAR unidentifiedZ1Var331 = 0 // @6CDB
+VAR unidentifiedZ1Var332 = 0 // @6CDC
+VAR unidentifiedZ1Var333 = 0 // @6CDD
+VAR unidentifiedZ1Var334 = 0 // @6CDE
+VAR unidentifiedZ1Var335 = 0 // @6CDF
+VAR unidentifiedZ1Var336 = 0 // @6CE0
+VAR unidentifiedZ1Var337 = 0 // @6CE1
+VAR unidentifiedZ1Var338 = 0 // @6CE2
+VAR unidentifiedZ1Var339 = 0 // @6CE3
+VAR unidentifiedZ1Var340 = 0 // @6CE4
+VAR unidentifiedZ1Var341 = 0 // @6CE5
+VAR unidentifiedZ1Var342 = 0 // @6CE6
+VAR unidentifiedZ1Var343 = 0 // @6CE7
+VAR unidentifiedZ1Var344 = 0 // @6CE8
+VAR unidentifiedZ1Var345 = 0 // @6CE9
+VAR unidentifiedZ1Var346 = 0 // @6CEA
+VAR unidentifiedZ1Var347 = 0 // @6CEB
+VAR unidentifiedZ1Var348 = 0 // @6CEC
+VAR unidentifiedZ1Var349 = 0 // @6CED
+VAR unidentifiedZ1Var350 = 0 // @6CEE
+VAR unidentifiedZ1Var351 = 0 // @6CEF
+VAR unidentifiedZ1Var352 = 0 // @6CF0
+VAR unidentifiedZ1Var353 = 0 // @6CF1
+VAR unidentifiedZ1Var354 = 0 // @6CF2
+VAR unidentifiedZ1Var355 = 0 // @6CF3
+VAR unidentifiedZ1Var356 = 0 // @6CF4
+VAR unidentifiedZ1Var357 = 0 // @6CF5
+VAR unidentifiedZ1Var358 = 0 // @6CF6
+VAR unidentifiedZ1Var359 = 0 // @6CF7
+VAR unidentifiedZ1Var360 = 0 // @6CF8
+VAR unidentifiedZ1Var361 = 0 // @6CF9
+VAR unidentifiedZ1Var362 = 0 // @6CFA
+VAR unidentifiedZ1Var363 = 0 // @6CFB
+VAR unidentifiedZ1Var364 = 0 // @6CFC
+VAR unidentifiedZ1Var365 = 0 // @6CFD
+VAR unidentifiedZ1Var366 = 0 // @6CFE
+VAR unidentifiedZ1Var367 = 0 // @6CFF
+VAR unidentifiedZ1Var368 = 0 // @6D00
+VAR unidentifiedZ1Var369 = 0 // @6D01
+VAR unidentifiedZ1Var370 = 0 // @6D02
+VAR unidentifiedZ1Var371 = 0 // @6D03
+VAR unidentifiedZ1Var372 = 0 // @6D04
+VAR unidentifiedZ1Var373 = 0 // @6D05
+VAR unidentifiedZ1Var374 = 0 // @6D06
+VAR unidentifiedZ1Var375 = 0 // @6D07
+VAR unidentifiedZ1Var376 = 0 // @6D08
+VAR unidentifiedZ1Var377 = 0 // @6D09
+VAR unidentifiedZ1Var378 = 0 // @6D0A
+VAR unidentifiedZ1Var379 = 0 // @6D0B
+VAR unidentifiedZ1Var380 = 0 // @6D0C
+VAR unidentifiedZ1Var381 = 0 // @6D0D
+VAR unidentifiedZ1Var382 = 0 // @6D0E
+VAR unidentifiedZ1Var383 = 0 // @6D0F
+VAR unidentifiedZ1Var384 = 0 // @6D10
+VAR unidentifiedZ1Var385 = 0 // @6D11
+VAR unidentifiedZ1Var386 = 0 // @6D12
+VAR unidentifiedZ1Var387 = 0 // @6D13
+VAR unidentifiedZ1Var388 = 0 // @6D14
+VAR unidentifiedZ1Var389 = 0 // @6D15
+VAR unidentifiedZ1Var390 = 0 // @6D16
+VAR unidentifiedZ1Var391 = 0 // @6D17
+VAR unidentifiedZ1Var392 = 0 // @6D18
+VAR unidentifiedZ1Var393 = 0 // @6D19
+VAR unidentifiedZ1Var394 = 0 // @6D1A
+VAR unidentifiedZ1Var395 = 0 // @6D1B
+VAR unidentifiedZ1Var396 = 0 // @6D1C
+VAR unidentifiedZ1Var397 = 0 // @6D1D
+VAR unidentifiedZ1Var398 = 0 // @6D1E
+VAR unidentifiedZ1Var399 = 0 // @6D1F
+VAR unidentifiedZ1Var400 = 0 // @6D20
+VAR unidentifiedZ1Var401 = 0 // @6D21
+VAR unidentifiedZ1Var402 = 0 // @6D22
+VAR unidentifiedZ1Var403 = 0 // @6D23
+VAR unidentifiedZ1Var404 = 0 // @6D24
+VAR unidentifiedZ1Var405 = 0 // @6D25
+VAR unidentifiedZ1Var406 = 0 // @6D26
+VAR unidentifiedZ1Var407 = 0 // @6D27
+VAR unidentifiedZ1Var408 = 0 // @6D28
+VAR unidentifiedZ1Var409 = 0 // @6D29
+VAR unidentifiedZ1Var410 = 0 // @6D2A
+VAR unidentifiedZ1Var411 = 0 // @6D2B
+VAR unidentifiedZ1Var412 = 0 // @6D2C
+VAR unidentifiedZ1Var413 = 0 // @6D2D
+VAR unidentifiedZ1Var414 = 0 // @6D2E
+VAR unidentifiedZ1Var415 = 0 // @6D2F
+VAR unidentifiedZ1Var416 = 0 // @6D30
+VAR unidentifiedZ1Var417 = 0 // @6D31
+VAR unidentifiedZ1Var418 = 0 // @6D32
+VAR unidentifiedZ1Var419 = 0 // @6D33
+VAR unidentifiedZ1Var420 = 0 // @6D34
+VAR unidentifiedZ1Var421 = 0 // @6D35
+VAR unidentifiedZ1Var422 = 0 // @6D36
+VAR unidentifiedZ1Var423 = 0 // @6D37
+VAR unidentifiedZ1Var424 = 0 // @6D38
+VAR unidentifiedZ1Var425 = 0 // @6D39
+VAR unidentifiedZ1Var426 = 0 // @6D3A
+VAR unidentifiedZ1Var427 = 0 // @6D3B
+VAR unidentifiedZ1Var428 = 0 // @6D3C
+VAR unidentifiedZ1Var429 = 0 // @6D3D
+VAR unidentifiedZ1Var430 = 0 // @6D3E
+VAR unidentifiedZ1Var431 = 0 // @6D3F
+VAR unidentifiedZ1Var432 = 0 // @6D40
+VAR unidentifiedZ1Var433 = 0 // @6D41
+VAR unidentifiedZ1Var434 = 0 // @6D42
+VAR unidentifiedZ1Var435 = 0 // @6D43
+VAR unidentifiedZ1Var436 = 0 // @6D44
+VAR unidentifiedZ1Var437 = 0 // @6D45
+VAR unidentifiedZ1Var438 = 0 // @6D46
+VAR unidentifiedZ1Var439 = 0 // @6D47
+VAR unidentifiedZ1Var440 = 0 // @6D48
+VAR unidentifiedZ1Var441 = 0 // @6D49
+VAR unidentifiedZ1Var442 = 0 // @6D4A
+VAR unidentifiedZ1Var443 = 0 // @6D4B
+VAR unidentifiedZ1Var444 = 0 // @6D4C
+VAR unidentifiedZ1Var445 = 0 // @6D4D
+VAR unidentifiedZ1Var446 = 0 // @6D4E
+VAR unidentifiedZ1Var447 = 0 // @6D4F
+VAR unidentifiedZ1Var448 = 0 // @6D50
+VAR unidentifiedZ1Var449 = 0 // @6D51
+VAR unidentifiedZ1Var450 = 0 // @6D52
+VAR unidentifiedZ1Var451 = 0 // @6D53
+VAR unidentifiedZ1Var452 = 0 // @6D54
+VAR unidentifiedZ1Var453 = 0 // @6D55
+VAR unidentifiedZ1Var454 = 0 // @6D56
+VAR unidentifiedZ1Var455 = 0 // @6D57
+VAR unidentifiedZ1Var456 = 0 // @6D58
+VAR unidentifiedZ1Var457 = 0 // @6D59
+VAR unidentifiedZ1Var458 = 0 // @6D5A
+VAR unidentifiedZ1Var459 = 0 // @6D5B
+VAR unidentifiedZ1Var460 = 0 // @6D5C
+VAR unidentifiedZ1Var461 = 0 // @6D5D
+VAR unidentifiedZ1Var462 = 0 // @6D5E
+VAR unidentifiedZ1Var463 = 0 // @6D5F
+VAR unidentifiedZ1Var464 = 0 // @6D60
+VAR unidentifiedZ1Var465 = 0 // @6D61
+VAR unidentifiedZ1Var466 = 0 // @6D62
+VAR unidentifiedZ1Var467 = 0 // @6D63
+VAR unidentifiedZ1Var468 = 0 // @6D64
+VAR unidentifiedZ1Var469 = 0 // @6D65
+VAR unidentifiedZ1Var470 = 0 // @6D66
+VAR unidentifiedZ1Var471 = 0 // @6D67
+VAR unidentifiedZ1Var472 = 0 // @6D68
+VAR unidentifiedZ1Var473 = 0 // @6D69
+VAR unidentifiedZ1Var474 = 0 // @6D6A
+VAR unidentifiedZ1Var475 = 0 // @6D6B
+VAR unidentifiedZ1Var476 = 0 // @6D6C
+VAR unidentifiedZ1Var477 = 0 // @6D6D
+VAR unidentifiedZ1Var478 = 0 // @6D6E
+VAR unidentifiedZ1Var479 = 0 // @6D6F
+VAR unidentifiedZ1Var480 = 0 // @6D70
+VAR unidentifiedZ1Var481 = 0 // @6D71
+VAR unidentifiedZ1Var482 = 0 // @6D72
+VAR unidentifiedZ1Var483 = 0 // @6D73
+VAR unidentifiedZ1Var484 = 0 // @6D74
+VAR unidentifiedZ1Var485 = 0 // @6D75
+VAR unidentifiedZ1Var486 = 0 // @6D76
+VAR unidentifiedZ1Var487 = 0 // @6D77
+VAR unidentifiedZ1Var488 = 0 // @6D78
+VAR unidentifiedZ1Var489 = 0 // @6D79
+VAR unidentifiedZ1Var490 = 0 // @6D7A
+VAR unidentifiedZ1Var491 = 0 // @6D7B
+VAR unidentifiedZ1Var492 = 0 // @6D7C
+VAR unidentifiedZ1Var493 = 0 // @6D7D
+VAR unidentifiedZ1Var494 = 0 // @6D7E
+VAR unidentifiedZ1Var495 = 0 // @6D7F
+VAR unidentifiedZ1Var496 = 0 // @6D80
+VAR unidentifiedZ1Var497 = 0 // @6D81
+VAR unidentifiedZ1Var498 = 0 // @6D82
+VAR unidentifiedZ1Var499 = 0 // @6D83
+VAR unidentifiedZ1Var500 = 0 // @6D84
+VAR unidentifiedZ1Var501 = 0 // @6D85
+VAR unidentifiedZ1Var502 = 0 // @6D86
+VAR unidentifiedZ1Var503 = 0 // @6D87
+VAR unidentifiedZ1Var504 = 0 // @6D88
+VAR unidentifiedZ1Var505 = 0 // @6D89
+VAR unidentifiedZ1Var506 = 0 // @6D8A
+VAR unidentifiedZ1Var507 = 0 // @6D8B
+VAR unidentifiedZ1Var508 = 0 // @6D8C
+VAR unidentifiedZ1Var509 = 0 // @6D8D
+VAR unidentifiedZ1Var510 = 0 // @6D8E
+VAR unidentifiedZ1Var511 = 0 // @6D8F
+VAR unidentifiedZ1Var512 = 0 // @6D90
+VAR unidentifiedZ1Var513 = 0 // @6D91
+VAR unidentifiedZ1Var514 = 0 // @6D92
+VAR unidentifiedZ1Var515 = 0 // @6D93
+VAR unidentifiedZ1Var516 = 0 // @6D94
+VAR unidentifiedZ1Var517 = 0 // @6D95
+VAR unidentifiedZ1Var518 = 0 // @6D96
+VAR unidentifiedZ1Var519 = 0 // @6D97
+VAR unidentifiedZ1Var520 = 0 // @6D98
+VAR unidentifiedZ1Var521 = 0 // @6D99
+VAR unidentifiedZ1Var522 = 0 // @6D9A
+VAR unidentifiedZ1Var523 = 0 // @6D9B
+VAR unidentifiedZ1Var524 = 0 // @6D9C
+VAR unidentifiedZ1Var525 = 0 // @6D9D
+VAR unidentifiedZ1Var526 = 0 // @6D9E
+VAR unidentifiedZ1Var527 = 0 // @6D9F
+VAR unidentifiedZ1Var528 = 0 // @6DA0
+VAR unidentifiedZ1Var529 = 0 // @6DA1
+VAR unidentifiedZ1Var530 = 0 // @6DA2
+VAR unidentifiedZ1Var531 = 0 // @6DA3
+VAR unidentifiedZ1Var532 = 0 // @6DA4
+VAR unidentifiedZ1Var533 = 0 // @6DA5
+VAR unidentifiedZ1Var534 = 0 // @6DA6
+VAR unidentifiedZ1Var535 = 0 // @6DA7
+VAR unidentifiedZ1Var536 = 0 // @6DA8
+VAR unidentifiedZ1Var537 = 0 // @6DA9
+VAR unidentifiedZ1Var538 = 0 // @6DAA
+VAR unidentifiedZ1Var539 = 0 // @6DAB
+VAR unidentifiedZ1Var540 = 0 // @6DAC
+VAR unidentifiedZ1Var541 = 0 // @6DAD
+VAR unidentifiedZ1Var542 = 0 // @6DAE
+VAR unidentifiedZ1Var543 = 0 // @6DAF
+VAR unidentifiedZ1Var544 = 0 // @6DB0
+VAR curCharIdx = 0 // @6DB1 @6DB4 (read only; both get index)
+VAR unidentifiedZ1Var545 = 0 // @6DB2
+VAR unidentifiedZ1Var546 = 0 // @6DB3
+VAR unidentifiedZ1Var547 = 0 // @6DB5
+VAR unidentifiedZ1Var548 = 0 // @6DB6
+VAR unidentifiedZ1Var549 = 0 // @6DB7
+VAR unidentifiedZ1Var550 = 0 // @6DB8
+VAR unidentifiedZ1Var551 = 0 // @6DB9
+VAR unidentifiedZ1Var552 = 0 // @6DBA
+VAR unidentifiedZ1Var553 = 0 // @6DBB
+VAR unidentifiedZ1Var554 = 0 // @6DBC
+VAR unidentifiedZ1Var555 = 0 // @6DBD
+VAR unidentifiedZ1Var556 = 0 // @6DBE
+VAR unidentifiedZ1Var557 = 0 // @6DBF
+VAR unidentifiedZ1Var558 = 0 // @6DC0
+VAR unidentifiedZ1Var559 = 0 // @6DC1
+VAR unidentifiedZ1Var560 = 0 // @6DC2
+VAR unidentifiedZ1Var561 = 0 // @6DC3
+VAR unidentifiedZ1Var562 = 0 // @6DC4
+VAR unidentifiedZ1Var563 = 0 // @6DC5
+/** morale-check % threshold */
+VAR moraleThreshold = null // @6DC6
+/** 0 won, 128 lost, 129 fled */
+VAR gbvmCombatResult = 0 // @6DC7
+/** # monsters defeated last combat */
+VAR gbvmMonstersDefeated = 0 // @6DC8
+/** 255 => party X/Y move locked */
+VAR moveLocked = move_locked_false // @6DC9
+VAR unidentifiedZ1Var564 = 0 // @6DCA
+VAR unidentifiedZ1Var565 = 0 // @6DCB
+VAR unidentifiedZ1Var566 = 0 // @6DCC
+VAR unidentifiedZ1Var567 = 0 // @6DCD
+VAR unidentifiedZ1Var568 = 0 // @6DCE
+VAR curCharChaCur = 0
+FUNCTION curCharLoyaltyBase // @6DCF (read only)
+	IF curCharChaCur == 3
+		RETURN 0
+	IF curCharChaCur == 4
+		RETURN 5
+	IF curCharChaCur == 5
+		RETURN 10
+	IF curCharChaCur == 6
+		RETURN 15
+	IF curCharChaCur == 7
+		RETURN 20
+	IF curCharChaCur >= 8 && curCharChaCur <= 12
+		RETURN 25
+	IF curCharChaCur == 13
+		RETURN 30
+	IF curCharChaCur == 14
+		RETURN 35
+	IF curCharChaCur == 15
+		RETURN 40
+	IF curCharChaCur == 16
+		RETURN 50
+	IF curCharChaCur == 17
+		RETURN 55
+	IF curCharChaCur >= 18 && curCharChaCur <= 25
+		RETURN 60
+	RETURN NULL
+VAR unidentifiedZ1Var569 = 0 // @6DD0
+VAR unidentifiedZ1Var570 = 0 // @6DD1
+VAR unidentifiedZ1Var571 = 0 // @6DD2
+VAR unidentifiedZ1Var572 = 0 // @6DD3
+VAR unidentifiedZ1Var573 = 0 // @6DD4
+/** 1 => party to leave current map */
+VAR leaveMap = 0 // @6DD5
+VAR unidentifiedZ1Var574 = 0 // @6DD6
+VAR unidentifiedZ1Var575 = 0 // @6DD7
+VAR unidentifiedZ1Var576 = 0 // @6DD8
+VAR unidentifiedZ1Var577 = 0 // @6DD9
+VAR unidentifiedZ1Var578 = 0 // @6DDA
+VAR unidentifiedZ1Var579 = 0 // @6DDB
+VAR unidentifiedZ1Var580 = 0 // @6DDC
+VAR unidentifiedZ1Var581 = 0 // @6DDD
+VAR unidentifiedZ1Var582 = 0 // @6DDE
+VAR unidentifiedZ1Var583 = 0 // @6DDF
+VAR unidentifiedZ1Var584 = 0 // @6DE0
+VAR pictureLoading = no_picture // @6DE1
+VAR gbvmEnterTemple = 0 // @6DE2
+VAR gbvmNoCombatItems = 0 // @6DE3
+VAR unidentifiedZ1Var585 = 0 // @6DE4
+VAR unidentifiedZ1Var586 = 0 // @6DE5
+/** 1 => next combat is a mirror duel */
+VAR mirrorDuel = 0 // @6DE6
+VAR unidentifiedZ1Var587 = 0 // @6DE7
+VAR unidentifiedZ1Var588 = 0 // @6DE8
+VAR unidentifiedZ1Var589 = 0 // @6DE9
+VAR unidentifiedZ1Var590 = 0 // @6DEA
+VAR unidentifiedZ1Var591 = 0 // @6DEB
+VAR unidentifiedZ1Var592 = 0 // @6DEC
+VAR unidentifiedZ1Var593 = 0 // @6DED
+VAR unidentifiedZ1Var594 = 0 // @6DEE
+VAR unidentifiedZ1Var595 = 0 // @6DEF
+VAR unidentifiedZ1Var596 = 0 // @6DF0
+VAR unidentifiedZ1Var597 = 0 // @6DF1
+VAR unidentifiedZ1Var598 = 0 // @6DF2
+VAR unidentifiedZ1Var599 = 0 // @6DF3
+VAR unidentifiedZ1Var600 = 0 // @6DF4
+VAR unidentifiedZ1Var601 = 0 // @6DF5
+VAR unidentifiedZ1Var602 = 0 // @6DF6
+VAR unidentifiedZ1Var603 = 0 // @6DF7
+VAR unidentifiedZ1Var604 = 0 // @6DF8
+VAR unidentifiedZ1Var605 = 0 // @6DF9
+VAR unidentifiedZ1Var606 = 0 // @6DFA
+VAR unidentifiedZ1Var607 = 0 // @6DFB
+VAR unidentifiedZ1Var608 = 0 // @6DFC
+VAR unidentifiedZ1Var609 = 0 // @6DFD
+VAR unidentifiedZ1Var610 = 0 // @6DFE
+VAR unidentifiedZ1Var611 = 0 // @6DFF
+VAR unidentifiedZ1Var612 = 0 // @6E00
+VAR unidentifiedZ1Var613 = 0 // @6E01
+VAR unidentifiedZ1Var614 = 0 // @6E02
+VAR unidentifiedZ1Var615 = 0 // @6E03
+VAR unidentifiedZ1Var616 = 0 // @6E04
+VAR unidentifiedZ1Var617 = 0 // @6E05
+VAR unidentifiedZ1Var618 = 0 // @6E06
+VAR unidentifiedZ1Var619 = 0 // @6E07
+VAR unidentifiedZ1Var620 = 0 // @6E08
+VAR unidentifiedZ1Var621 = 0 // @6E09
+VAR unidentifiedZ1Var622 = 0 // @6E0A
+VAR unidentifiedZ1Var623 = 0 // @6E0B
+VAR unidentifiedZ1Var624 = 0 // @6E0C
+VAR unidentifiedZ1Var625 = 0 // @6E0D
+VAR unidentifiedZ1Var626 = 0 // @6E0E
+VAR unidentifiedZ1Var627 = 0 // @6E0F
+VAR unidentifiedZ1Var628 = 0 // @6E10
+VAR unidentifiedZ1Var629 = 0 // @6E11
+/* current disk number */
+VAR gbvmDiskNum = 0 // @6E12
+VAR unidentifiedZ1Var630 = 0 // @6E13
+VAR unidentifiedZ1Var631 = 0 // @6E14
+VAR unidentifiedZ1Var632 = 0 // @6E15
+VAR unidentifiedZ1Var633 = 0 // @6E16
+VAR unidentifiedZ1Var634 = 0 // @6E17
+VAR unidentifiedZ1Var635 = 0 // @6E18
+VAR unidentifiedZ1Var636 = 0 // @6E19
+VAR unidentifiedZ1Var637 = 0 // @6E1A
+VAR unidentifiedZ1Var638 = 0 // @6E1B
+VAR unidentifiedZ1Var639 = 0 // @6E1C
+VAR unidentifiedZ1Var640 = 0 // @6E1D
+VAR unidentifiedZ1Var641 = 0 // @6E1E
+VAR unidentifiedZ1Var642 = 0 // @6E1F
+VAR unidentifiedZ1Var643 = 0 // @6E20
+VAR unidentifiedZ1Var644 = 0 // @6E21
+VAR unidentifiedZ1Var645 = 0 // @6E22
+VAR unidentifiedZ1Var646 = 0 // @6E23
+VAR unidentifiedZ1Var647 = 0 // @6E24
+VAR unidentifiedZ1Var648 = 0 // @6E25
+VAR unidentifiedZ1Var649 = 0 // @6E26
+VAR unidentifiedZ1Var650 = 0 // @6E27
+VAR unidentifiedZ1Var651 = 0 // @6E28
+VAR unidentifiedZ1Var652 = 0 // @6E29
+VAR unidentifiedZ1Var653 = 0 // @6E2A
+VAR unidentifiedZ1Var654 = 0 // @6E2B
+VAR unidentifiedZ1Var655 = 0 // @6E2C
+VAR unidentifiedZ1Var656 = 0 // @6E2D
+VAR unidentifiedZ1Var657 = 0 // @6E2E
+VAR unidentifiedZ1Var658 = 0 // @6E2F
+VAR unidentifiedZ1Var659 = 0 // @6E30
+VAR unidentifiedZ1Var660 = 0 // @6E31
+VAR unidentifiedZ1Var661 = 0 // @6E32
+VAR unidentifiedZ1Var662 = 0 // @6E33
+VAR unidentifiedZ1Var663 = 0 // @6E34
+VAR unidentifiedZ1Var664 = 0 // @6E35
+VAR unidentifiedZ1Var665 = 0 // @6E36
+VAR unidentifiedZ1Var666 = 0 // @6E37
+VAR unidentifiedZ1Var667 = 0 // @6E38
+VAR unidentifiedZ1Var668 = 0 // @6E39
+VAR unidentifiedZ1Var669 = 0 // @6E3A
+VAR unidentifiedZ1Var670 = 0 // @6E3B
+VAR unidentifiedZ1Var671 = 0 // @6E3C
+VAR unidentifiedZ1Var672 = 0 // @6E3D
+VAR partySize = 0 // @6E3E
+VAR unidentifiedZ1Var673 = 0 // @6E3F
+VAR unidentifiedZ1Var674 = 0 // @6E40
+VAR unidentifiedZ1Var675 = 0 // @6E41
+VAR unidentifiedZ1Var676 = 0 // @6E42
+VAR unidentifiedZ1Var677 = 0 // @6E43
+VAR unidentifiedZ1Var678 = 0 // @6E44
+VAR unidentifiedZ1Var679 = 0 // @6E45
+VAR unidentifiedZ1Var680 = 0 // @6E46
+VAR unidentifiedZ1Var681 = 0 // @6E47
+VAR unidentifiedZ1Var682 = 0 // @6E48
+VAR unidentifiedZ1Var683 = 0 // @6E49
+VAR unidentifiedZ1Var684 = 0 // @6E4A
+VAR unidentifiedZ1Var685 = 0 // @6E4B
+VAR unidentifiedZ1Var686 = 0 // @6E4C
+VAR unidentifiedZ1Var687 = 0 // @6E4D
+VAR unidentifiedZ1Var688 = 0 // @6E4E
+VAR unidentifiedZ1Var689 = 0 // @6E4F
+VAR unidentifiedZ1Var690 = 0 // @6E50
+VAR unidentifiedZ1Var691 = 0 // @6E51
+VAR unidentifiedZ1Var692 = 0 // @6E52
+VAR unidentifiedZ1Var693 = 0 // @6E53
+VAR unidentifiedZ1Var694 = 0 // @6E54
+VAR unidentifiedZ1Var695 = 0 // @6E55
+VAR unidentifiedZ1Var696 = 0 // @6E56
+VAR unidentifiedZ1Var697 = 0 // @6E57
+VAR unidentifiedZ1Var698 = 0 // @6E58
+VAR unidentifiedZ1Var699 = 0 // @6E59
+VAR unidentifiedZ1Var700 = 0 // @6E5A
+VAR unidentifiedZ1Var701 = 0 // @6E5B
+VAR unidentifiedZ1Var702 = 0 // @6E5C
+VAR unidentifiedZ1Var703 = 0 // @6E5D
+VAR unidentifiedZ1Var704 = 0 // @6E5E
+VAR unidentifiedZ1Var705 = 0 // @6E5F
+VAR unidentifiedZ1Var706 = 0 // @6E60
+VAR unidentifiedZ1Var707 = 0 // @6E61
+VAR unidentifiedZ1Var708 = 0 // @6E62
+VAR unidentifiedZ1Var709 = 0 // @6E63
+VAR unidentifiedZ1Var710 = 0 // @6E64
+VAR unidentifiedZ1Var711 = 0 // @6E65
+VAR unidentifiedZ1Var712 = 0 // @6E66
+VAR unidentifiedZ1Var713 = 0 // @6E67
+VAR unidentifiedZ1Var714 = 0 // @6E68
+VAR unidentifiedZ1Var715 = 0 // @6E69
+VAR unidentifiedZ1Var716 = 0 // @6E6A
+VAR unidentifiedZ1Var717 = 0 // @6E6B
+VAR gbvmEnterShop = 0 // @6E6C
+VAR unidentifiedZ1Var718 = 0 // @6E6D
+VAR unidentifiedZ1Var719 = 0 // @6E6E
+VAR unidentifiedZ1Var720 = 0 // @6E6F
+VAR unidentifiedZ1Var721 = 0 // @6E70
+VAR unidentifiedZ1Var722 = 0 // @6E71
+VAR unidentifiedZ1Var723 = 0 // @6E72
+VAR unidentifiedZ1Var724 = 0 // @6E73
+VAR unidentifiedZ1Var725 = 0 // @6E74
+VAR unidentifiedZ1Var726 = 0 // @6E75
+VAR unidentifiedZ1Var727 = 0 // @6E76
+VAR unidentifiedZ1Var728 = 0 // @6E77
+VAR unidentifiedZ1Var729 = 0 // @6E78
+/* Entry vars are cleared on a fresh script entry */
+VAR z1EntryVar0 = 0 // @6E79
+VAR z1EntryVar1 = 0 // @6E7A
+VAR z1EntryVar2 = 0 // @6E7B
+VAR z1EntryVar3 = 0 // @6E7C
+VAR z1EntryVar4 = 0 // @6E7D
+VAR z1EntryVar5 = 0 // @6E7E
+VAR z1EntryVar6 = 0 // @6E7F
+VAR z1EntryVar7 = 0 // @6E80
+VAR z1EntryVar8 = 0 // @6E81
+VAR z1EntryVar9 = 0 // @6E82
+VAR unidentifiedZ1Var730 = 0 // @6E83
+VAR unidentifiedZ1Var731 = 0 // @6E84
+VAR unidentifiedZ1Var732 = 0 // @6E85
+VAR unidentifiedZ1Var733 = 0 // @6E86
+VAR unidentifiedZ1Var734 = 0 // @6E87
+VAR unidentifiedZ1Var735 = 0 // @6E88
+VAR unidentifiedZ1Var736 = 0 // @6E89
+VAR unidentifiedZ1Var737 = 0 // @6E8A
+VAR unidentifiedZ1Var738 = 0 // @6E8B
+VAR unidentifiedZ1Var739 = 0 // @6E8C
+VAR unidentifiedZ1Var740 = 0 // @6E8D
+VAR unidentifiedZ1Var741 = 0 // @6E8E
+VAR unidentifiedZ1Var742 = 0 // @6E8F
+VAR unidentifiedZ1Var743 = 0 // @6E90
+VAR unidentifiedZ1Var744 = 0 // @6E91
+VAR unidentifiedZ1Var745 = 0 // @6E92
+VAR unidentifiedZ1Var746 = 0 // @6E93
+VAR unidentifiedZ1Var747 = 0 // @6E94
+VAR unidentifiedZ1Var748 = 0 // @6E95
+VAR unidentifiedZ1Var749 = 0 // @6E96
+VAR unidentifiedZ1Var750 = 0 // @6E97
+VAR unidentifiedZ1Var751 = 0 // @6E98
+VAR unidentifiedZ1Var752 = 0 // @6E99
+VAR unidentifiedZ1Var753 = 0 // @6E9A
+VAR unidentifiedZ1Var754 = 0 // @6E9B
+VAR unidentifiedZ1Var755 = 0 // @6E9C
+VAR unidentifiedZ1Var756 = 0 // @6E9D
+VAR unidentifiedZ1Var757 = 0 // @6E9E
+VAR unidentifiedZ1Var758 = 0 // @6E9F
+VAR unidentifiedZ1Var759 = 0 // @6EA0
+VAR unidentifiedZ1Var760 = 0 // @6EA1
+VAR unidentifiedZ1Var761 = 0 // @6EA2
+VAR unidentifiedZ1Var762 = 0 // @6EA3
+VAR unidentifiedZ1Var763 = 0 // @6EA4
+VAR unidentifiedZ1Var764 = 0 // @6EA5
+VAR unidentifiedZ1Var765 = 0 // @6EA6
+VAR unidentifiedZ1Var766 = 0 // @6EA7
+VAR unidentifiedZ1Var767 = 0 // @6EA8
+VAR unidentifiedZ1Var768 = 0 // @6EA9
+VAR unidentifiedZ1Var769 = 0 // @6EAA
+VAR unidentifiedZ1Var770 = 0 // @6EAB
+VAR unidentifiedZ1Var771 = 0 // @6EAC
+VAR unidentifiedZ1Var772 = 0 // @6EAD
+VAR unidentifiedZ1Var773 = 0 // @6EAE
+VAR unidentifiedZ1Var774 = 0 // @6EAF
+VAR unidentifiedZ1Var775 = 0 // @6EB0
+VAR unidentifiedZ1Var776 = 0 // @6EB1
+VAR unidentifiedZ1Var777 = 0 // @6EB2
+VAR unidentifiedZ1Var778 = 0 // @6EB3
+VAR unidentifiedZ1Var779 = 0 // @6EB4
+VAR unidentifiedZ1Var780 = 0 // @6EB5
+VAR unidentifiedZ1Var781 = 0 // @6EB6
+VAR unidentifiedZ1Var782 = 0 // @6EB7
+VAR unidentifiedZ1Var783 = 0 // @6EB8
+VAR unidentifiedZ1Var784 = 0 // @6EB9
+VAR unidentifiedZ1Var785 = 0 // @6EBA
+VAR unidentifiedZ1Var786 = 0 // @6EBB
+VAR unidentifiedZ1Var787 = 0 // @6EBC
+VAR unidentifiedZ1Var788 = 0 // @6EBD
+VAR unidentifiedZ1Var789 = 0 // @6EBE
+VAR unidentifiedZ1Var790 = 0 // @6EBF
+VAR unidentifiedZ1Var791 = 0 // @6EC0
+VAR unidentifiedZ1Var792 = 0 // @6EC1
+VAR unidentifiedZ1Var793 = 0 // @6EC2
+VAR unidentifiedZ1Var794 = 0 // @6EC3
+VAR unidentifiedZ1Var795 = 0 // @6EC4
+VAR unidentifiedZ1Var796 = 0 // @6EC5
+VAR unidentifiedZ1Var797 = 0 // @6EC6
+VAR unidentifiedZ1Var798 = 0 // @6EC7
+VAR unidentifiedZ1Var799 = 0 // @6EC8
+VAR unidentifiedZ1Var800 = 0 // @6EC9
+VAR unidentifiedZ1Var801 = 0 // @6ECA
+VAR unidentifiedZ1Var802 = 0 // @6ECB
+VAR unidentifiedZ1Var803 = 0 // @6ECC
+VAR unidentifiedZ1Var804 = 0 // @6ECD
+VAR unidentifiedZ1Var805 = 0 // @6ECE
+VAR unidentifiedZ1Var806 = 0 // @6ECF
+VAR unidentifiedZ1Var807 = 0 // @6ED0
+VAR unidentifiedZ1Var808 = 0 // @6ED1
+VAR unidentifiedZ1Var809 = 0 // @6ED2
+VAR unidentifiedZ1Var810 = 0 // @6ED3
+VAR unidentifiedZ1Var811 = 0 // @6ED4
+VAR unidentifiedZ1Var812 = 0 // @6ED5
+VAR unidentifiedZ1Var813 = 0 // @6ED6
+VAR unidentifiedZ1Var814 = 0 // @6ED7
+VAR unidentifiedZ1Var815 = 0 // @6ED8
+VAR unidentifiedZ1Var816 = 0 // @6ED9
+VAR unidentifiedZ1Var817 = 0 // @6EDA
+VAR unidentifiedZ1Var818 = 0 // @6EDB
+VAR unidentifiedZ1Var819 = 0 // @6EDC
+VAR unidentifiedZ1Var820 = 0 // @6EDD
+VAR unidentifiedZ1Var821 = 0 // @6EDE
+VAR unidentifiedZ1Var822 = 0 // @6EDF
+VAR unidentifiedZ1Var823 = 0 // @6EE0
+VAR unidentifiedZ1Var824 = 0 // @6EE1
+VAR unidentifiedZ1Var825 = 0 // @6EE2
+VAR unidentifiedZ1Var826 = 0 // @6EE3
+VAR unidentifiedZ1Var827 = 0 // @6EE4
+VAR unidentifiedZ1Var828 = 0 // @6EE5
+VAR unidentifiedZ1Var829 = 0 // @6EE6
+VAR unidentifiedZ1Var830 = 0 // @6EE7
+VAR unidentifiedZ1Var831 = 0 // @6EE8
+VAR unidentifiedZ1Var832 = 0 // @6EE9
+VAR unidentifiedZ1Var833 = 0 // @6EEA
+VAR unidentifiedZ1Var834 = 0 // @6EEB
+VAR unidentifiedZ1Var835 = 0 // @6EEC
+VAR unidentifiedZ1Var836 = 0 // @6EED
+VAR unidentifiedZ1Var837 = 0 // @6EEE
+VAR unidentifiedZ1Var838 = 0 // @6EEF
+VAR unidentifiedZ1Var839 = 0 // @6EF0
+VAR unidentifiedZ1Var840 = 0 // @6EF1
+VAR unidentifiedZ1Var841 = 0 // @6EF2
+VAR unidentifiedZ1Var842 = 0 // @6EF3
+VAR unidentifiedZ1Var843 = 0 // @6EF4
+VAR unidentifiedZ1Var844 = 0 // @6EF5
+VAR unidentifiedZ1Var845 = 0 // @6EF6
+VAR unidentifiedZ1Var846 = 0 // @6EF7
+VAR unidentifiedZ1Var847 = 0 // @6EF8
+VAR unidentifiedZ1Var848 = 0 // @6EF9
+VAR unidentifiedZ1Var849 = 0 // @6EFA
+VAR unidentifiedZ1Var850 = 0 // @6EFB
+VAR unidentifiedZ1Var851 = 0 // @6EFC
+VAR unidentifiedZ1Var852 = 0 // @6EFD
+VAR unidentifiedZ1Var853 = 0 // @6EFE
+VAR unidentifiedZ1Var854 = 0 // @6EFF
+
+/* #endregion ZONE 1 */
+
+// @TODO ZONE 2
+
+// @TODO ZONE 3
+
+/* #region ZONE 4 */
+// @TODO the rest
+
+VAR soundEffect = 0 // @03DE (read only)
 
 VAR partyPosMapX = 15 // @C04B
 VAR partyPosMapY = 1 // @C04C
@@ -397,23 +2469,7 @@ VAR partyPosFacing = dir_west // @C04D
 VAR partyPosWallAhead = 0 // @C04E
 VAR partyPosEventAtCell = 0 // @C04F
 
-VAR gbvmEnterShop = 0 // @6E6C
-VAR gbvmEnterTemple = 0 // @6DE2
-/** 0 won, 128 lost, 129 fled */
-VAR gbvmCombatResult = 0 // @6DC7
-
-/** morale-check % threshold */
-VAR moraleThreshold = null // @6DC6
-/** 255 => party X/Y move locked */
-CONST move_locked_true = 255
-CONST move_locked_false = 0
-VAR moveLocked = move_locked_false // @6DC9
-/** 1 => party to leave current map */
-VAR leaveMap = 0 // @6DD5
-/** 1 => next combat is a mirror duel */
-VAR mirrorDuel = 0 // @6DE6
-
-VAR gbvmNoCombatItems = 0 // @6DE3
+/* #endregion ZONE 4 */
 
 /* ENTRY POINTS */
 ECL_0_beforeMoveAfterLoad	GOTO ECL_0_9914<@49EB, @49FD, @49FE, @4AC0, EXIT>
@@ -1079,7 +3135,7 @@ ECL_0_A452<@4A19, ^4A1A, LOOP, EXIT>
 	PRINT_CLEAR (message: `'THE GAME WORKS LIKE THIS.  WE SPIN THIS TOP. IF THE GREEN SIDE COMES UP, YOU GET DOUBLE YOUR MONEY BACK.  IF A BLUE SIDE COMES UP, YOU GET YOUR MONEY BACK.  IF A RED SIDE COMES UP, YOU LOSE.'`)
 	confirmContinue()
 	WHO (prompt: `WHO WILL GAMBLE?`)
-	IF curCharEnabled != char_enabled_read_true
+	IF curCharEnabled != 1
 		GOTO ECL_0_A647<LOOP>
 	@4A19 = curCharIdx
 	^4A1A = curCharPlatinum
@@ -1166,7 +3222,8 @@ ECL_0_A696<@4A03, @4AC0, @9804, @9805, @9806, @9807, @9808, @9809, @980A, @980B,
 
 ECL_0_A7A4<@4A03, @4AC0, @9809, @980A, LOOP, EXIT>
 	LOAD_CHARACTER (charId: charIdx)
-	curCharCombatRole = char_combat_role_ally_quick
+	curCharHostile = 0
+	curCharQuickFight = 1
 	curCharNpc = npc_animated_creature
 	@9809 = 128 + charIdx // 128 = remove from party
 	LOAD_CHARACTER (charId: @9809)
@@ -1337,7 +3394,7 @@ ECL_0_AB9A<@4A05, @4A13, @4A18, $str@985E, $str@9890, LOOP, EXIT>
 	[@4A05, skullcrusherIdx] = checkNpcByName(name: $str@9890)
 	IF @4A05 == 1
 		PRINT_CLEAR (message: `SKULLCRUSHER SPEAKS, 'I MUST GO TO MY MASTER NOW.' `)
-		curCharEnabled = char_enabled_write_false
+		dumpOnStatusClear = true
 		dumpOnNameClear = true
 		skullcrusherIdx = 128 + skullcrusherIdx // 128 = remove from party
 		LOAD_CHARACTER (charId: skullcrusherIdx)
@@ -1518,7 +3575,7 @@ checkNpcByName<RETURN>(name: string): [found, idx]
 	FOR (i = 0; i < 8; i = 1 + i)
 		LOAD_CHARACTER (charId: i)
 		IF (
-			curCharEnabled <= 127 && // is enabled
+			curCharEnabled != 0 && // is enabled
 			curCharName == name && // matches string
 			curCharNpc >= 128 // is not player-controlled
 		)
@@ -6532,7 +8589,7 @@ ECL_7_9AEB
 
 ECL_7_9AFF
 	LOAD_CHARACTER (charId: @6E82)
-	IF curCharEnabled == 0
+	IF curCharEnabled == 2 // always false (originally compared to 0, when the special read would only return 1 or 128 - bug?)
 		GOTO ECL_7_9B56
 	@6E81 = 1
 	IF @6DCA == 0
@@ -6597,7 +8654,7 @@ ECL_7_9C25
 		GOTO ECL_7_9C69
 	@6E82 = RANDOM (max: 19)
 	@6E82 = 1 + @6E82
-	IF @6E82 >= curCharSaves[C_Save.PETRIFICATION]
+	IF @6E82 >= curCharSavePetrification
 		GOTO ECL_7_9CC1
 
 ECL_7_9C69
@@ -6607,7 +8664,8 @@ ECL_7_9C69
 	GOTO ECL_7_9CFC
 
 ECL_7_9CC1
-	curCharEnabled = char_enabled_write_false_and_stoned
+	curCharEnabled = 0
+	curCharStatus = status_stoned
 	@6E79 = curCharIdx + 128
 	PRINT_CLEAR (message: `WITH A SCREAM OF HORROR `)
 	PRINT_APPEND (message: curCharName)
@@ -6818,7 +8876,7 @@ ECL_7_A404
 		GOTO ECL_7_A43F
 	IF `GENHEERIS` != curCharName
 		GOTO ECL_7_A43F
-	curCharEnabled = char_enabled_write_dump_on_status_clear
+	dumpOnStatusClear = true
 	dumpOnNameClear = true
 	@9800 = 128 + @9800
 	LOAD_CHARACTER (charId: @9800)
@@ -6893,7 +8951,8 @@ ECL_7_A71E
 	SWITCH @6E82
 		CASE 0
 			GOTO ECL_7_A7BA
-	curCharCombatRole = 129
+	curCharHostile = 1
+	curCharQuickFight = 1
 	curCharNpc = 178
 	GOTO ECL_7_A7BA
 
@@ -6901,11 +8960,14 @@ ECL_7_A781
 	IF `GENHEERIS` == curCharName
 		GOTO ECL_7_A7C7
 	IF curCharAlignment == 2
-		curCharCombatRole = 129
+		curCharHostile = 1
+		curCharQuickFight = 1
 	IF curCharAlignment == 5
-		curCharCombatRole = 129
+		curCharHostile = 1
+		curCharQuickFight = 1
 	IF curCharAlignment == 8
-		curCharCombatRole = 129
+		curCharHostile = 1
+		curCharQuickFight = 1
 
 ECL_7_A7BA
 	@6E79 = 128 + @9800
@@ -8035,7 +10097,7 @@ ECL_9_9B1F
 	RETURN
 
 ECL_9_9B3A
-	IF curCharEnabled == 0
+	IF curCharEnabled == 2 // always false (originally compared to 0, when the special read would only return 1 or 128 - bug?)
 		GOTO ECL_9_9B61
 	IF curCharEnabled != 1
 		GOTO ECL_9_9B5B
@@ -10682,13 +12744,13 @@ ECL_13_9A0C
 ECL_13_9A23
 	IF curCharNpc < 128
 		GOTO ECL_13_9A0C
-	IF curCharEnabled > 127
+	IF curCharEnabled == 0
 		GOTO ECL_13_9A84
 	PRINT_CLEAR (message: `THE PRINCESS SAYS,'I SHALL GO MY OWN WAY NOW, BUT YOU WILL ALWAYS BE REMEMBERED. GOOD HUNTING.'`)
 
 ECL_13_9A84
 	dumpOnNameClear = true
-	curCharEnabled = char_enabled_write_dump_on_status_clear
+	dumpOnStatusClear = true
 	@6E7A = 128 + @6E7A
 	LOAD_CHARACTER (charId: @6E7A)
 	NEW_ECL (eclId: 27)
@@ -14573,7 +16635,8 @@ ECL_17_9A74
 
 ECL_17_9A8D
 	LOAD_CHARACTER (charId: @6E79)
-	curCharCombatRole = 128
+	curCharHostile = 0
+	curCharQuickFight = 1
 	@6E7A = @6E79 + 128
 	LOAD_CHARACTER (charId: @6E7A)
 	@6E79 = @6E79 + 1
@@ -16520,7 +18583,7 @@ ECL_18_A952
 
 ECL_18_A985
 	WHO (prompt: `WHO WILL CHALLENGE THE BUCCANEER?`)
-	IF curCharEnabled > 0
+	IF curCharEnabled >= 0 // always true (originally checked > 0, when the special read would only return 1 or 128 - bug?)
 		GOTO ECL_18_A9D2
 	PRINT_CLEAR (message: `THAT ONE IS UNACCEPTABLE. CHOOSE ANOTHER.`)
 	GOTO ECL_18_A985
@@ -16641,7 +18704,8 @@ ECL_18_ACF3
 	@6E79 = 8 + @6E79
 	@6E7A = 1 + @6E7A
 	LOAD_CHARACTER (charId: @6E79)
-	curCharCombatRole = 128
+	curCharHostile = 0
+	curCharQuickFight = 1
 	curCharNpc = 178
 	@6E79 = @6E79 | 128
 	LOAD_CHARACTER (charId: @6E79)
@@ -18984,7 +21048,7 @@ ECL_22_9A0B
 
 ECL_22_9A20
 	LOAD_CHARACTER (charId: @6E82)
-	IF curCharEnabled == 0
+	IF curCharEnabled == 2 // always false (originally compared to 0, when the special read would only return 1 or 128 - bug?)
 		GOTO ECL_22_9AC9
 	@6E81 = 1
 	IF @6DCA == 0
@@ -19810,7 +21874,7 @@ ECL_23_9A09
 
 ECL_23_9A1E
 	LOAD_CHARACTER (charId: @6E82)
-	IF curCharEnabled == 0
+	IF curCharEnabled == 2 // always false (originally compared to 0, when the special read would only return 1 or 128 - bug?)
 		GOTO ECL_23_9AB9
 	@6E81 = @6DCA
 	IF @6B72 == 2
@@ -21100,13 +23164,13 @@ ECL_24_AC45
 ECL_24_AC5D
 	IF curCharNpc < 128
 		GOTO ECL_24_AC45
-	IF curCharEnabled > 127
+	IF curCharEnabled == 0
 		GOTO ECL_24_ACC3
 	PRINT_CLEAR (message: `DIRTEN SAYS, 'THANK YOU FOR HELPING US REGAIN OUR TEMPLE.  I MUST STAY HERE NOW.  I BID YOU FAREWELL.'`)
 
 ECL_24_ACC3
 	dumpOnNameClear = true
-	curCharEnabled = char_enabled_write_dump_on_status_clear
+	dumpOnStatusClear = true
 	@6E7A = 128 + @6E7A
 	LOAD_CHARACTER (charId: @6E7A)
 	GOTO ECL_24_B0A3
