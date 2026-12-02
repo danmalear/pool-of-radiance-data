@@ -11437,7 +11437,7 @@ ECL_0_A7A4<LOOP, EXIT>
 	COMBAT ()
 	IF gbvmCombatResult > 128 // fled
 		GOTO moveToRandomLocation<EXIT>
-	enterCityWatch<RETURN>()
+	enterCityWatch()
 	PRINT_CLEAR (message: `THE CITY WATCH CHARGES IN. DO YOU RUN AWAY OR STAY TO CONFRONT THEM?`)
 	unidentifiedZ2Var266 = HORIZONTAL_MENU (opts: [`STAY`, `RUN`])
 	SWITCH unidentifiedZ2Var266
@@ -11749,7 +11749,7 @@ careForMadMan<RETURN>
 CONST rolf_head_id = head_m_blonde_smiling_id
 CONST rolf_body_id = body_worker_id
 
-ECL_0_B071<LOOP, EXIT>
+ECL_0_B071<EXIT>
 	unidentifiedZ0Var393 = 1
 	z1EntryVar4 = 11
 	IF clockHour > 14
