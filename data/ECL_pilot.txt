@@ -636,6 +636,7 @@ VAR z0EntryVar0 = 0 // @4A00
 VAR z0EntryVar1 = 0 // @4A01
 VAR z0EntryVar2 = 0 // @4A02
 VAR z0EntryVar3 = 0 // @4A03
+VAR justFoughtCityWatch = 0 // ECL 0: @4A03 - the example I found was serving no purpose so I removed it
 VAR z0EntryVar4 = 0 // @4A04
 VAR z0EntryVar5 = 0 // @4A05
 VAR z0EntryVar6 = 0 // @4A06
@@ -833,7 +834,7 @@ VAR unidentifiedZ0Var384 = 0 // @4ABC
 VAR unidentifiedZ0Var385 = 0 // @4ABD
 VAR unidentifiedZ0Var386 = 0 // @4ABE
 VAR unidentifiedZ0Var387 = 0 // @4ABF
-VAR unidentifiedZ0Var388 = 0 // @4AC0
+VAR defeatedCityWatch = 0 // @4AC0
 VAR unidentifiedZ0Var389 = 0 // @4AC1
 VAR unidentifiedZ0Var390 = 0 // @4AC2
 VAR unidentifiedZ0Var391 = 0 // @4AC3
@@ -10681,11 +10682,15 @@ VAR partyPosEventAtCell = 0 // @C04F
 /* #endregion ZONE 4 */
 
 /* ENTRY POINTS */
-ECL_0_beforeMoveAfterLoad	GOTO ECL_0_9914<EXIT>
-ECL_0_onSearchLook	GOTO ECL_0_99EB<LOOP, RETURN, EXIT>
-ECL_0_beforeCamp	GOTO ECL_0_9A5E<EXIT>
-ECL_0_onCampInterrupt	GOTO ECL_0_9A93<EXIT>
-ECL_0_onLoad	GOTO ECL_0_9AF2<LOOP, EXIT>
+/*
+
+1 => beforeMoveAfterLoad
+2 => onSearchLook
+3 => beforeCamp
+4 => onCampInterrupt
+5 => onLoad
+
+*/
 
 ECL_1_beforeMoveAfterLoad	GOTO ECL_1_9914
 ECL_1_onSearchLook	GOTO ECL_1_9947
@@ -10856,7 +10861,7 @@ ECL_29_onCampInterrupt	GOTO ECL_29_9C2B
 ECL_29_onLoad	GOTO ECL_29_9C46
 
 /* MAIN SCRIPT */
-ECL_0_9914<EXIT>
+beforeMoveAfterLoad<EXIT>
 	z1EntryVar4 = 11
 	IF clockHour >= 14
 		z1EntryVar4 = 8
@@ -10889,7 +10894,7 @@ ECL_0_99AF<EXIT>
 			moveLocked = move_locked_true
 			EXIT
 
-ECL_0_99EB<LOOP, RETURN, EXIT>
+onSearchLook<LOOP, RETURN, EXIT>
 	PRINT_CLEAR (message: ``)
 	PICTURE (blockId: no_picture)
 	pictureLoading = no_picture
@@ -10914,23 +10919,28 @@ ECL_0_9A3D<LOOP, RETURN, EXIT>
 	unidentifiedZ2Var256 = 1 + unidentifiedZ2Var256
 	GOTO ECL_0_9A3D<LOOP, RETURN, EXIT>
 
-ECL_0_9A5E<EXIT>
-	ECL_0_9A63<RETURN>()
+beforeCamp<EXIT>
+	prepareRest()
 	EXIT
 
-ECL_0_9A63<RETURN>
+prepareRest<RETURN>
 	IF unidentifiedZ0Var382 >= 254 || hasBoughtRoom != 0
-		GOTO ECL_0_9A86<RETURN>
-	restSafeTime = 1
-	restInterruptPercent = 101
+		setSafeRest()
+	ELSE
+		setInterruptRest()
 	RETURN
 
-ECL_0_9A86<RETURN>
+setSafeRest<RETURN>
 	restSafeTime = 0
 	restInterruptPercent = 0
 	RETURN
 
-ECL_0_9A93<EXIT>
+setInterruptRest<RETURN>
+	restSafeTime = 1
+	restInterruptPercent = 101
+	RETURN
+
+onCampInterrupt<EXIT>
 	restInterruptPercent = 0
 	enterCityWatch<RETURN>()
 	PRINT_CLEAR (message: `YOU ARE ROUSTED BY THE CITY WATCH AND TOLD TO MOVE ALONG. WHAT DO YOU DO?`)
@@ -10939,16 +10949,16 @@ ECL_0_9A93<EXIT>
 		CASE 0
 			GOTO resetLocationVars<EXIT>
 		CASE 1
-			GOTO ECL_0_ADE2<EXIT>
+			GOTO cityWatchFight<EXIT>
 
-ECL_0_9AF2<LOOP, EXIT>
+onLoad<LOOP, EXIT>
 	unidentifiedZ0Var392 = 0
 	unidentifiedZ0Var221 = 0
 	noAutomap = 0
 	LOAD_FILES (fileId: 0, unused: 0, loadTiles: 0) // Load GEO
 	LOAD_PIECES (wallSetId1: 127, wallSetId2: 127, wallSetId3: 127) // Default wall set
 	IF restInterruptPercent != 255 || z0EntryVar23 == 0
-		ECL_0_9A86<RETURN>()
+		setSafeRest()
 	z0EntryVar23 = 1
 	writeReg1 = 72
 	writeReg2 = 189
@@ -10963,7 +10973,7 @@ ECL_0_9B4C<LOOP, RETURN, EXIT>
 		CASE 1
 			GOTO ECL_0_9BA6<EXIT>
 		CASE 2
-			GOTO ECL_0_9C43<LOOP, EXIT>
+			GOTO ECL_0_9C43<EXIT>
 		CASE 3
 			GOTO ECL_0_9DD5<EXIT>
 		CASE 4
@@ -10971,13 +10981,13 @@ ECL_0_9B4C<LOOP, RETURN, EXIT>
 		CASE 5
 			GOTO ECL_0_9E07<RETURN, EXIT>
 		CASE 6
-			GOTO ECL_0_A064<LOOP, EXIT>
+			GOTO ECL_0_A064<EXIT>
 		CASE 7
 			GOTO ECL_0_A0BC<EXIT>
 		CASE 8
 			GOTO describeRiver<EXIT>
 		CASE 9
-			GOTO ECL_0_A140<LOOP, EXIT>
+			GOTO ECL_0_A140<EXIT>
 		CASE 10
 			GOTO ECL_0_A22D<EXIT>
 		CASE 11
@@ -11013,7 +11023,7 @@ ECL_0_9B4C<LOOP, RETURN, EXIT>
 		CASE 26
 			GOTO ECL_0_AB9A<LOOP, EXIT>
 		CASE 27
-			GOTO ECL_0_AD82<EXIT>
+			NEW_ECL (eclId: 8)
 
 ECL_0_9BA6<EXIT>
 	IF z0EntryVar1 == 0
@@ -11033,30 +11043,24 @@ ECL_0_9BBC<EXIT>
 		gbvmDiskNum = 4
 		NEW_ECL (eclId: 21)
 	IF unidentifiedZ0Var392 < 2
-		GOTO ECL_0_9C2E<EXIT>
+		partyX = 9
+		partyY = 29
+		gbvmDiskNum = 8
+		NEW_ECL (eclId: 27)
 	IF unidentifiedZ0Var392 > 2
-		GOTO ECL_0_9C19<EXIT>
+		partyX = 13
+		partyY = 27
+		gbvmDiskNum = 7
+		NEW_ECL (eclId: 26)
 	partyX = 7
 	partyY = 29
 	gbvmDiskNum = 7
 	NEW_ECL (eclId: 26)
 
-ECL_0_9C19<EXIT>
-	partyX = 13
-	partyY = 27
-	gbvmDiskNum = 7
-	NEW_ECL (eclId: 26)
-
-ECL_0_9C2E<EXIT>
-	partyX = 9
-	partyY = 29
-	gbvmDiskNum = 8
-	NEW_ECL (eclId: 27)
-
 CONST harbor_master_head_id = head_m_old_bald_id
 CONST harbor_master_body_id = body_chain_mail_id
 
-ECL_0_9C43<LOOP, EXIT>
+ECL_0_9C43<EXIT>
 	IF partyPosFacing != dir_north
 		EXIT
 	IF z0EntryVar1 == 1
@@ -11069,18 +11073,18 @@ ECL_0_9C43<LOOP, EXIT>
 	unidentifiedZ0Var392 = HORIZONTAL_MENU (opts: [`SOKAL`, `EAST`, `WEST`, `BAY`, `NONE`])
 	SWITCH unidentifiedZ0Var392
 		CASE 0
-			GOTO ECL_0_9D25<LOOP, EXIT>
+			GOTO ECL_0_9D25<EXIT>
 		CASE 1
-			GOTO ECL_0_9D25<LOOP, EXIT>
+			GOTO ECL_0_9D25<EXIT>
 		CASE 2
-			GOTO ECL_0_9D25<LOOP, EXIT>
+			GOTO ECL_0_9D25<EXIT>
 		CASE 3
-			GOTO ECL_0_9D25<LOOP, EXIT>
+			GOTO ECL_0_9D25<EXIT>
 		CASE 4
 			GOTO resetLocationVars<EXIT>
 
-ECL_0_9D25<LOOP, EXIT>
-	ECL_0_A1B4<LOOP, RETURN, EXIT>()
+ECL_0_9D25<EXIT>
+	ECL_0_A1B4<RETURN, EXIT>()
 	z0EntryVar1 = 1
 	PRINT_CLEAR (message: `'CATCH THE BOAT AT THE END OF THE PIER.'`)
 	PICTURE (blockId: no_picture)
@@ -11148,20 +11152,11 @@ ECL_0_A010<RETURN, EXIT>
 	PRINT_CLEAR (message: `'WILL YOU ACCOMPANY DIRTEN?'`)
 	unidentifiedZ0Var356 = 128
 	LET optIdx = yesOrNo()
-	SWITCH optIdx
-		CASE 0
-			GOTO ECL_0_A042<RETURN, EXIT>
-		CASE 1
-			GOTO ECL_0_A055<EXIT>
-
-ECL_0_A042<RETURN, EXIT>
-	checkPartySize<RETURN, EXIT>()
-	ADD_NPC (npcId: monster_dirten_id, morale: 99)
-	unidentifiedZ0Var356 = 255
-	PICTURE (blockId: no_picture)
-	RETURN
-
-ECL_0_A055<EXIT>
+	IF optIdx == 0
+		IF NOT checkPartySize()
+			EXIT
+		ADD_NPC (npcId: monster_dirten_id, morale: 99)
+		unidentifiedZ0Var356 = 255
 	PICTURE (blockId: no_picture)
 	EXIT
 
@@ -11174,10 +11169,10 @@ ECL_0_A059<EXIT>
 CONST tyr_priest_head_id = head_m_old_smiling_id
 CONST tyr_priest_body_id = body_mage_id
 
-ECL_0_A064<LOOP, EXIT>
+ECL_0_A064<EXIT>
 	pictureLoading = tyr_priest_head_id
 	PICTURE (blockId: tyr_priest_body_id) // Load BODY
-	IF unidentifiedZ0Var388 > 0
+	IF defeatedCityWatch > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE PRIESTS OF TYR WELCOME YOU TO THE TEMPLE.`)
 	$str@unidentifiedZ2Var400 = `MAD MAN`
@@ -11192,7 +11187,7 @@ CONST sune_priestess_body_id = body_leather_cape_2_id
 ECL_0_A0BC<EXIT>
 	pictureLoading = sune_priestess_head_id
 	PICTURE (blockId: sune_priestess_body_id) // Load BODY
-	IF unidentifiedZ0Var388 > 0
+	IF defeatedCityWatch > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `YOU ARE WELCOMED BY PRIESTESS JOY OF SUNE.`)
 	GOTO ECL_0_AA16<EXIT>
@@ -11208,37 +11203,35 @@ describeRiver<EXIT>
 CONST innkeeper_head_id = head_f_brunette_elven_id
 CONST innkeeper_body_id = body_leather_cape_2_id
 
-ECL_0_A140<LOOP, EXIT>
+ECL_0_A140<EXIT>
 	IF hasBoughtRoom != 0
 		EXIT
 	pictureLoading = innkeeper_head_id
 	PICTURE (blockId: innkeeper_body_id) // Load BODY
-	IF unidentifiedZ0Var388 != 0
+	IF defeatedCityWatch != 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `'IT WILL COST YOU 1 PLATINUM PIECE TO REST HERE.  DO YOU WANT TO STAY?'`)
 	LET optIdx = yesOrNo()
 	SWITCH optIdx
 		CASE 0
-			GOTO ECL_0_A1A5<LOOP, EXIT>
+			GOTO ECL_0_A1A5<EXIT>
 		CASE 1
 			GOTO ECL_0_AA3B<EXIT>
 
-ECL_0_A1A5<LOOP, EXIT>
-	ECL_0_A1B4<LOOP, RETURN, EXIT>()
-	ECL_0_9A63<RETURN>()
+ECL_0_A1A5<EXIT>
+	ECL_0_A1B4<RETURN, EXIT>()
+	prepareRest()
 	PROGRAM (prog: prog_camp) // Exits ECL
-	PICTURE (blockId: no_picture)
+	PICTURE (blockId: no_picture) // Dead code?
 	EXIT
 
-ECL_0_A1B4<LOOP, RETURN, EXIT>
-	WHO (prompt: `WHO WILL PAY?`)
-	IF curCharNpc < 128 // is not NPC
-		GOTO ECL_0_A1E5<RETURN, EXIT>
-	PRINT_CLEAR (message: `THAT PERSON WON'T PAY.`)
-	DELAY ()
-	GOTO ECL_0_A1B4<LOOP, RETURN, EXIT>
-
-ECL_0_A1E5<RETURN, EXIT>
+ECL_0_A1B4<RETURN, EXIT>
+	DO
+		WHO (prompt: `WHO WILL PAY?`)
+		IF curCharNpc >= 128 // is not player-controlled
+			PRINT_CLEAR (message: `THAT PERSON WON'T PAY.`)
+			DELAY ()
+	WHILE curCharNpc >= 128
 	IF curCharPlatinum < 1
 		GOTO notEnoughPlatinum<EXIT>
 	curCharPlatinum = curCharPlatinum - 1
@@ -11264,7 +11257,7 @@ CONST shopkeeper_body_id = body_worker_id
 
 ECL_0_A233<EXIT>
 	ECL_0_AE89<RETURN, EXIT>()
-	IF unidentifiedZ0Var388 > 0
+	IF defeatedCityWatch > 0
 		GOTO refuseService<EXIT>
 	pictureLoading = shopkeeper_head_id
 	PICTURE (blockId: shopkeeper_body_id) // Load BODY
@@ -11459,7 +11452,7 @@ ECL_0_A837<EXIT>
 	ECL_0_AE89<RETURN, EXIT>()
 	pictureLoading = jeweler_head_id
 	PICTURE (blockId: jeweler_body_id) // Load BODY
-	IF unidentifiedZ0Var388 > 0
+	IF defeatedCityWatch > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE SHOPKEEPER OFFERS JEWELRY FOR SALE. 'CAN I SHOW YOU SOMETHING?'`)
 	LET optIdx = yesOrNo()
@@ -11483,7 +11476,7 @@ ECL_0_A8BE<EXIT>
 	ECL_0_AE89<RETURN, EXIT>()
 	pictureLoading = shopkeeper_head_id
 	PICTURE (blockId: shopkeeper_body_id) // Load BODY
-	IF unidentifiedZ0Var388 > 0
+	IF defeatedCityWatch > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE SHOP SPECIALIZES IN ARMS AND ARMOR. 'CAN I SHOW YOU OUR WARES?'`)
 	LET optIdx = yesOrNo()
@@ -11512,7 +11505,7 @@ ECL_0_A945<EXIT>
 	hasSilverTraderTalked = 1
 	pictureLoading = silver_trader_head_id
 	PICTURE (blockId: silver_trader_body_id) // Load BODY
-	IF unidentifiedZ0Var388 > 0
+	IF defeatedCityWatch > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE SHOP SELLS SILVER ITEMS. 'WOULD YOU LIKE TO SEE OUR SELECTION?'`)
 	LET optIdx = yesOrNo()
@@ -11540,7 +11533,7 @@ ECL_0_A9D6<EXIT>
 		EXIT
 	pictureLoading = tempus_priest_head_id
 	PICTURE (blockId: tempus_priest_body_id) // Load BODY
-	IF unidentifiedZ0Var388 > 0
+	IF defeatedCityWatch > 0
 		GOTO ECL_0_AA78<EXIT>
 	PRINT_CLEAR (message: `THE PRIESTS OF TEMPUS BID YOU WELCOME.`)
 	GOTO ECL_0_AA16<EXIT>
@@ -11625,23 +11618,23 @@ ECL_0_AB9A<LOOP, EXIT>
 	z0EntryVar24 = unidentifiedZ0Var389 - 1
 	SWITCH z0EntryVar24
 		CASE 0
-			ECL_0_ACC2<RETURN>()
+			$str@unidentifiedZ2Var350 = `CI.`
 		CASE 1
-			ECL_0_ACCC<RETURN>()
+			$str@unidentifiedZ2Var350 = `CXXVI AND CX.`
 		CASE 2
-			ECL_0_ACDD<RETURN>()
+			$str@unidentifiedZ2Var350 = `CXXXIV.`
 		CASE 3
-			ECL_0_ACEA<RETURN>()
+			$str@unidentifiedZ2Var350 = `CLIV.`
 		CASE 4
-			ECL_0_ACF5<RETURN>()
+			$str@unidentifiedZ2Var350 = `CXIV.`
 		CASE 5
-			ECL_0_AD00<RETURN>()
+			$str@unidentifiedZ2Var350 = `CCIV.`
 		CASE 6
-			ECL_0_AD0B<RETURN>()
+			$str@unidentifiedZ2Var350 = `CXXIX.`
 		CASE 7
-			ECL_0_AD17<RETURN>()
+			$str@unidentifiedZ2Var350 = `CCI.`
 		CASE 8
-			ECL_0_AD21<RETURN>()
+			$str@unidentifiedZ2Var350 = `CXIV.`
 	PRINT_APPEND (message: `PROCLAMATION`)
 	PRINT_APPEND (message: $str@unidentifiedZ2Var350)
 	EXIT
@@ -11650,57 +11643,17 @@ ECL_0_AC9E<EXIT>
 	PRINT_APPEND (message: `PROCLAMATIONS LXIV, LXXVIII, CIX, AND LIX.`)
 	EXIT
 
-ECL_0_ACC2<RETURN>
-	$str@unidentifiedZ2Var350 = `CI.`
-	RETURN
-
-ECL_0_ACCC<RETURN>
-	$str@unidentifiedZ2Var350 = `CXXVI AND CX.`
-	RETURN
-
-ECL_0_ACDD<RETURN>
-	$str@unidentifiedZ2Var350 = `CXXXIV.`
-	RETURN
-
-ECL_0_ACEA<RETURN>
-	$str@unidentifiedZ2Var350 = `CLIV.`
-	RETURN
-
-ECL_0_ACF5<RETURN>
-	$str@unidentifiedZ2Var350 = `CXIV.`
-	RETURN
-
-ECL_0_AD00<RETURN>
-	$str@unidentifiedZ2Var350 = `CCIV.`
-	RETURN
-
-ECL_0_AD0B<RETURN>
-	$str@unidentifiedZ2Var350 = `CXXIX.`
-	RETURN
-
-ECL_0_AD17<RETURN>
-	$str@unidentifiedZ2Var350 = `CCI.`
-	RETURN
-
-ECL_0_AD21<RETURN>
-	$str@unidentifiedZ2Var350 = `CXIV.`
-	RETURN
-
-ECL_0_AD82<EXIT>
-	NEW_ECL (eclId: 8)
-
 ECL_0_AD85<EXIT>
 	enterCityWatch<RETURN>()
 	PRINT_CLEAR (message: `THE CITY WATCH RESPONDS TO THE NOISE.  DO YOU STAY TO FIGHT THEM OR RUN AWAY?`)
 	LET optIdx = HORIZONTAL_MENU (opts: [`STAY`, `RUN`])
 	SWITCH optIdx
 		CASE 0
-			GOTO ECL_0_ADE2<EXIT>
+			GOTO cityWatchFight<EXIT>
 		CASE 1
 			GOTO moveToRandomLocation<EXIT>
 
-ECL_0_ADE2<EXIT>
-	z0EntryVar3 = 0
+cityWatchFight<EXIT>
 	moraleThreshold = 50
 	CLEAR_MONSTERS ()
 	LOAD_MONSTER (monsterId: monster_lv3_mage_id, copies: 2, cpicId: 14)
@@ -11708,9 +11661,9 @@ ECL_0_ADE2<EXIT>
 	LOAD_MONSTER (monsterId: monster_aides_id, copies: 12, cpicId: 11)
 	LOAD_MONSTER (monsterId: monster_nomad_id, copies: 12, cpicId: 15)
 	COMBAT ()
-	z0EntryVar3 = 1
-	ECL_0_AE98<RETURN, EXIT>()
-	unidentifiedZ0Var388 = 1
+	IF gbvmCombatResult > 128 // fled
+		GOTO moveToRandomLocation<EXIT>
+	defeatedCityWatch = 1
 	EXIT
 
 refuseService<EXIT>
@@ -11735,20 +11688,13 @@ ECL_0_AE89<RETURN, EXIT>
 	isShopDescribed = 1
 	RETURN
 
-ECL_0_AE98<RETURN, EXIT>
-	IF gbvmCombatResult > 128 // fled
-		GOTO moveToRandomLocation<EXIT>
-	IF z0EntryVar3 > 0
-		RETURN
-	GOTO checkPartySize<RETURN, EXIT>
-
-checkPartySize<RETURN, EXIT>
+checkPartySize<RETURN>: boolean
 	IF partySize < 8
-		RETURN
+		RETURN true
 	PRINT_CLEAR (message: `'YOUR PARTY IS TOO LARGE TO JOIN AT THIS TIME.  RETURN WHEN IT IS SMALLER.'`)
 	confirmContinue()
 	PICTURE (blockId: no_picture)
-	EXIT
+	RETURN false
 
 moveToRandomLocation<EXIT>
 	partyPosFacing = RANDOM (max: 3)
