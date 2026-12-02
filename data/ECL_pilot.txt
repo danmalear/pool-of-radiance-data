@@ -11609,7 +11609,8 @@ ECL_0_AB9A<LOOP, EXIT>
 	confirmContinue()
 	PRINT_CLEAR (message: `PROCLAMATIONS ARE POSTED ON THE WALLS, IN YOUR JOURNAL YOU NOTE `)
 	IF unidentifiedZ0Var389 == 0
-		GOTO ECL_0_AC9E<EXIT>
+		PRINT_APPEND (message: `PROCLAMATIONS LXIV, LXXVIII, CIX, AND LIX.`)
+		EXIT
 	z0EntryVar24 = unidentifiedZ0Var389 - 1
 	SWITCH z0EntryVar24
 		CASE 0
@@ -11632,10 +11633,6 @@ ECL_0_AB9A<LOOP, EXIT>
 			$str@unidentifiedZ2Var350 = `CXIV.`
 	PRINT_APPEND (message: `PROCLAMATION`)
 	PRINT_APPEND (message: $str@unidentifiedZ2Var350)
-	EXIT
-
-ECL_0_AC9E<EXIT>
-	PRINT_APPEND (message: `PROCLAMATIONS LXIV, LXXVIII, CIX, AND LIX.`)
 	EXIT
 
 cityWatchConfrontation<EXIT>
