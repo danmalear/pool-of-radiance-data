@@ -11251,7 +11251,8 @@ CONST shopkeeper_head_id = head_m_brunette_tired_id
 CONST shopkeeper_body_id = body_worker_id
 
 ECL_0_A233<EXIT>
-	ECL_0_AE89<RETURN, EXIT>()
+	IF checkShopDescribed()
+		EXIT
 	IF hasDefeatedGuards > 0
 		GOTO refuseService<EXIT>
 	pictureLoading = shopkeeper_head_id
@@ -11444,7 +11445,8 @@ CONST jeweler_head_id = head_f_brunette_smiling_id
 CONST jeweler_body_id = body_apron_id
 
 ECL_0_A837<EXIT>
-	ECL_0_AE89<RETURN, EXIT>()
+	IF checkShopDescribed()
+		EXIT
 	pictureLoading = jeweler_head_id
 	PICTURE (blockId: jeweler_body_id) // Load BODY
 	IF hasDefeatedGuards > 0
@@ -11468,7 +11470,8 @@ ECL_0_A895<EXIT>
 	EXIT
 
 ECL_0_A8BE<EXIT>
-	ECL_0_AE89<RETURN, EXIT>()
+	IF checkShopDescribed()
+		EXIT
 	pictureLoading = shopkeeper_head_id
 	PICTURE (blockId: shopkeeper_body_id) // Load BODY
 	IF hasDefeatedGuards > 0
@@ -11674,11 +11677,11 @@ resetLocationVars<EXIT>
 	PICTURE (blockId: no_picture)
 	EXIT
 
-ECL_0_AE89<RETURN, EXIT>
+checkShopDescribed<RETURN>: boolean
 	IF isShopDescribed != 0
-		EXIT
+		RETURN true
 	isShopDescribed = 1
-	RETURN
+	RETURN false
 
 checkPartySize<RETURN>: boolean
 	IF partySize < 8
