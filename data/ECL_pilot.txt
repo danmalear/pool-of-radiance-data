@@ -10890,7 +10890,7 @@ ECL_0_99AF<EXIT>
 	LET optIdx = yesOrNo()
 	SWITCH optIdx
 		CASE 0
-			GOTO ECL_0_AD85<EXIT>
+			GOTO cityWatchConfrontation<EXIT>
 		CASE 1
 			moveLocked = move_locked_true
 			EXIT
@@ -11123,7 +11123,7 @@ ECL_0_9E07<RETURN, EXIT>
 		CASE 0
 			GOTO ECL_0_A059<EXIT>
 		CASE 1
-			GOTO ECL_0_AD85<EXIT>
+			GOTO cityWatchConfrontation<EXIT>
 
 CONST bishop_braccio_head_id = head_m_old_beard_id
 CONST bishop_braccio_body_id = body_breastplate_id
@@ -11442,7 +11442,7 @@ ECL_0_A7A4<LOOP, EXIT>
 	LET optIdx = HORIZONTAL_MENU (opts: [`STAY`, `RUN`])
 	SWITCH optIdx
 		CASE 0
-			GOTO ECL_0_AD85<EXIT>
+			GOTO cityWatchConfrontation<EXIT>
 		CASE 1
 			GOTO moveToRandomLocation<EXIT>
 
@@ -11644,7 +11644,7 @@ ECL_0_AC9E<EXIT>
 	PRINT_APPEND (message: `PROCLAMATIONS LXIV, LXXVIII, CIX, AND LIX.`)
 	EXIT
 
-ECL_0_AD85<EXIT>
+cityWatchConfrontation<EXIT>
 	enterCityWatch<RETURN>()
 	PRINT_CLEAR (message: `THE CITY WATCH RESPONDS TO THE NOISE.  DO YOU STAY TO FIGHT THEM OR RUN AWAY?`)
 	LET optIdx = HORIZONTAL_MENU (opts: [`STAY`, `RUN`])
@@ -11739,7 +11739,7 @@ checkNpcByName<RETURN>(name: string): [found, idx]
 ECL_0_AF9E<EXIT>
 	PRINT_CLEAR (message: `THE MAD MAN SUDDENLY BEGINS TO SCREAM AND ATTACK EVERYONE WITHIN ARM'S REACH.`)
 	confirmContinue()
-	GOTO ECL_0_AD85<EXIT>
+	GOTO cityWatchConfrontation<EXIT>
 
 careForMadMan<RETURN>
 	PRINT_CLEAR (message: `AN AGED PRIEST APPROACHES, POINTING AT THE MAD MAN, HE SPEAKS, 'THAT MAN URGENTLY NEEDS OUR CARE.  DROP HIM FROM YOUR PARTY OR HE WILL BRING YOU TO GRIEF.  WE WILL CARE FOR HIM.'`)
