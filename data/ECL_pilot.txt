@@ -10990,7 +10990,7 @@ ECL_0_9B4C<LOOP, RETURN, EXIT>
 		CASE 9
 			GOTO ECL_0_A140<EXIT>
 		CASE 10
-			GOTO ECL_0_A22D<EXIT>
+			NEW_ECL (eclId: 11)
 		CASE 11
 			GOTO resetLocationVars<EXIT>
 		CASE 12
@@ -11004,7 +11004,7 @@ ECL_0_9B4C<LOOP, RETURN, EXIT>
 		CASE 16
 			GOTO resetLocationVars<EXIT>
 		CASE 17
-			GOTO ECL_0_A230<EXIT>
+			NEW_ECL (eclId: 11)
 		CASE 18
 			GOTO resetLocationVars<EXIT>
 		CASE 19
@@ -11246,12 +11246,6 @@ notEnoughPlatinum<EXIT>
 	DELAY ()
 	PICTURE (blockId: no_picture)
 	EXIT
-
-ECL_0_A22D<EXIT>
-	NEW_ECL (eclId: 11)
-
-ECL_0_A230<EXIT>
-	NEW_ECL (eclId: 11)
 
 CONST shopkeeper_head_id = head_m_brunette_tired_id
 CONST shopkeeper_body_id = body_worker_id
