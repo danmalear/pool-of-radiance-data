@@ -835,7 +835,7 @@ VAR unidentifiedZ0Var384 = 0 // @4ABC
 VAR unidentifiedZ0Var385 = 0 // @4ABD
 VAR unidentifiedZ0Var386 = 0 // @4ABE
 VAR unidentifiedZ0Var387 = 0 // @4ABF
-VAR defeatedCityWatch = 0 // @4AC0
+VAR hasDefeatedGuards = 0 // @4AC0
 VAR unidentifiedZ0Var389 = 0 // @4AC1
 VAR unidentifiedZ0Var390 = 0 // @4AC2
 VAR unidentifiedZ0Var391 = 0 // @4AC3
@@ -11173,7 +11173,7 @@ CONST tyr_priest_body_id = body_mage_id
 ECL_0_A064<EXIT>
 	pictureLoading = tyr_priest_head_id
 	PICTURE (blockId: tyr_priest_body_id) // Load BODY
-	IF defeatedCityWatch > 0
+	IF hasDefeatedGuards > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE PRIESTS OF TYR WELCOME YOU TO THE TEMPLE.`)
 	$str@unidentifiedZ2Var400 = `MAD MAN`
@@ -11188,7 +11188,7 @@ CONST sune_priestess_body_id = body_leather_cape_2_id
 ECL_0_A0BC<EXIT>
 	pictureLoading = sune_priestess_head_id
 	PICTURE (blockId: sune_priestess_body_id) // Load BODY
-	IF defeatedCityWatch > 0
+	IF hasDefeatedGuards > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `YOU ARE WELCOMED BY PRIESTESS JOY OF SUNE.`)
 	GOTO ECL_0_AA16<EXIT>
@@ -11209,7 +11209,7 @@ ECL_0_A140<EXIT>
 		EXIT
 	pictureLoading = innkeeper_head_id
 	PICTURE (blockId: innkeeper_body_id) // Load BODY
-	IF defeatedCityWatch != 0
+	IF hasDefeatedGuards != 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `'IT WILL COST YOU 1 PLATINUM PIECE TO REST HERE.  DO YOU WANT TO STAY?'`)
 	LET optIdx = yesOrNo()
@@ -11258,7 +11258,7 @@ CONST shopkeeper_body_id = body_worker_id
 
 ECL_0_A233<EXIT>
 	ECL_0_AE89<RETURN, EXIT>()
-	IF defeatedCityWatch > 0
+	IF hasDefeatedGuards > 0
 		GOTO refuseService<EXIT>
 	pictureLoading = shopkeeper_head_id
 	PICTURE (blockId: shopkeeper_body_id) // Load BODY
@@ -11453,7 +11453,7 @@ ECL_0_A837<EXIT>
 	ECL_0_AE89<RETURN, EXIT>()
 	pictureLoading = jeweler_head_id
 	PICTURE (blockId: jeweler_body_id) // Load BODY
-	IF defeatedCityWatch > 0
+	IF hasDefeatedGuards > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE SHOPKEEPER OFFERS JEWELRY FOR SALE. 'CAN I SHOW YOU SOMETHING?'`)
 	LET optIdx = yesOrNo()
@@ -11477,7 +11477,7 @@ ECL_0_A8BE<EXIT>
 	ECL_0_AE89<RETURN, EXIT>()
 	pictureLoading = shopkeeper_head_id
 	PICTURE (blockId: shopkeeper_body_id) // Load BODY
-	IF defeatedCityWatch > 0
+	IF hasDefeatedGuards > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE SHOP SPECIALIZES IN ARMS AND ARMOR. 'CAN I SHOW YOU OUR WARES?'`)
 	LET optIdx = yesOrNo()
@@ -11506,7 +11506,7 @@ ECL_0_A945<EXIT>
 	hasSilverTraderTalked = 1
 	pictureLoading = silver_trader_head_id
 	PICTURE (blockId: silver_trader_body_id) // Load BODY
-	IF defeatedCityWatch > 0
+	IF hasDefeatedGuards > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE SHOP SELLS SILVER ITEMS. 'WOULD YOU LIKE TO SEE OUR SELECTION?'`)
 	LET optIdx = yesOrNo()
@@ -11534,7 +11534,7 @@ ECL_0_A9D6<EXIT>
 		EXIT
 	pictureLoading = tempus_priest_head_id
 	PICTURE (blockId: tempus_priest_body_id) // Load BODY
-	IF defeatedCityWatch > 0
+	IF hasDefeatedGuards > 0
 		GOTO ECL_0_AA78<EXIT>
 	PRINT_CLEAR (message: `THE PRIESTS OF TEMPUS BID YOU WELCOME.`)
 	GOTO ECL_0_AA16<EXIT>
@@ -11664,7 +11664,7 @@ cityWatchFight<EXIT>
 	COMBAT ()
 	IF gbvmCombatResult > 128 // fled
 		GOTO moveToRandomLocation<EXIT>
-	defeatedCityWatch = 1
+	hasDefeatedGuards = 1
 	EXIT
 
 refuseService<EXIT>
