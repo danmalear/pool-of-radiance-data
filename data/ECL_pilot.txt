@@ -640,6 +640,7 @@ VAR z0EntryVar4 = 0 // @4A04
 VAR z0EntryVar5 = 0 // @4A05
 VAR z0EntryVar6 = 0 // @4A06
 VAR z0EntryVar7 = 0 // @4A07
+VAR hasBoughtRoom = 0 // ECL 0: @4A07
 VAR z0EntryVar8 = 0 // @4A08
 VAR z0EntryVar9 = 0 // @4A09
 VAR z0EntryVar10 = 0 // @4A0A
@@ -648,8 +649,11 @@ VAR z0EntryVar12 = 0 // @4A0C
 VAR z0EntryVar13 = 0 // @4A0D
 VAR z0EntryVar14 = 0 // @4A0E
 VAR z0EntryVar15 = 0 // @4A0F
+VAR isShopDescribed = 0 // ECL 0: @4A0F
 VAR z0EntryVar16 = 0 // @4A10
+VAR hasSilverTraderTalked = 0 // ECL 0: @4A10
 VAR z0EntryVar17 = 0 // @4A11
+VAR isTavernDescribed = 0 // ECL 0: @4A11
 VAR z0EntryVar18 = 0 // @4A12
 VAR z0EntryVar19 = 0 // @4A13
 VAR z0EntryVar20 = 0 // @4A14
@@ -10659,10 +10663,15 @@ VAR unidentifiedZ3Var7679 = 0 // @B6FF
 // #endregion ZONE 3
 
 /* #region ZONE 4 */
-// @TODO the rest
+VAR readReg3 = 0 // @00B1 (read only)
+VAR writeReg1 = 0 // @00B8 (write only)
+VAR writeReg2 = 0 // @00B9 (write only)
+VAR readReg1 = 0 // @00FB (read only)
+VAR readReg2 = 0 // @00FC (read only)
+VAR partyPosFacingRaw = 0 // @033D (read only)
+VAR soundEffect = 0 // @03DE (write only)
 
-VAR soundEffect = 0 // @03DE (read only)
-
+VAR movedParty = false // @C04B @C04C @C04D
 VAR partyPosMapX = 15 // @C04B
 VAR partyPosMapY = 1 // @C04C
 VAR partyPosFacing = dir_west // @C04D
@@ -10928,7 +10937,7 @@ ECL_0_9A93<EXIT>
 	LET optIdx = HORIZONTAL_MENU (opts: [`GO`, `STAY`])
 	SWITCH optIdx
 		CASE 0
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 		CASE 1
 			GOTO ECL_0_ADE2<EXIT>
 
@@ -10938,19 +10947,19 @@ ECL_0_9AF2<LOOP, EXIT>
 	noAutomap = 0
 	LOAD_FILES (fileId: 0, unused: 0, loadTiles: 0) // Load GEO
 	LOAD_PIECES (wallSetId1: 127, wallSetId2: 127, wallSetId3: 127) // Default wall set
-	IF @6DD3 != 255 || @4A17 == 0
+	IF restInterruptPercent != 255 || z0EntryVar23 == 0
 		ECL_0_9A86<RETURN>()
-	@4A17 = 1
-	@00B8 = 72
-	@00B9 = 189
-	IF @4AC5 < 1
+	z0EntryVar23 = 1
+	writeReg1 = 72
+	writeReg2 = 189
+	IF unidentifiedZ0Var393 < 1
 		GOTO ECL_0_B071<LOOP, EXIT>
 	EXIT
 
 ECL_0_9B4C<LOOP, RETURN, EXIT>
-	SWITCH @9800
+	SWITCH unidentifiedZ2Var256
 		CASE 0
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 		CASE 1
 			GOTO ECL_0_9BA6<EXIT>
 		CASE 2
@@ -10958,7 +10967,7 @@ ECL_0_9B4C<LOOP, RETURN, EXIT>
 		CASE 3
 			GOTO ECL_0_9DD5<EXIT>
 		CASE 4
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 		CASE 5
 			GOTO ECL_0_9E07<RETURN, EXIT>
 		CASE 6
@@ -10966,27 +10975,27 @@ ECL_0_9B4C<LOOP, RETURN, EXIT>
 		CASE 7
 			GOTO ECL_0_A0BC<EXIT>
 		CASE 8
-			GOTO describeRiver<EXIT>[@4AB3]
+			GOTO describeRiver<EXIT>
 		CASE 9
 			GOTO ECL_0_A140<LOOP, EXIT>
 		CASE 10
 			GOTO ECL_0_A22D<EXIT>
 		CASE 11
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 		CASE 12
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 		CASE 13
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 		CASE 14
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 		CASE 15
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 		CASE 16
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 		CASE 17
 			GOTO ECL_0_A230<EXIT>
 		CASE 18
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 		CASE 19
 			GOTO ECL_0_A233<EXIT>
 		CASE 20
@@ -11007,40 +11016,40 @@ ECL_0_9B4C<LOOP, RETURN, EXIT>
 			GOTO ECL_0_AD82<EXIT>
 
 ECL_0_9BA6<EXIT>
-	IF @4A01 == 0
+	IF z0EntryVar1 == 0
 		EXIT
-	IF @49C9 > 14
+	IF clockHour > 14
 		GOTO ECL_0_9BBC<EXIT>
 	PICTURE (blockId: pic_boat_dock_id) // Load PIC
 	GOTO ECL_0_9BBC<EXIT>
 
 ECL_0_9BBC<EXIT>
-	@49EB = 1
+	unidentifiedZ0Var221 = 1
 	PRINT_CLEAR (message: `YOU BOARD A BOAT.`)
 	confirmContinue()
-	@4AC6 = 1
+	unidentifiedZ0Var394 = 1
 	LOAD_FILES (fileId: 255, unused: 255, loadTiles: 127)
-	IF @4AC4 == 0
+	IF unidentifiedZ0Var392 == 0
 		gbvmDiskNum = 4
 		NEW_ECL (eclId: 21)
-	IF @4AC4 < 2
+	IF unidentifiedZ0Var392 < 2
 		GOTO ECL_0_9C2E<EXIT>
-	IF @4AC4 > 2
+	IF unidentifiedZ0Var392 > 2
 		GOTO ECL_0_9C19<EXIT>
-	@49C3 = 7
-	@49C4 = 29
+	partyX = 7
+	partyY = 29
 	gbvmDiskNum = 7
 	NEW_ECL (eclId: 26)
 
 ECL_0_9C19<EXIT>
-	@49C3 = 13
-	@49C4 = 27
+	partyX = 13
+	partyY = 27
 	gbvmDiskNum = 7
 	NEW_ECL (eclId: 26)
 
 ECL_0_9C2E<EXIT>
-	@49C3 = 9
-	@49C4 = 29
+	partyX = 9
+	partyY = 29
 	gbvmDiskNum = 8
 	NEW_ECL (eclId: 27)
 
@@ -11050,15 +11059,15 @@ CONST harbor_master_body_id = body_chain_mail_id
 ECL_0_9C43<LOOP, EXIT>
 	IF partyPosFacing != dir_north
 		EXIT
-	IF @4A01 == 1
+	IF z0EntryVar1 == 1
 		EXIT
 	pictureLoading = harbor_master_head_id
 	PICTURE (blockId: harbor_master_body_id) // Load BODY
-	IF @4AA7 < 254
+	IF unidentifiedZ0Var364 < 254
 		GOTO ECL_0_9D54<EXIT>
 	PRINT_CLEAR (message: `THE HARBOR MASTER TELLS YOU BOATS LEAVE FOR THE WEST, THE EAST, SOKAL KEEP, AND THE NORTH SIDE OF THE BAY.  'ROUND TRIP PASSAGE IS 1 PLATINUM PIECE. WHAT PASSAGE CAN I SELL YOU?'`)
-	@4AC4 = HORIZONTAL_MENU (opts: [`SOKAL`, `EAST`, `WEST`, `BAY`, `NONE`])
-	SWITCH @4AC4
+	unidentifiedZ0Var392 = HORIZONTAL_MENU (opts: [`SOKAL`, `EAST`, `WEST`, `BAY`, `NONE`])
+	SWITCH unidentifiedZ0Var392
 		CASE 0
 			GOTO ECL_0_9D25<LOOP, EXIT>
 		CASE 1
@@ -11068,11 +11077,11 @@ ECL_0_9C43<LOOP, EXIT>
 		CASE 3
 			GOTO ECL_0_9D25<LOOP, EXIT>
 		CASE 4
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 
 ECL_0_9D25<LOOP, EXIT>
 	ECL_0_A1B4<LOOP, RETURN, EXIT>()
-	@4A01 = 1
+	z0EntryVar1 = 1
 	PRINT_CLEAR (message: `'CATCH THE BOAT AT THE END OF THE PIER.'`)
 	PICTURE (blockId: no_picture)
 	EXIT
@@ -11081,12 +11090,12 @@ ECL_0_9D54<EXIT>
 	PRINT_CLEAR (message: `'BY ORDER OF THE CITY COUNCIL,' THE HARBOR MASTER SAYS, 'THE ONLY BOAT OUT IS GOING TO SOKAL KEEP.  YOU CAN CATCH IT AT THE END OF THE PIER.'`)
 	confirmContinue()
 	PICTURE (blockId: no_picture)
-	@4AC4 = 0
-	@4A01 = 1
+	unidentifiedZ0Var392 = 0
+	z0EntryVar1 = 1
 	EXIT
 
 ECL_0_9DD5<EXIT>
-	IF @4AC8 == 1
+	IF unidentifiedZ0Var396 == 1
 		GOTO ECL_0_AB26<EXIT>
 	IF partyPosFacing == dir_south
 		EXIT
@@ -11097,10 +11106,10 @@ CONST temple_guard_head_id = head_m_blonde_smiling_id
 CONST temple_guard_body_id = body_cross_armor_id
 
 ECL_0_9E07<RETURN, EXIT>
-	IF @4A9C == 255
+	IF unidentifiedZ0Var356 == 255
 		EXIT
-	IF @4A9B == 254 || @4A9C == 128
-		GOTO ECL_0_9EA6<@4A9C, RETURN, EXIT>
+	IF unidentifiedZ0Var355 == 254 || unidentifiedZ0Var356 == 128
+		GOTO ECL_0_9EA6<RETURN, EXIT>
 	pictureLoading = temple_guard_head_id
 	PICTURE (blockId: temple_guard_body_id) // Load BODY
 	PRINT_CLEAR (message: `THE TEMPLE GUARDS INFORM YOU THAT THE BISHOP IS NOT RECEIVING VISITORS AT THIS TIME.  WHAT DO YOU DO?`)
@@ -11117,7 +11126,7 @@ CONST dirten_head_id = head_m_blonde_circlet_id
 CONST dirten_body_id = body_cross_armor_id
 
 ECL_0_9EA6<RETURN, EXIT>
-	IF @4A9C == 128
+	IF unidentifiedZ0Var356 == 128
 		GOTO ECL_0_9FAF<RETURN, EXIT>
 	pictureLoading = bishop_braccio_head_id
 	PICTURE (blockId: bishop_braccio_body_id) // Load BODY
@@ -11137,18 +11146,18 @@ ECL_0_9FAF<RETURN, EXIT>
 ECL_0_A010<RETURN, EXIT>
 	confirmContinue()
 	PRINT_CLEAR (message: `'WILL YOU ACCOMPANY DIRTEN?'`)
-	@4A9C = 128
+	unidentifiedZ0Var356 = 128
 	LET optIdx = yesOrNo()
 	SWITCH optIdx
 		CASE 0
-			GOTO ECL_0_A042<@4A9C, RETURN, EXIT>
+			GOTO ECL_0_A042<RETURN, EXIT>
 		CASE 1
 			GOTO ECL_0_A055<EXIT>
 
 ECL_0_A042<RETURN, EXIT>
 	checkPartySize<RETURN, EXIT>()
 	ADD_NPC (npcId: monster_dirten_id, morale: 99)
-	@4A9C = 255
+	unidentifiedZ0Var356 = 255
 	PICTURE (blockId: no_picture)
 	RETURN
 
@@ -11157,6 +11166,7 @@ ECL_0_A055<EXIT>
 	EXIT
 
 ECL_0_A059<EXIT>
+	movedParty = true
 	partyPosMapX = 11
 	CALL (opAddr: op_refresh_view)
 	EXIT
@@ -11167,11 +11177,11 @@ CONST tyr_priest_body_id = body_mage_id
 ECL_0_A064<LOOP, EXIT>
 	pictureLoading = tyr_priest_head_id
 	PICTURE (blockId: tyr_priest_body_id) // Load BODY
-	IF @4AC0 > 0
+	IF unidentifiedZ0Var388 > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE PRIESTS OF TYR WELCOME YOU TO THE TEMPLE.`)
-	$str@9890 = `MAD MAN`
-	LET [isMadManFound, madManIdx] = checkNpcByName(name: $str@9890)
+	$str@unidentifiedZ2Var400 = `MAD MAN`
+	LET [isMadManFound, madManIdx] = checkNpcByName(name: $str@unidentifiedZ2Var400)
 	IF isMadManFound != 0
 		careForMadMan()
 	GOTO ECL_0_AA16<EXIT>
@@ -11182,14 +11192,14 @@ CONST sune_priestess_body_id = body_leather_cape_2_id
 ECL_0_A0BC<EXIT>
 	pictureLoading = sune_priestess_head_id
 	PICTURE (blockId: sune_priestess_body_id) // Load BODY
-	IF @4AC0 > 0
+	IF unidentifiedZ0Var388 > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `YOU ARE WELCOMED BY PRIESTESS JOY OF SUNE.`)
 	GOTO ECL_0_AA16<EXIT>
 
-describeRiver<EXIT>[@4AB3]
+describeRiver<EXIT>
 	PRINT_CLEAR (message: `YOU WALK NEAR THE `)
-	IF @4AB3 >= 245
+	IF yarashMissionDone >= 245
 		PRINT_APPEND (message: `BEAUTIFUL STOJANOW RIVER.`)
 	ELSE
 		PRINT_APPEND (message: `POISONOUS BARREN RIVER.`)
@@ -11203,7 +11213,7 @@ ECL_0_A140<LOOP, EXIT>
 		EXIT
 	pictureLoading = innkeeper_head_id
 	PICTURE (blockId: innkeeper_body_id) // Load BODY
-	IF @4AC0 != 0
+	IF unidentifiedZ0Var388 != 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `'IT WILL COST YOU 1 PLATINUM PIECE TO REST HERE.  DO YOU WANT TO STAY?'`)
 	LET optIdx = yesOrNo()
@@ -11254,7 +11264,7 @@ CONST shopkeeper_body_id = body_worker_id
 
 ECL_0_A233<EXIT>
 	ECL_0_AE89<RETURN, EXIT>()
-	IF @4AC0 > 0
+	IF unidentifiedZ0Var388 > 0
 		GOTO refuseService<EXIT>
 	pictureLoading = shopkeeper_head_id
 	PICTURE (blockId: shopkeeper_body_id) // Load BODY
@@ -11264,14 +11274,14 @@ ECL_0_A233<EXIT>
 		CASE 0
 			GOTO ECL_0_A29D<EXIT>
 		CASE 1
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 
 ECL_0_A29D<EXIT>
 	CLEAR_MONSTERS ()
 	TREASURE (cp: 0, sp: 0, ep: 0, gp: 0, pp: 0, gems: 0, jewels: 0, itemId: 54) // load ITEM block 54
 	gbvmEnterShop = 1
-	@6EF6 = 1
-	@6E6D = 16
+	unidentifiedZ1Var845 = 1
+	unidentifiedZ1Var718 = 16
 	COMBAT ()
 	PICTURE (blockId: no_picture)
 	EXIT
@@ -11317,12 +11327,12 @@ ECL_0_A3B1<LOOP, EXIT>
 
 ECL_0_A413<LOOP, EXIT>
 	PRINT_CLEAR (message: `YOU OVERHEAR TAVERN TALE `)
-	@6E7E = RANDOM (max: 22)
-	@6E7E = 1 + @6E7E
-	PRINT_APPEND (message: @6E7E)
+	z1EntryVar5 = RANDOM (max: 22)
+	z1EntryVar5 = 1 + z1EntryVar5
+	PRINT_APPEND (message: z1EntryVar5)
 	confirmContinue()
-	@9803 = RANDOM (max: 3)
-	IF @9803 == 1
+	unidentifiedZ2Var259 = RANDOM (max: 3)
+	IF unidentifiedZ2Var259 == 1
 		GOTO ECL_0_A696<LOOP, EXIT>
 	EXIT
 
@@ -11337,29 +11347,29 @@ ECL_0_A452<LOOP, EXIT>
 	WHO (prompt: `WHO WILL GAMBLE?`)
 	IF curCharEnabled != 1
 		GOTO ECL_0_A647<LOOP>
-	@4A19 = curCharIdx
-	^4A1A = curCharPlatinum
+	z0EntryVar25 = curCharIdx
+	z0EntryVar26 = curCharPlatinum
 	GOTO ECL_0_A51A<LOOP, EXIT>
 
 ECL_0_A51A<LOOP, EXIT>
 	PRINT_CLEAR (message: `YOU HAVE `)
-	PRINT_APPEND (message: ^4A1A)
+	PRINT_APPEND (message: z0EntryVar26)
 	PRINT_APPEND (message: ` PP.`)
 	confirmContinue()
 	PRINT_CLEAR (message: `HOW MANY PLATINUM PIECES WILL YOU WAGER? (HOUSE LIMIT IS 1000)`)
-	^4A0D = INPUT_NUMBER (maxLen: 4)
-	IF ^4A1A < ^4A0D || ^4A0D > 1000 || ^4A0D == 0
+	z0EntryVar13 = INPUT_NUMBER (maxLen: 4)
+	IF z0EntryVar26 < z0EntryVar13 || z0EntryVar13 > 1000 || z0EntryVar13 == 0
 		GOTO ECL_0_A67B<LOOP, EXIT>
-	@6E81 = RANDOM (max: 9)
-	IF @6E81 >= 8
+	z1EntryVar8 = RANDOM (max: 9)
+	IF z1EntryVar8 >= 8
 		PRINT_CLEAR (message: `IT'S GREEN.  YOU GET DOUBLE YOUR MONEY BACK.`)
-		^4A1A = ^4A0D + ^4A1A
+		z0EntryVar26 = z0EntryVar13 + z0EntryVar26
 		GOTO ECL_0_A609<LOOP, EXIT>
-	IF @6E81 > 2
+	IF z1EntryVar8 > 2
 		PRINT_CLEAR (message: `IT'S BLUE.  YOU WIN.`)
 		GOTO ECL_0_A609<LOOP, EXIT>
 	PRINT_CLEAR (message: `RED. SORRY, YOU LOSE.`)
-	^4A1A = ^4A1A - ^4A0D
+	z0EntryVar26 = z0EntryVar26 - z0EntryVar13
 	GOTO ECL_0_A609<LOOP, EXIT>
 
 ECL_0_A609<LOOP, EXIT>
@@ -11368,17 +11378,17 @@ ECL_0_A609<LOOP, EXIT>
 	LET optIdx = yesOrNo()
 	IF optIdx == 0
 		GOTO ECL_0_A51A<LOOP>
-	LOAD_CHARACTER (charId: @4A19)
-	curCharPlatinum = ^4A1A
-	@4A0D = @4A19 + 128
-	LOAD_CHARACTER (charId: @4A0D)
-	GOTO resetPositionVars<EXIT>
+	LOAD_CHARACTER (charId: z0EntryVar25)
+	curCharPlatinum = z0EntryVar26
+	z0EntryVar13 = z0EntryVar25 + 128
+	LOAD_CHARACTER (charId: z0EntryVar13)
+	GOTO resetLocationVars<EXIT>
 
 ECL_0_A647<LOOP>
 	PRINT_CLEAR (message: `NO ONE IS WILLING TO GAMBLE WITH SOMEONE WHO LOOKS THAT BAD.`)
 	GOTO ECL_0_A3B1<LOOP>
 
-ECL_0_A67B<@4A0D, LOOP, EXIT>
+ECL_0_A67B<LOOP, EXIT>
 	PRINT_CLEAR (message: `I CAN'T ACCEPT THAT WAGER.`)
 	GOTO ECL_0_A609<LOOP, EXIT>
 
@@ -11392,31 +11402,31 @@ ECL_0_A696<LOOP, EXIT>
 	SETUP_MONSTER (spriteId: 7, maxDistance: 2, picId: tavern_brawler_body_id)
 	PRINT_CLEAR (message: `A DRUNKEN BRAWL BREAKS OUT. YOU ARE CAUGHT IN THE MIDDLE.`)
 	confirmContinue()
-	@9804 = RANDOM (max: 1)
+	unidentifiedZ2Var260 = RANDOM (max: 1)
 	LET partyStrength = PARTY_STRENGTH ()
 	IF partyStrength > 24
-		@9804 = 1 + @9804
+		unidentifiedZ2Var260 = 1 + unidentifiedZ2Var260
 	IF partyStrength > 50
-		@9804 = 1 + @9804
-	@9805 = table_brawl_monster_ids[@9804]
-	@980B = table_brawl_sprite_ids[@9804]
-	@9804 = 1 + @9804
-	@9806 = table_brawl_monster_ids[@9804]
-	@980C = table_brawl_sprite_ids[@9804]
-	@9804 = 1 + @9804
-	@9807 = table_brawl_monster_ids[@9804]
-	@980D = table_brawl_sprite_ids[@9804]
-	@9808 = RANDOM (max: 3)
-	@9809 = table_brawl_monster_ids[@9808]
-	@980E = table_brawl_sprite_ids[@9808]
+		unidentifiedZ2Var260 = 1 + unidentifiedZ2Var260
+	unidentifiedZ2Var261 = table_brawl_monster_ids[unidentifiedZ2Var260]
+	unidentifiedZ2Var267 = table_brawl_sprite_ids[unidentifiedZ2Var260]
+	unidentifiedZ2Var260 = 1 + unidentifiedZ2Var260
+	unidentifiedZ2Var262 = table_brawl_monster_ids[unidentifiedZ2Var260]
+	unidentifiedZ2Var268 = table_brawl_sprite_ids[unidentifiedZ2Var260]
+	unidentifiedZ2Var260 = 1 + unidentifiedZ2Var260
+	unidentifiedZ2Var263 = table_brawl_monster_ids[unidentifiedZ2Var260]
+	unidentifiedZ2Var269 = table_brawl_sprite_ids[unidentifiedZ2Var260]
+	unidentifiedZ2Var264 = RANDOM (max: 3)
+	unidentifiedZ2Var265 = table_brawl_monster_ids[unidentifiedZ2Var264]
+	unidentifiedZ2Var270 = table_brawl_sprite_ids[unidentifiedZ2Var264]
 	gbvmNoCombatItems = 1
 	mirrorDuel = 1
 	moraleThreshold = 50
 	CLEAR_MONSTERS ()
-	LOAD_MONSTER (monsterId: @9805, copies: 11, cpicId: @980B)
-	LOAD_MONSTER (monsterId: @9806, copies: 11, cpicId: @980C)
-	LOAD_MONSTER (monsterId: @9807, copies: 11, cpicId: @980D)
-	LOAD_MONSTER (monsterId: @9809, copies: 13, cpicId: @980E)
+	LOAD_MONSTER (monsterId: unidentifiedZ2Var261, copies: 11, cpicId: unidentifiedZ2Var267)
+	LOAD_MONSTER (monsterId: unidentifiedZ2Var262, copies: 11, cpicId: unidentifiedZ2Var268)
+	LOAD_MONSTER (monsterId: unidentifiedZ2Var263, copies: 11, cpicId: unidentifiedZ2Var269)
+	LOAD_MONSTER (monsterId: unidentifiedZ2Var265, copies: 13, cpicId: unidentifiedZ2Var270)
 	charIdx = 41
 	GOTO ECL_0_A7A4<LOOP, EXIT>
 
@@ -11425,8 +11435,8 @@ ECL_0_A7A4<LOOP, EXIT>
 	curCharHostile = 0
 	curCharQuickFight = 1
 	curCharNpc = npc_animated_creature
-	@9809 = 128 + charIdx // 128 = remove from party
-	LOAD_CHARACTER (charId: @9809)
+	unidentifiedZ2Var265 = 128 + charIdx // 128 = remove from party
+	LOAD_CHARACTER (charId: unidentifiedZ2Var265)
 	charIdx = 1 + charIdx
 	IF charIdx < 54
 		GOTO ECL_0_A7A4<LOOP>
@@ -11435,8 +11445,8 @@ ECL_0_A7A4<LOOP, EXIT>
 		GOTO moveToRandomLocation<EXIT>
 	enterCityWatch<RETURN>()
 	PRINT_CLEAR (message: `THE CITY WATCH CHARGES IN. DO YOU RUN AWAY OR STAY TO CONFRONT THEM?`)
-	@980A = HORIZONTAL_MENU (opts: [`STAY`, `RUN`])
-	SWITCH @980A
+	unidentifiedZ2Var266 = HORIZONTAL_MENU (opts: [`STAY`, `RUN`])
+	SWITCH unidentifiedZ2Var266
 		CASE 0
 			GOTO ECL_0_AD85<EXIT>
 		CASE 1
@@ -11449,7 +11459,7 @@ ECL_0_A837<EXIT>
 	ECL_0_AE89<RETURN, EXIT>()
 	pictureLoading = jeweler_head_id
 	PICTURE (blockId: jeweler_body_id) // Load BODY
-	IF @4AC0 > 0
+	IF unidentifiedZ0Var388 > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE SHOPKEEPER OFFERS JEWELRY FOR SALE. 'CAN I SHOW YOU SOMETHING?'`)
 	LET optIdx = yesOrNo()
@@ -11457,14 +11467,14 @@ ECL_0_A837<EXIT>
 		CASE 0
 			GOTO ECL_0_A895<EXIT>
 		CASE 1
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 
 ECL_0_A895<EXIT>
 	CLEAR_MONSTERS ()
 	TREASURE (cp: 0, sp: 0, ep: 0, gp: 0, pp: 0, gems: 0, jewels: 0, itemId: 52)
 	gbvmEnterShop = 1
-	@6EF6 = 1
-	@6E6D = 16
+	unidentifiedZ1Var845 = 1
+	unidentifiedZ1Var718 = 16
 	COMBAT ()
 	PICTURE (blockId: no_picture)
 	EXIT
@@ -11473,7 +11483,7 @@ ECL_0_A8BE<EXIT>
 	ECL_0_AE89<RETURN, EXIT>()
 	pictureLoading = shopkeeper_head_id
 	PICTURE (blockId: shopkeeper_body_id) // Load BODY
-	IF @4AC0 > 0
+	IF unidentifiedZ0Var388 > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE SHOP SPECIALIZES IN ARMS AND ARMOR. 'CAN I SHOW YOU OUR WARES?'`)
 	LET optIdx = yesOrNo()
@@ -11481,14 +11491,14 @@ ECL_0_A8BE<EXIT>
 		CASE 0
 			GOTO ECL_0_A91C<EXIT>
 		CASE 1
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 
 ECL_0_A91C<EXIT>
 	CLEAR_MONSTERS ()
 	TREASURE (cp: 0, sp: 0, ep: 0, gp: 0, pp: 0, gems: 0, jewels: 0, itemId: 53)
 	gbvmEnterShop = 1
-	@6EF6 = 1
-	@6E6D = 16
+	unidentifiedZ1Var845 = 1
+	unidentifiedZ1Var718 = 16
 	COMBAT ()
 	PICTURE (blockId: no_picture)
 	EXIT
@@ -11502,7 +11512,7 @@ ECL_0_A945<EXIT>
 	hasSilverTraderTalked = 1
 	pictureLoading = silver_trader_head_id
 	PICTURE (blockId: silver_trader_body_id) // Load BODY
-	IF @4AC0 > 0
+	IF unidentifiedZ0Var388 > 0
 		GOTO refuseService<EXIT>
 	PRINT_CLEAR (message: `THE SHOP SELLS SILVER ITEMS. 'WOULD YOU LIKE TO SEE OUR SELECTION?'`)
 	LET optIdx = yesOrNo()
@@ -11510,14 +11520,14 @@ ECL_0_A945<EXIT>
 		CASE 0
 			GOTO ECL_0_A9AD<EXIT>
 		CASE 1
-			GOTO resetPositionVars<EXIT>
+			GOTO resetLocationVars<EXIT>
 
 ECL_0_A9AD<EXIT>
 	CLEAR_MONSTERS ()
 	TREASURE (cp: 0, sp: 0, ep: 0, gp: 0, pp: 0, gems: 0, jewels: 0, itemId: 55)
 	gbvmEnterShop = 1
-	@6EF6 = 1
-	@6E6D = 16
+	unidentifiedZ1Var845 = 1
+	unidentifiedZ1Var718 = 16
 	COMBAT ()
 	PICTURE (blockId: no_picture)
 	EXIT
@@ -11526,11 +11536,11 @@ CONST tempus_priest_head_id = head_m_brunette_helmet_id
 CONST tempus_priest_body_id = body_breastplate_id
 
 ECL_0_A9D6<EXIT>
-	IF @4A09 != 0
+	IF z0EntryVar9 != 0
 		EXIT
 	pictureLoading = tempus_priest_head_id
 	PICTURE (blockId: tempus_priest_body_id) // Load BODY
-	IF @4AC0 > 0
+	IF unidentifiedZ0Var388 > 0
 		GOTO ECL_0_AA78<EXIT>
 	PRINT_CLEAR (message: `THE PRIESTS OF TEMPUS BID YOU WELCOME.`)
 	GOTO ECL_0_AA16<EXIT>
@@ -11546,8 +11556,9 @@ ECL_0_AA16<EXIT>
 
 ECL_0_AA3B<EXIT>
 	PRINT_CLEAR (message: `THEN YOU MUST LEAVE.`)
-	partyPosMapX = @49F0
-	partyPosMapY = @49F1
+	partyMoved = true
+	partyPosMapX = previousX
+	partyPosMapY = previousY
 	pictureLoading = no_picture
 	CALL (opAddr: op_refresh_view)
 	EXIT
@@ -11570,29 +11581,29 @@ ECL_0_AA78<EXIT>
 	LOAD_MONSTER (monsterId: monster_lv8_fighter_id, copies: 20, cpicId: 16)
 	COMBAT ()
 	IF gbvmCombatResult == 1 // 1 value unclear, never set in PAS
-		@4A09 = 1
+		z0EntryVar9 = 1
 	EXIT
 
 ECL_0_AAD8<EXIT>
 	PRINT_CLEAR (message: `YOU ARE BY THE GATEWAY TO THE UNSETTLED AREAS. THE CITY WATCH EYES YOU SUSPICIOUSLY.`)
-	IF @4AC8 == 1
+	IF unidentifiedZ0Var396 == 1
 		GOTO ECL_0_AB26<EXIT>
 	EXIT
 
 ECL_0_AB26<EXIT>
 	confirmContinue()
 	PRINT_CLEAR (message: `THE CITY WATCH STOPS YOU AND REMOVES CADORNA'S TREASURE FROM YOUR KEEPING.  THEY TELL YOU YOUR REWARD WAITS WITH THE CITY CLERK.`)
-	@4AB8 = 254
-	@4AC8 = 255
+	unidentifiedZ0Var380 = 254
+	unidentifiedZ0Var396 = 255
 	EXIT
 
 ECL_0_AB9A<LOOP, EXIT>
-	@4A05 = 0
-	$str@985E = `LIX.`
-	$str@9890 = `SKULLCRUSHER`
+	z0EntryVar5 = 0
+	$str@unidentifiedZ2Var350 = `LIX.`
+	$str@unidentifiedZ2Var400 = `SKULLCRUSHER`
 	LET skullcrusherIdx
-	[@4A05, skullcrusherIdx] = checkNpcByName(name: $str@9890)
-	IF @4A05 == 1
+	[z0EntryVar5, skullcrusherIdx] = checkNpcByName(name: $str@unidentifiedZ2Var400)
+	IF z0EntryVar5 == 1
 		PRINT_CLEAR (message: `SKULLCRUSHER SPEAKS, 'I MUST GO TO MY MASTER NOW.' `)
 		dumpOnStatusClear = true
 		dumpOnNameClear = true
@@ -11601,18 +11612,18 @@ ECL_0_AB9A<LOOP, EXIT>
 		PRINT_APPEND (message: `HE LEAVES.`)
 		confirmContinue()
 		GOTO ECL_0_AB9A<LOOP>
-	IF @4A13 != 0
+	IF z0EntryVar19 != 0
 		EXIT
-	@4A13 = 1
+	z0EntryVar19 = 1
 	PRINT_CLEAR (message: `YOU ARE OUTSIDE THE CITY HALL. THE CITY CLERK WAITS INSIDE TO AWARD COMMISSIONS.`)
-	IF @6E82 != 26 || partyPosWallAhead != 11
+	IF z1EntryVar9 != 26 || partyPosWallAhead != 11
 		EXIT
 	confirmContinue()
 	PRINT_CLEAR (message: `PROCLAMATIONS ARE POSTED ON THE WALLS, IN YOUR JOURNAL YOU NOTE `)
-	IF @4AC1 == 0
+	IF unidentifiedZ0Var389 == 0
 		GOTO ECL_0_AC9E<EXIT>
-	@4A18 = @4AC1 - 1
-	SWITCH @4A18
+	z0EntryVar24 = unidentifiedZ0Var389 - 1
+	SWITCH z0EntryVar24
 		CASE 0
 			ECL_0_ACC2<RETURN>()
 		CASE 1
@@ -11632,7 +11643,7 @@ ECL_0_AB9A<LOOP, EXIT>
 		CASE 8
 			ECL_0_AD21<RETURN>()
 	PRINT_APPEND (message: `PROCLAMATION`)
-	PRINT_APPEND (message: $str@985E)
+	PRINT_APPEND (message: $str@unidentifiedZ2Var350)
 	EXIT
 
 ECL_0_AC9E<EXIT>
@@ -11640,39 +11651,39 @@ ECL_0_AC9E<EXIT>
 	EXIT
 
 ECL_0_ACC2<RETURN>
-	$str@985E = `CI.`
+	$str@unidentifiedZ2Var350 = `CI.`
 	RETURN
 
 ECL_0_ACCC<RETURN>
-	$str@985E = `CXXVI AND CX.`
+	$str@unidentifiedZ2Var350 = `CXXVI AND CX.`
 	RETURN
 
 ECL_0_ACDD<RETURN>
-	$str@985E = `CXXXIV.`
+	$str@unidentifiedZ2Var350 = `CXXXIV.`
 	RETURN
 
 ECL_0_ACEA<RETURN>
-	$str@985E = `CLIV.`
+	$str@unidentifiedZ2Var350 = `CLIV.`
 	RETURN
 
 ECL_0_ACF5<RETURN>
-	$str@985E = `CXIV.`
+	$str@unidentifiedZ2Var350 = `CXIV.`
 	RETURN
 
 ECL_0_AD00<RETURN>
-	$str@985E = `CCIV.`
+	$str@unidentifiedZ2Var350 = `CCIV.`
 	RETURN
 
 ECL_0_AD0B<RETURN>
-	$str@985E = `CXXIX.`
+	$str@unidentifiedZ2Var350 = `CXXIX.`
 	RETURN
 
 ECL_0_AD17<RETURN>
-	$str@985E = `CCI.`
+	$str@unidentifiedZ2Var350 = `CCI.`
 	RETURN
 
 ECL_0_AD21<RETURN>
-	$str@985E = `CXIV.`
+	$str@unidentifiedZ2Var350 = `CXIV.`
 	RETURN
 
 ECL_0_AD82<EXIT>
@@ -11689,7 +11700,7 @@ ECL_0_AD85<EXIT>
 			GOTO moveToRandomLocation<EXIT>
 
 ECL_0_ADE2<EXIT>
-	@4A03 = 0
+	z0EntryVar3 = 0
 	moraleThreshold = 50
 	CLEAR_MONSTERS ()
 	LOAD_MONSTER (monsterId: monster_lv3_mage_id, copies: 2, cpicId: 14)
@@ -11697,9 +11708,9 @@ ECL_0_ADE2<EXIT>
 	LOAD_MONSTER (monsterId: monster_aides_id, copies: 12, cpicId: 11)
 	LOAD_MONSTER (monsterId: monster_nomad_id, copies: 12, cpicId: 15)
 	COMBAT ()
-	@4A03 = 1
+	z0EntryVar3 = 1
 	ECL_0_AE98<RETURN, EXIT>()
-	@4AC0 = 1
+	unidentifiedZ0Var388 = 1
 	EXIT
 
 refuseService<EXIT>
@@ -11710,12 +11721,7 @@ yesOrNo<RETURN>
 	LET optIdx = HORIZONTAL_MENU (opts: [`YES`, `NO`])
 	RETURN optIdx
 
-VAR hasBoughtRoom = 0 // @4A07
-VAR isShopDescribed = 0 // @4A0F
-VAR isTavernDescribed = 0 // @4A11
-VAR hasSilverTraderTalked = 0 // @4A10
-
-resetPositionVars<EXIT>
+resetLocationVars<EXIT>
 	hasBoughtRoom = 0
 	isShopDescribed = 0
 	isTavernDescribed = 0
@@ -11732,7 +11738,7 @@ ECL_0_AE89<RETURN, EXIT>
 ECL_0_AE98<RETURN, EXIT>
 	IF gbvmCombatResult > 128 // fled
 		GOTO moveToRandomLocation<EXIT>
-	IF @4A03 > 0
+	IF z0EntryVar3 > 0
 		RETURN
 	GOTO checkPartySize<RETURN, EXIT>
 
@@ -11747,6 +11753,7 @@ checkPartySize<RETURN, EXIT>
 moveToRandomLocation<EXIT>
 	partyPosFacing = RANDOM (max: 3)
 	LET rand3 = RANDOM (max: 3)
+	partyMoved = true
 	partyPosMapX = table_random_x[rand3]
 	partyPosMapY = table_random_y[rand3]
 	PRINT_CLEAR (message: ``)
@@ -11796,11 +11803,12 @@ CONST rolf_head_id = head_m_blonde_smiling_id
 CONST rolf_body_id = body_worker_id
 
 ECL_0_B071<LOOP, EXIT>
-	@4AC5 = 1
-	@6E7D = 11
-	IF @49C9 > 14
-		@6E7D = 8
-	@49FD = @6E7D
+	unidentifiedZ0Var393 = 1
+	z1EntryVar4 = 11
+	IF clockHour > 14
+		z1EntryVar4 = 8
+	skyCeilingColor = z1EntryVar4
+	partyMoved = true
 	partyPosMapX = 15
 	partyPosMapY = 1
 	partyPosFacing = dir_west
@@ -11821,6 +11829,7 @@ ECL_0_B071<LOOP, EXIT>
 		PRINT_CLEAR (message: ``)
 		LET newX = table_tour_pos_x[tourIdx]
 		LET newY = table_tour_pos_y[tourIdx]
+		partyMoved = true
 		partyPosFacing = table_tour_pos_facing[tourIdx]
 		LET tourSelector = table_tour_switch[tourIdx]
 		walkPartyTo(x: newX, y: newY)
@@ -11840,9 +11849,10 @@ ECL_0_B071<LOOP, EXIT>
 			CASE 6
 				tourOldCityEnd()
 		tourIdx = 1 + tourIdx
-	GOTO resetPositionVars<EXIT>
+	GOTO resetLocationVars<EXIT>
 
 walkPartyTo<RETURN>(x: int, y: int)
+	partyMoved = true
 	partyPosMapX = x
 	partyPosMapY = y
 	CALL (opAddr: op_refresh_view)
@@ -12057,11 +12067,13 @@ ECL_1_9BC4
 	@4A00 = 1
 	partyPosEventAtCell = 2
 	@6E7B = 0
+	partyMoved = true
 	partyPosFacing = 2
 
 ECL_1_9C50
 	IF @6E7B == 10
 		GOTO ECL_1_9D6E
+	partyMoved = true
 	partyPosMapY = 1 + partyPosMapY
 	CALL (opAddr: op_refresh_view)
 	ECL_1_B5F8()
@@ -12158,6 +12170,7 @@ ECL_1_9F6F
 
 ECL_1_A0F1
 	PRINT_CLEAR (message: `YOU RUN AWAY FROM THE BATTLE BACK TO THE MERCHANT'S AREA.  FROM BEHIND YOU HEAR PEOPLE CALLING YOU NAMES LIKE 'PANSY' AND 'WIMP.'`)
+	partyMoved = true
 	partyPosMapX = 8
 	partyPosMapY = 10
 	CALL (opAddr: op_refresh_view)
@@ -12180,6 +12193,7 @@ ECL_1_A1EF
 
 ECL_1_A27C
 	PRINT_CLEAR (message: `YOU MOVE THROUGH THE CROWD NONCHALANTLY UNTIL YOU ARE NEAR THE FRONT GATE OF THE SLAVE PEN.`)
+	partyMoved = true
 	partyPosFacing = 2
 	partyPosMapX = 7
 	partyPosMapY = 6
@@ -12432,6 +12446,7 @@ ECL_1_AD28
 	GOTO ECL_1_B59A
 
 ECL_1_ADB3
+	partyMoved = true
 	partyPosMapX = 7
 	partyPosMapY = 11
 	partyPosFacing = 0
@@ -12455,6 +12470,7 @@ ECL_1_AEDF
 	ECL_1_B5D4()
 	@4A10 = 1
 	PRINT_CLEAR (message: `THE CAPTAIN THEN LEAVES THE ROOM AND YOU ARE ESCORTED BACK OUTSIDE.`)
+	partyMoved = true
 	partyPosMapX = 7
 	partyPosMapY = 11
 	partyPosFacing = 0
@@ -12609,6 +12625,7 @@ ECL_1_B4C7
 ECL_1_B53B
 	PRINT_CLEAR (message: `YOU TAKE THE YOUNG BOY AND LEAVE.  THE OTHER SLAVES ALSO RUN OUT THE SLAVE PEN.`)
 	@4AA9 = 254
+	partyMoved = true
 	partyPosMapX = 7
 	partyPosMapY = 6
 	partyPosFacing = 0
@@ -12624,11 +12641,13 @@ ECL_1_B59A
 ECL_1_B5A5
 	IF @49F1 != 12
 		GOTO ECL_1_B5BE
+	partyMoved = true
 	partyPosMapY = 10
 	CALL (opAddr: op_refresh_view)
 	GOTO ECL_1_B59A
 
 ECL_1_B5BE
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	CALL (opAddr: op_refresh_view)
@@ -12680,6 +12699,7 @@ ECL_1_B653
 ECL_1_B6A0
 	IF @49F2 == 1
 		GOTO ECL_1_B6C7
+	partyMoved = true
 	partyPosMapY = 0
 	partyPosMapX = 8
 	partyPosFacing = 2
@@ -12940,11 +12960,13 @@ ECL_2_9CFB
 			GOTO ECL_2_9D1A
 
 ECL_2_9D0D
+	partyMoved = true
 	partyPosMapX = 4
 	partyPosMapY = 2
 	EXIT
 
 ECL_2_9D1A
+	partyMoved = true
 	partyPosMapX = 12
 	partyPosMapY = 2
 	EXIT
@@ -13208,6 +13230,7 @@ ECL_2_A473
 
 ECL_2_A48E
 	PRINT_CLEAR (message: `YOU FLEE THE ROOM.`)
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	CALL (opAddr: op_refresh_view)
@@ -13295,6 +13318,7 @@ ECL_2_A76B
 ECL_2_A7D0
 	IF @4A75 != 0
 		EXIT
+	partyMoved = true
 	partyPosFacing = 2
 	CALL (opAddr: op_refresh_view)
 	PRINT_CLEAR (message: `THIS ROOM IS DIMLY LIT WITH GUTTERING TORCHES.`)
@@ -13395,21 +13419,25 @@ ECL_2_AAE3
 			GOTO ECL_2_AB54
 
 ECL_2_AB24
+	partyMoved = true
 	partyPosMapX = 4
 	partyPosMapY = 11
 	GOTO ECL_2_AB60
 
 ECL_2_AB34
+	partyMoved = true
 	partyPosMapX = 8
 	partyPosMapY = 8
 	GOTO ECL_2_AB60
 
 ECL_2_AB44
+	partyMoved = true
 	partyPosMapX = 4
 	partyPosMapY = 14
 	GOTO ECL_2_AB60
 
 ECL_2_AB54
+	partyMoved = true
 	partyPosMapX = 12
 	partyPosMapY = 13
 
@@ -13446,6 +13474,7 @@ ECL_2_AC6D
 	GOTO ECL_2_AC6D
 
 ECL_2_ACB1
+	partyMoved = true
 	partyPosMapX = 0
 	partyPosFacing = 1
 	CALL (opAddr: op_refresh_view)
@@ -13486,6 +13515,7 @@ ECL_2_AD90
 	DAMAGE (attack: 160, dice: 15, sides: 6, bonus: 0, value: 128)
 	IF curCharEnabled == 1
 		GOTO ECL_2_ADF6
+	partyMoved = true
 	partyPosMapX = 1
 	partyPosFacing = 3
 	CALL (opAddr: op_refresh_view)
@@ -13553,6 +13583,7 @@ ECL_2_AFBF
 
 ECL_2_B049
 	PRINT_CLEAR (message: `YOU ARE BLINDFOLDED AND TAKEN ON A LONG, TWISTING WALK, THEN UP A LADDER.'ONLY MEET US AT THE MAIN WELL.'`)
+	partyMoved = true
 	partyPosMapX = 6
 	partyPosMapY = 11
 	partyPosFacing = 0
@@ -13562,6 +13593,7 @@ ECL_2_B049
 	EXIT
 
 ECL_2_B0BE
+	partyMoved = true
 	partyPosFacing = 3
 	CALL (opAddr: op_refresh_view)
 	pictureLoading = 52
@@ -13569,6 +13601,7 @@ ECL_2_B0BE
 	RETURN
 
 ECL_2_B0D2
+	partyMoved = true
 	partyPosMapX = 1
 	pictureLoading = 255
 	PICTURE (blockId: 255)
@@ -13847,6 +13880,7 @@ ECL_3_9C2E
 
 ECL_3_9C4B
 	moveLocked = 255
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	partyPosFacing = partyPosFacing + 2
@@ -14070,6 +14104,7 @@ ECL_3_A2F5
 	IF 0 != @6E82
 		EXIT
 	@6DCB = 0
+	partyMoved = true
 	partyPosFacing = 1
 	PRINT_CLEAR (message: `AS YOU BREAK THROUGH THE DOOR INTO A WELL FITTED APARTMENT, TWO GIANTS COME LUMBERING UP TO YOU. YOU TURN TO FACE THEM.`)
 	CALL (opAddr: op_refresh_view)
@@ -14330,6 +14365,7 @@ ECL_3_AB8B
 	@6E82 = 1 & @4A65
 	IF 0 != @6E82
 		EXIT
+	partyMoved = true
 	partyPosFacing = 1
 	CALL (opAddr: op_refresh_view)
 	PRINT_CLEAR (message: `TWO GIANTS COME BOUNDING OUT OF A DOORWAY. ONE STAYS BY THE DOOR.`)
@@ -14732,6 +14768,7 @@ ECL_4_9B83
 
 ECL_4_9BA0
 	moveLocked = 255
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	partyPosFacing = partyPosFacing + 2
@@ -15596,6 +15633,7 @@ ECL_5_9C8A
 	PRINT_CLEAR (message: `YOU FEEL A SUDDEN DISORIENTATION.`)
 	@6E82 = RANDOM (max: 3)
 	@6E79 = 3 + @6E82
+	partyMoved = true
 	partyPosMapX = db_$9CE1[@6E82]
 	partyPosMapY = db_$9CE5[@6E82]
 	LOAD_FILES (fileId: @6E79, unused: 2, loadTiles: 255)
@@ -15625,6 +15663,7 @@ ECL_5_9CEF
 
 ECL_5_9D0C
 	moveLocked = 255
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	partyPosFacing = partyPosFacing + 2
@@ -15849,6 +15888,7 @@ ECL_5_A3DA
 
 ECL_5_A467
 	PRINT_CLEAR (message: `YOU GO UPSTAIRS.`)
+	partyMoved = true
 	partyPosMapX = 5
 	partyPosMapY = 7
 	NEW_ECL (eclId: 7)
@@ -16356,6 +16396,7 @@ ECL_6_A38B
 	@6E82 = 128 & @4A69
 	IF 0 != @6E82
 		EXIT
+	partyMoved = true
 	partyPosFacing = 0
 	CALL (opAddr: op_refresh_view)
 	ECL_6_9AF1()
@@ -16495,6 +16536,7 @@ ECL_6_A883
 
 ECL_6_A8A0
 	moveLocked = 255
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	partyPosFacing = partyPosFacing + 2
@@ -16745,6 +16787,7 @@ ECL_7_9A91
 	ECL_7_9923()
 	IF compareResult == '!='
 		EXIT
+	partyMoved = true
 	partyPosMapX = db_$9ACC[@6E79]
 	partyPosMapY = db_$9AD3[@6E79]
 	IF @6E79 == 0
@@ -16880,6 +16923,7 @@ ECL_7_9CFC
 	PRINT_CLEAR (message: `THE PARTY JUMPS DOWN THROUGH THE TRAP DOOR...`)
 	ECL_7_993D()
 	DAMAGE (attack: 224, dice: 3, sides: 6, bonus: 0, value: 0)
+	partyMoved = true
 	partyPosMapX = 11
 	partyPosMapY = 5
 	CALL (opAddr: op_refresh_view)
@@ -16916,6 +16960,7 @@ ECL_7_9E29
 	EXIT
 
 ECL_7_9E53
+	partyMoved = true
 	partyPosMapX = 5
 	partyPosMapY = 7
 	partyPosFacing = 3
@@ -16961,6 +17006,7 @@ ECL_7_9EA4
 	GOTO ECL_7_9ABC
 
 ECL_7_A079
+	partyMoved = true
 	partyPosMapX = 3
 	partyPosMapY = 6
 	partyPosFacing = 1
@@ -17057,6 +17103,7 @@ ECL_7_A3A5
 		EXIT
 
 ECL_7_A3CB
+	partyMoved = true
 	partyPosMapX = 2
 	partyPosMapY = 6
 	partyPosFacing = 2
@@ -17113,6 +17160,7 @@ ECL_7_A558
 			GOTO ECL_7_A600
 
 ECL_7_A5EA
+	partyMoved = true
 	partyPosMapX = 3
 	partyPosMapY = 6
 	partyPosFacing = 0
@@ -17200,6 +17248,7 @@ ECL_7_A82D
 	DELAY ()
 	@49E7 = 0
 	@49E8 = 0
+	partyMoved = true
 	partyPosMapX = 0
 	partyPosMapY = 4
 	partyPosFacing = 1
@@ -17315,6 +17364,7 @@ ECL_8_9A52
 		EXIT
 	@4A04 = 1 + @4A04
 	DELAY ()
+	partyMoved = true
 	partyPosFacing = 2
 	CALL (opAddr: op_refresh_view)
 	IF @4AC8 == 128
@@ -17967,6 +18017,7 @@ ECL_8_B3CB
 			GOTO ECL_8_B45B
 
 ECL_8_B444
+	partyMoved = true
 	partyPosFacing = 0
 	partyPosMapX = 4
 	partyPosMapY = 5
@@ -17994,20 +18045,28 @@ ECL_8_B4BE
 	PRINT_CLEAR (message: `THE GUARD CAPTAIN STEPS FORWARD. 'PLEASE LET US SHOW YOU THE WAY.'`)
 	ECL_8_B5A0()
 	ECL_8_B57F()
+	partyMoved = true
 	partyPosFacing = 0
 	ECL_8_B570()
+	partyMoved = true
 	partyPosFacing = 3
 	ECL_8_B570()
+	partyMoved = true
 	partyPosMapX = 4
 	ECL_8_B570()
+	partyMoved = true
 	partyPosFacing = 2
 	ECL_8_B570()
+	partyMoved = true
 	partyPosMapY = 6
 	ECL_8_B570()
+	partyMoved = true
 	partyPosMapY = 7
 	ECL_8_B570()
+	partyMoved = true
 	partyPosFacing = 1
 	ECL_8_B570()
+	partyMoved = true
 	partyPosMapX = 5
 	CALL (opAddr: op_refresh_view)
 	EXIT
@@ -18570,6 +18629,7 @@ ECL_9_A020
 	IF gbvmCombatResult != 129
 		RETURN
 	moveLocked = 255
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	partyPosFacing = partyPosFacing + 2
@@ -18633,6 +18693,7 @@ ECL_9_A161
 		GOTO ECL_9_A188
 
 ECL_9_A16A
+	partyMoved = true
 	partyPosMapX = db_$A196[@6E7D]
 	partyPosMapY = db_$A19C[@6E7D]
 	partyPosEventAtCell = db_$A1A2[@6E7D]
@@ -18809,6 +18870,7 @@ ECL_9_A54E
 
 ECL_9_A58A
 	ECL_9_9BE2()
+	partyMoved = true
 	partyPosMapX = 4
 	partyPosMapY = 15
 	partyPosFacing = 0
@@ -18894,15 +18956,18 @@ ECL_9_A7B8
 	ROB (allParty: 1, coinPct: 100, unused: 20)
 
 ECL_9_A7FD
+	partyMoved = true
 	partyPosFacing = 2
 	partyPosMapY = 14
 	SPRITE_OFF ()
 	IF partyPosMapX < 9
 		GOTO ECL_9_A81F
+	partyMoved = true
 	partyPosMapX = 11
 	GOTO ECL_9_A825
 
 ECL_9_A81F
+	partyMoved = true
 	partyPosMapX = 4
 
 ECL_9_A825
@@ -18999,11 +19064,13 @@ ECL_9_AC3C
 	PRINT_CLEAR (message: `THE BUGBEAR TAKES THE MONEY AND THE GATE OPENS. YOU PROCEED THROUGH.`)
 	SPRITE_OFF ()
 	PICTURE (blockId: 255)
+	partyMoved = true
 	partyPosFacing = 0
 	partyPosMapX = 8
 	partyPosMapY = 9
 
 ECL_9_AC97
+	partyMoved = true
 	partyPosMapY = partyPosMapY - 1
 	CALL (opAddr: op_refresh_view)
 	DELAY ()
@@ -19313,6 +19380,7 @@ ECL_10_9A72
 		EXIT
 	@00B8 = 72
 	@00B9 = 189
+	partyMoved = true
 	partyPosMapY = 4
 	partyPosMapX = 0
 	partyPosFacing = 1
@@ -19606,6 +19674,7 @@ ECL_10_A148
 			GOTO ECL_10_A21A
 
 ECL_10_A20D
+	partyMoved = true
 	partyPosMapX = 14
 	partyPosFacing = 3
 	EXIT
@@ -19644,6 +19713,7 @@ ECL_10_A26E
 			GOTO ECL_10_A34B
 
 ECL_10_A335
+	partyMoved = true
 	partyPosMapX = 15
 	partyPosMapY = 6
 	partyPosFacing = 0
@@ -20128,6 +20198,7 @@ ECL_10_B18A
 			GOTO ECL_10_9B92
 
 ECL_10_B1C9
+	partyMoved = true
 	partyPosMapX = 14
 	partyPosFacing = 3
 	CALL (opAddr: op_refresh_view)
@@ -20333,6 +20404,7 @@ ECL_10_B5FA
 	RETURN
 
 ECL_10_B60E
+	partyMoved = true
 	partyPosFacing = RANDOM (max: 3)
 	@6E79 = RANDOM (max: 4)
 	partyPosMapX = db_$B6EB[@6E79]
@@ -20804,6 +20876,7 @@ ECL_11_A0CD
 	GOTO ECL_11_A0A1
 
 ECL_11_A119
+	partyMoved = true
 	partyPosFacing = RANDOM (max: 3)
 	@9802 = RANDOM (max: 4)
 	partyPosMapX = db_$A168
@@ -21181,6 +21254,7 @@ ECL_13_9FFE
 			GOTO ECL_13_A45A
 
 ECL_13_A01B
+	partyMoved = true
 	partyPosFacing = 0
 	CALL (opAddr: op_refresh_view)
 	SETUP_MONSTER (spriteId: 0, maxDistance: 2, picId: 0)
@@ -21343,6 +21417,7 @@ ECL_13_A509
 	IF @6DCA != 1 || @4AD3 != 0
 		EXIT
 
+	partyMoved = true
 	partyPosFacing = 2
 	CALL (opAddr: op_refresh_view)
 	PRINT_CLEAR (message: `YOU SEE A BRASS BOTTLE JAMMED INTO A CRACK HERE.`)
@@ -21406,6 +21481,7 @@ ECL_13_A720
 		GOTO ECL_13_A768
 	PRINT_CLEAR (message: `YOU HEAR MUFFLED SOUNDS AND TURN TO INVESTIGATE.`)
 	ECL_13_B4ED()
+	partyMoved = true
 	partyPosFacing = 0
 	CALL (opAddr: op_refresh_view)
 
@@ -21488,6 +21564,7 @@ ECL_13_A990
 			GOTO ECL_13_A9DA
 
 ECL_13_A9DA
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	CALL (opAddr: op_refresh_view)
@@ -21502,6 +21579,7 @@ ECL_13_AA0F
 	IF @4A8E != 0
 		EXIT
 	PRINT_CLEAR (message: `THE NOISE HAS DISTURBED SOMETHING. WITH A BEATING OF WINGS, A HUGE BEAST LANDS UPON YOU.`)
+	partyMoved = true
 	partyPosFacing = 1
 	CALL (opAddr: op_refresh_view)
 	SETUP_MONSTER (spriteId: 121, maxDistance: 2, picId: 121)
@@ -21671,6 +21749,7 @@ ECL_13_AEB7
 	RETURN
 
 ECL_13_AEBE
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	CALL (opAddr: op_refresh_view)
@@ -21682,6 +21761,7 @@ ECL_13_AED1
 
 ECL_13_AEDA
 	@6E79 = db_$B550[@6E7E]
+	partyMoved = true
 	partyPosFacing = db_$B569[@6E7E]
 	ECL_13_AF29()
 	@6E79 = db_$B537[@6E7E]
@@ -21728,18 +21808,22 @@ ECL_13_AF3E
 	GOTO ECL_13_AF3E
 
 ECL_13_AF6B
+	partyMoved = true
 	partyPosMapY = partyPosMapY - 1
 	RETURN
 
 ECL_13_AF75
+	partyMoved = true
 	partyPosMapX = 1 + partyPosMapX
 	RETURN
 
 ECL_13_AF7F
+	partyMoved = true
 	partyPosMapY = 1 + partyPosMapY
 	RETURN
 
 ECL_13_AF89
+	partyMoved = true
 	partyPosMapX = partyPosMapX - 1
 
 ECL_13_AF92
@@ -21788,6 +21872,7 @@ ECL_13_B119
 
 ECL_13_B11F
 	@6E79 = db_$B550[@6E7E]
+	partyMoved = true
 	partyPosFacing = db_$B569[@6E7E]
 	ECL_13_AF29()
 	@6E79 = db_$B537[@6E7E]
@@ -21810,6 +21895,7 @@ ECL_13_B16B
 	EXIT
 
 ECL_13_B1DC
+	partyMoved = true
 	partyPosMapX = 4
 	partyPosMapY = 3
 	partyPosFacing = 3
@@ -21820,6 +21906,7 @@ ECL_13_B1DC
 
 ECL_13_B241
 	@6E79 = db_$B550[@6E7E]
+	partyMoved = true
 	partyPosFacing = db_$B569[@6E7E]
 	ECL_13_AF29()
 	@6E79 = db_$B537[@6E7E]
@@ -21855,6 +21942,7 @@ ECL_13_B31E
 
 ECL_13_B32C
 	@6E79 = RANDOM (max: 5)
+	partyMoved = true
 	partyPosMapX = db_$B582[@6E79]
 	partyPosMapY = db_$B588[@6E79]
 	CALL (opAddr: op_refresh_view)
@@ -21862,6 +21950,7 @@ ECL_13_B32C
 	EXIT
 
 ECL_13_B371
+	partyMoved = true
 	partyPosMapX = 11
 	partyPosMapY = 14
 	partyPosFacing = 1
@@ -21927,6 +22016,7 @@ ECL_13_B49E
 ECL_13_B4AE
 	PRINT_CLEAR (message: `YOU ARE THROWN INTO A CELL BEREFT OF EQUIPMENT.`)
 	ROB (allParty: 1, coinPct: 100, unused: 255)
+	partyMoved = true
 	partyPosMapX = 0
 	partyPosMapY = 0
 	CALL (opAddr: op_refresh_view)
@@ -22760,6 +22850,7 @@ ECL_14_ACD7
 
 ECL_14_ACDD
 	@6E79 = db_$B4AC[@6E7E]
+	partyMoved = true
 	partyPosFacing = db_$B4BC[@6E7E]
 	ECL_14_B2D9()
 	IF @6E7E == 3
@@ -22904,18 +22995,22 @@ ECL_14_B2EE
 	GOTO ECL_14_B2EE
 
 ECL_14_B31B
+	partyMoved = true
 	partyPosMapY = partyPosMapY - 1
 	RETURN
 
 ECL_14_B325
+	partyMoved = true
 	partyPosMapX = 1 + partyPosMapX
 	RETURN
 
 ECL_14_B32F
+	partyMoved = true
 	partyPosMapY = 1 + partyPosMapY
 	RETURN
 
 ECL_14_B339
+	partyMoved = true
 	partyPosMapX = partyPosMapX - 1
 	RETURN
 
@@ -22938,6 +23033,7 @@ ECL_14_B368
 	RETURN
 
 ECL_14_B38C
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	@49C5 = @4A1A
@@ -23058,6 +23154,7 @@ CONST ECL_14_db_$B5A1 = 8
 
 /* MAIN SCRIPT */
 ECL_15_9914
+	partyMoved = true
 	partyPosMapX = db_$993C[@6E82]
 	partyPosMapY = db_$9940[@6E82]
 	partyPosFacing = db_$9944[@6E82]
@@ -24111,6 +24208,7 @@ ECL_16_9BEA
 	@49FB = 1
 	IF @49F2 == 16
 		EXIT
+	partyMoved = true
 	partyPosMapX = 8
 	partyPosMapY = 14
 	partyPosFacing = 0
@@ -24160,6 +24258,7 @@ ECL_16_9D41
 	ECL_16_9A4A()
 	IF compareResult == '!='
 		EXIT
+	partyMoved = true
 	partyPosMapX = db_$9E9D[@6E79]
 	partyPosMapY = db_$9EA4[@6E79]
 	partyPosFacing = db_$9EAB[@6E79]
@@ -24278,6 +24377,7 @@ ECL_16_A01E
 			GOTO ECL_16_A795
 
 ECL_16_A02D
+	partyMoved = true
 	partyPosMapX = 8
 	partyPosMapY = 12
 	partyPosFacing = 2
@@ -24538,6 +24638,7 @@ ECL_16_AA0C
 	ECL_16_9A4A()
 	IF compareResult == '!='
 		EXIT
+	partyMoved = true
 	partyPosMapX = db_$AA4C[@6E79]
 	partyPosMapY = db_$AA53[@6E79]
 	LOAD_FILES (fileId: 16, unused: 2, loadTiles: 255)
@@ -24607,6 +24708,7 @@ ECL_16_AB7E
 	ECL_16_9935()
 	IF compareResult == '!='
 		EXIT
+	partyMoved = true
 	partyPosMapX = db_$AC25[@6E82]
 	partyPosMapY = db_$AC30[@6E82]
 	partyPosFacing = db_$AC3B[@6E82]
@@ -24906,6 +25008,7 @@ ECL_17_9BE5
 	GOTO ECL_17_A1C2
 
 ECL_17_9BFD
+	partyMoved = true
 	partyPosMapX = db_$ACB5[@6E82]
 	partyPosMapY = db_$ACC1[@6E82]
 	partyPosFacing = 1
@@ -24932,6 +25035,7 @@ ECL_17_9C5B
 		GOTO ECL_17_9D7F
 	PRINT_APPEND (message: ` YOU SPIN TO FACE THE SOUND.`)
 	ECL_17_9D7F()
+	partyMoved = true
 	partyPosFacing = 3
 	CALL (opAddr: op_refresh_view)
 	RETURN
@@ -24987,6 +25091,7 @@ ECL_17_9D37
 		RETURN
 	IF @6E82 == partyPosFacing
 		CALL (opAddr: op_move_forward)
+	partyMoved = true
 	partyPosFacing = @6E82
 	CALL (opAddr: op_refresh_view)
 	DELAY ()
@@ -25103,6 +25208,7 @@ ECL_17_9ED7
 		EXIT
 	LOAD_FILES (fileId: 17, unused: 2, loadTiles: 255)
 	LOAD_PIECES (wallSetId1: 7, wallSetId2: 8, wallSetId3: 23)
+	partyMoved = true
 	partyPosMapX = 1
 	partyPosMapY = 14
 	partyPosFacing = 1
@@ -25301,6 +25407,7 @@ ECL_17_A65A
 	PRINT_CLEAR (message: `'COME, LET THERE BE GAMES FOR OUR GUESTS.' HE LEADS YOU TO THE CAMP'S CENTRAL CLEARING.`)
 	SPRITE_OFF ()
 	ECL_17_9CFF()
+	partyMoved = true
 	partyPosFacing = 1
 	CALL (opAddr: op_refresh_view)
 	PRINT_CLEAR (message: `YOU ARE TREATED AS HONORED GUESTS FOR THE REST OF THE DAY. THERE ARE CONTESTS OF STRENGTH AND SKILL IN YOUR HONOR.`)
@@ -25893,6 +26000,7 @@ ECL_17_AE4D
 	@6E82 = 128 & partyPosEventAtCell
 	IF 0 == @6E82
 		GOTO ECL_17_AE9A
+	partyMoved = true
 	partyPosMapY = partyPosMapY - 1
 	partyPosFacing = 1
 	PRINT_CLEAR (message: `THE SOUND OF WAR CRIES DRAWS YOU OUT OF THE HUT. `)
@@ -26447,6 +26555,7 @@ ECL_18_9E23
 	partyPosFacing = RANDOM (max: 3)
 	@6E79 = RANDOM (max: 7)
 	pictureLoading = 255
+	partyMoved = true
 	partyPosMapX = db_$B258[@6E79]
 	partyPosMapY = @6E79
 	CALL (opAddr: op_refresh_view)
@@ -26872,6 +26981,7 @@ ECL_18_AB9F
 			GOTO ECL_18_AC34
 
 ECL_18_AC34
+	partyMoved = true
 	partyPosMapX = 2
 	partyPosMapY = 10
 	partyPosFacing = 2
@@ -26884,6 +26994,7 @@ ECL_18_AC34
 	EXIT
 
 ECL_18_AC9C
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	CALL (opAddr: op_refresh_view)
@@ -27619,6 +27730,7 @@ ECL_20_9FFC
 	PRINT_CLEAR (message: `YOU GO BACK OUT THE DOOR.`)
 	PICTURE (blockId: 255)
 	pictureLoading = 255
+	partyMoved = true
 	partyPosMapX = 14
 	partyPosMapY = 10
 	partyPosFacing = 1
@@ -27815,6 +27927,7 @@ ECL_20_A6E7
 	EXIT
 
 ECL_20_A771
+	partyMoved = true
 	partyPosMapX = 3
 	partyPosMapY = 4
 	partyPosFacing = 0
@@ -28050,6 +28163,7 @@ ECL_20_AEF0
 	PICTURE (blockId: 255)
 	ECL_20_B695()
 	@4A19 = 255
+	partyMoved = true
 	partyPosMapX = 14
 	partyPosMapY = 12
 	partyPosFacing = 3
@@ -28182,6 +28296,7 @@ ECL_20_B21A
 	EXIT
 
 ECL_20_B225
+	partyMoved = true
 	partyPosFacing = RANDOM (max: 3)
 	@9809 = RANDOM (max: 4)
 	partyPosMapX = db_$B6F2[@9809]
@@ -28377,6 +28492,7 @@ ECL_21_9955
 ECL_21_9963
 	PRINT_CLEAR (message: `YOU BOARD A BOAT.`)
 	ECL_21_AE0E()
+	partyMoved = true
 	partyPosMapX = 15
 	partyPosMapY = 1
 	partyPosFacing = 3
@@ -28482,6 +28598,7 @@ ECL_21_9A6B
 	IF @4A02 != 0
 		EXIT
 	@4A02 = 1
+	partyMoved = true
 	partyPosFacing = 0
 	partyPosMapX = 8
 	partyPosMapY = 14
@@ -28993,6 +29110,7 @@ ECL_21_ADD7
 	RETURN
 
 ECL_21_ADE3
+	partyMoved = true
 	partyPosFacing = RANDOM (max: 3)
 	@9809 = RANDOM (max: 3)
 	partyPosMapX = db_$AF43[@9809]
@@ -29169,6 +29287,7 @@ ECL_22_9927
 	@6E79 = RANDOM (max: 3)
 
 ECL_22_992D
+	partyMoved = true
 	partyPosMapX = db_$9955[@6E79]
 	partyPosMapY = db_$995F[@6E79]
 	partyPosFacing = db_$9969[@6E79]
@@ -29419,6 +29538,7 @@ ECL_22_9C07
 	LOAD_FILES (fileId: 22, unused: 2, loadTiles: 255)
 	IF @49F2 == 23
 		EXIT
+	partyMoved = true
 	partyPosMapY = 0
 	partyPosFacing = 2
 	partyPosMapX = 15
@@ -29960,12 +30080,14 @@ ECL_22_A60F
 
 ECL_22_A612
 	@4A4D = 1 | @4A4D
+	partyMoved = true
 	partyPosMapX = 4
 	partyPosMapY = 15
 	partyPosFacing = 0
 	NEW_ECL (eclId: 23)
 
 ECL_22_A630
+	partyMoved = true
 	partyPosMapX = 0
 	partyPosMapY = 12
 	partyPosFacing = 0
@@ -29977,6 +30099,7 @@ CONST ECL_22_db_$A645 = 255
 
 /* MAIN SCRIPT */
 ECL_23_9914
+	partyMoved = true
 	partyPosMapX = db_$9949[@6E79]
 	partyPosMapY = db_$9957[@6E79]
 	partyPosFacing = db_$9965[@6E79]
@@ -30402,13 +30525,16 @@ CONST ECL_23_db_$9DFD = 9
 
 
 ECL_23_9DFE
+	partyMoved = true
 	partyPosMapY = 8
 	GOTO ECL_23_9E0E
 
 ECL_23_9E08
+	partyMoved = true
 	partyPosMapY = 7
 
 ECL_23_9E0E
+	partyMoved = true
 	partyPosMapX = 15
 	partyPosFacing = 1
 	NEW_ECL (eclId: 22)
@@ -30625,6 +30751,7 @@ ECL_23_A859
 ECL_23_A887
 	ECL_23_AC43()
 	PRINT_CLEAR (message: `THERE IS AN ENORMOUS EXPLOSION! BITS OF PIPE AND OTHER PLUMBING FIXTURES FLY IN ALL DIRECTIONS.`)
+	partyMoved = true
 	partyPosFacing = 3
 	ECL_23_99E1()
 	DAMAGE (attack: 224, dice: 3, sides: 10, bonus: 0, value: 0)
@@ -31292,6 +31419,7 @@ ECL_24_A93B
 	IF @4ABD >= 254
 		GOTO ECL_24_A9D0
 	PRINT_CLEAR (message: `AS YOU DESTROY THE ALTAR, THE TEMPLE DOORS FLY OPEN AND A SCREAMING HORDE OF ORCS LED BY A HALF-ORC CLERIC ATTACK.  YOU TURN TO FACE THEM.`)
+	partyMoved = true
 	partyPosFacing = 3
 	CALL (opAddr: op_refresh_view)
 	SETUP_MONSTER (spriteId: 4, maxDistance: 2, picId: 4)
@@ -31559,6 +31687,7 @@ ECL_24_B0A3
 	EXIT
 
 ECL_24_B0B5
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	@49C5 = @4A03
@@ -32394,6 +32523,7 @@ ECL_25_A4CA
 	@6E26 = 145
 	@6E27 = 145
 	LOAD_FILES (fileId: 25, unused: 2, loadTiles: 255)
+	partyMoved = true
 	partyPosMapX = @4A18
 	partyPosMapY = @4A19
 	@49FE = 8
@@ -32626,6 +32756,7 @@ ECL_25_AB3F
 	EXIT
 
 ECL_25_AB44
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	CALL (opAddr: op_refresh_view)
@@ -33381,6 +33512,7 @@ ECL_26_9C5D
 
 ECL_26_9CDE
 	ECL_26_A0A4()
+	partyMoved = true
 	partyPosMapX = 4
 	partyPosMapY = 0
 	partyPosFacing = 2
@@ -33390,6 +33522,7 @@ ECL_26_9CDE
 
 ECL_26_9CFE
 	ECL_26_A0A4()
+	partyMoved = true
 	partyPosMapX = 0
 	partyPosMapY = 4
 	partyPosFacing = 3
@@ -33415,6 +33548,7 @@ ECL_26_9D1E
 
 ECL_26_9DDE
 	ECL_26_A0A4()
+	partyMoved = true
 	partyPosMapX = 15
 	partyPosMapY = 4
 	partyPosFacing = 3
@@ -33424,6 +33558,7 @@ ECL_26_9DDE
 
 ECL_26_9DFE
 	ECL_26_A0A4()
+	partyMoved = true
 	partyPosMapX = 15
 	partyPosMapY = 4
 	partyPosFacing = 3
@@ -33433,6 +33568,7 @@ ECL_26_9DFE
 
 ECL_26_9E1E
 	ECL_26_A0A4()
+	partyMoved = true
 	partyPosMapX = 15
 	partyPosMapY = 1
 	partyPosFacing = 3
@@ -33456,6 +33592,7 @@ ECL_26_9E3E
 
 ECL_26_9EE2
 	ECL_26_A0A4()
+	partyMoved = true
 	partyPosMapX = 0
 	partyPosMapY = 4
 	partyPosFacing = 3
@@ -33465,6 +33602,7 @@ ECL_26_9EE2
 
 ECL_26_9F02
 	ECL_26_A0A4()
+	partyMoved = true
 	partyPosMapX = 0
 	partyPosMapY = 4
 	partyPosFacing = 3
@@ -33733,6 +33871,7 @@ ECL_26_A537
 	@6E27 = 151
 	LOAD_FILES (fileId: 26, unused: 2, loadTiles: 255)
 	@49FE = 11
+	partyMoved = true
 	partyPosMapX = @4A18
 	partyPosMapY = @4A19
 	CLEAR_BOX ()
@@ -33918,6 +34057,7 @@ ECL_26_AB01
 	EXIT
 
 ECL_26_AB02
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 
@@ -35145,16 +35285,19 @@ ECL_27_9D85
 
 ECL_27_9DAB
 	ECL_27_9E71()
+	partyMoved = true
 	partyPosMapX = 10
 	@4AC7 = 255
 	GOTO ECL_27_9DCF
 
 ECL_27_9DBF
 	ECL_27_9E71()
+	partyMoved = true
 	partyPosMapX = 6
 	@4AC7 = 0
 
 ECL_27_9DCF
+	partyMoved = true
 	partyPosMapY = 15
 	partyPosFacing = 0
 	NEW_ECL (eclId: 13)
@@ -35174,6 +35317,7 @@ ECL_27_9DDF
 
 ECL_27_9E57
 	ECL_27_9E71()
+	partyMoved = true
 	partyPosMapX = 15
 	partyPosMapY = 1
 	gbvmDiskNum = 3
@@ -35383,6 +35527,7 @@ ECL_27_A2AF
 	@6E26 = 145
 	@6E27 = 145
 	LOAD_FILES (fileId: 27, unused: 2, loadTiles: 255)
+	partyMoved = true
 	partyPosMapX = @4A18
 	partyPosMapY = @4A19
 	CLEAR_BOX ()
@@ -35635,6 +35780,7 @@ ECL_27_A84F
 	EXIT
 
 ECL_27_A854
+	partyMoved = true
 	partyPosMapX = @49F0
 	partyPosMapY = @49F1
 	CALL (opAddr: op_refresh_view)
@@ -36262,6 +36408,7 @@ ECL_28_9A7A
 
 ECL_28_9AB9
 	@6E79 = db_$9965[@6E7E]
+	partyMoved = true
 	partyPosFacing = db_$997E[@6E7E]
 	ECL_28_9B0E()
 	@6E79 = db_$994C[@6E7E]
@@ -36312,18 +36459,22 @@ ECL_28_9B23
 	GOTO ECL_28_9B23
 
 ECL_28_9B50
+	partyMoved = true
 	partyPosMapY = partyPosMapY - 1
 	RETURN
 
 ECL_28_9B5A
+	partyMoved = true
 	partyPosMapX = 1 + partyPosMapX
 	RETURN
 
 ECL_28_9B64
+	partyMoved = true
 	partyPosMapY = 1 + partyPosMapY
 	RETURN
 
 ECL_28_9B6E
+	partyMoved = true
 	partyPosMapX = partyPosMapX - 1
 
 ECL_28_9B77
@@ -36394,6 +36545,7 @@ ECL_28_9EA0
 
 ECL_28_9F54
 	PRINT_CLEAR (message: `YOU GO BACK TO YOUR QUARTERS.`)
+	partyMoved = true
 	partyPosMapX = 5
 	partyPosMapY = 0
 	partyPosFacing = 1
@@ -36502,6 +36654,7 @@ ECL_28_A1CD
 	GOTO ECL_28_B5E7
 
 ECL_28_A304
+	partyMoved = true
 	partyPosMapX = 7
 	partyPosMapY = 0
 	partyPosFacing = 0
@@ -36563,6 +36716,7 @@ ECL_28_A527
 	GOTO ECL_28_A57A
 
 ECL_28_A54C
+	partyMoved = true
 	partyPosFacing = 3
 	@6E79 = 1
 	ECL_28_9B0E()
@@ -36587,6 +36741,7 @@ ECL_28_A5B6
 
 ECL_28_A5F7
 	PRINT_CLEAR (message: `YOU MANAGE TO RUN AWAY AND HIDE.  YOU HEAR AN ALARM IN THE DISTANCE AS GUARDS ARE ISSUING OUT OF BARRACKS.`)
+	partyMoved = true
 	partyPosMapX = 3
 	partyPosMapY = 12
 	CALL (opAddr: op_refresh_view)
@@ -36636,6 +36791,7 @@ ECL_28_A6DF
 
 ECL_28_A719
 	@6E79 = db_$A6C9[@6E7E]
+	partyMoved = true
 	partyPosFacing = db_$A6D4[@6E7E]
 	ECL_28_9B0E()
 	@6E7E = 1 + @6E7E
@@ -36859,6 +37015,7 @@ ECL_28_B453
 
 ECL_28_B45F
 	@6E79 = db_$B43D[@6E7E]
+	partyMoved = true
 	partyPosFacing = db_$B448[@6E7E]
 	ECL_28_9B0E()
 	@6E7E = 1 + @6E7E
@@ -36970,6 +37127,7 @@ ECL_28_B693
 	@49FB = 0
 	IF @49F2 == 28
 		EXIT
+	partyMoved = true
 	partyPosMapX = 7
 	partyPosMapY = 0
 	partyPosFacing = 2
@@ -37031,6 +37189,7 @@ ECL_29_99D6
 	CALL (opAddr: op_move_forward)
 	CALL (opAddr: op_get_wall_ahead)
 	@6E79 = 127 & partyPosEventAtCell
+	partyMoved = true
 	partyPosMapX = @6E7A
 	partyPosMapY = @6E7C
 	CALL (opAddr: op_get_wall_ahead)
@@ -37695,6 +37854,7 @@ ECL_29_ACEF
 	GOTO ECL_29_AC78
 
 ECL_29_AD1A
+	partyMoved = true
 	partyPosFacing = RANDOM (max: 3)
 	@9809 = RANDOM (max: 7)
 	@49FB = 1
