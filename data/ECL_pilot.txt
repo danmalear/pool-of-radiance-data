@@ -11217,7 +11217,7 @@ ECL_0_A140<EXIT>
 		CASE 0
 			GOTO ECL_0_A1A5<EXIT>
 		CASE 1
-			GOTO ECL_0_AA3B<EXIT>
+			GOTO thenLeave<EXIT>
 
 ECL_0_A1A5<EXIT>
 	ECL_0_A1B4<RETURN, EXIT>()
@@ -11540,9 +11540,9 @@ ECL_0_AA16<EXIT>
 		CASE 0
 			GOTO ECL_0_AA66<EXIT>
 		CASE 1
-			GOTO ECL_0_AA3B<EXIT>
+			GOTO thenLeave<EXIT>
 
-ECL_0_AA3B<EXIT>
+thenLeave<EXIT>
 	PRINT_CLEAR (message: `THEN YOU MUST LEAVE.`)
 	partyMoved = true
 	partyPosMapX = previousX
