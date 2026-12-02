@@ -11439,8 +11439,8 @@ ECL_0_A7A4<LOOP, EXIT>
 		GOTO moveToRandomLocation<EXIT>
 	enterCityWatch()
 	PRINT_CLEAR (message: `THE CITY WATCH CHARGES IN. DO YOU RUN AWAY OR STAY TO CONFRONT THEM?`)
-	unidentifiedZ2Var266 = HORIZONTAL_MENU (opts: [`STAY`, `RUN`])
-	SWITCH unidentifiedZ2Var266
+	LET optIdx = HORIZONTAL_MENU (opts: [`STAY`, `RUN`])
+	SWITCH optIdx
 		CASE 0
 			GOTO ECL_0_AD85<EXIT>
 		CASE 1
