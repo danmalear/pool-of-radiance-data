@@ -11538,7 +11538,7 @@ ECL_0_AA16<EXIT>
 	LET optIdx = yesOrNo()
 	SWITCH optIdx
 		CASE 0
-			GOTO ECL_0_AA66<EXIT>
+			GOTO enterTemple<EXIT>
 		CASE 1
 			GOTO thenLeave<EXIT>
 
@@ -11551,7 +11551,7 @@ thenLeave<EXIT>
 	CALL (opAddr: op_refresh_view)
 	EXIT
 
-ECL_0_AA66<EXIT>
+enterTemple<EXIT>
 	CLEAR_MONSTERS ()
 	gbvmEnterTemple = 1
 	COMBAT ()
