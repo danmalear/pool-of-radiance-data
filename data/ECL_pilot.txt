@@ -4,10 +4,11 @@ REF
 
 ADDRESS VERIFICATION
 
-	LOCAL: only used locally - reads never far behind a write
-	@9801, @9802
+	LOCAL: only used "locally" - i.e. reads never far behind a write, don't have to worry about it being a global game state variable
+	@9801, @9802, @9809, @980A
 
 	GLOBAL: intentionally holds a value that persists across contexts
+	@4AC0
 
 	BLOCK-SCOPED: Reset to zero in EclInit
 	@4A00, @4A01, @4A02, @4A03, @4A04, @4A05, @4A06, @4A07, @4A08, @4A09, @4A0A, @4A0B, @4A0C, @4A0D, @4A0E, @4A0F,
