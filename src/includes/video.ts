@@ -1,5 +1,5 @@
 /* The display memory: the EGA framebuffer and the CGA and Tandy display banks. */
-export namespace C_Video {
+export namespace Video {
 	/** visible EGA framebuffer (planar, mode 13) */
 	export const EGA_VIDEO_SEG = 0xa000;
 	/** CGA even rows / Tandy bank 0 */
